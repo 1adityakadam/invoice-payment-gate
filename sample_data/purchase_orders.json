@@ -1,0 +1,10 @@
+[
+  {"po_number": "PO-100", "supplier_id": "SUP-1",
+   "lines": [
+     {"sku": "SKU-A", "description": "Copy paper, box", "quantity": 500, "unit_price": "5.00"},
+     {"sku": "SKU-B", "description": "Pens, pack", "quantity": 500, "unit_price": "1.20"}
+   ],
+   "price_amendments": {"SKU-B": "1.30"}},
+  {"po_number": "PO-200", "supplier_id": "SUP-2",
+   "lines": [{"sku": "SKU-C", "description": "Pump part", "quantity": 10, "unit_price": "250.00"}]}
+]

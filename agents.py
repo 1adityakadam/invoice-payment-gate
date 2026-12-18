@@ -1,0 +1,170 @@
+from llm import ask
+from typing import TypedDict, List, Dict
+from decimal import Decimal
+import json, os
+
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_data")
+
+
+def load(name):
+    with open(os.path.join(DATA, name + ".json")) as f:
+        return json.load(f)
+
+
+SUPPLIERS = {s["supplier_id"]: s for s in load("suppliers")}
+POS = {p["po_number"]: p for p in load("purchase_orders")}
+INVOICES = {i["invoice_id"]: i for i in load("invoices")}
+
+PRICE_TOLERANCE = Decimal("0.02")   # 2% over PO price is allowed
+
+
+class AgentState(TypedDict):
+    invoice_id: str
+    data: Dict
+    concerns: List[Dict]
+    rebuttals: Dict
+    case: Dict
+    logs: List[str]
+    status: Dict
+
+
+def D(x):
+    return Decimal(str(x))
+
+
+def line_total(line):
+    return (D(line["quantity"]) * D(line["unit_price"])).quantize(Decimal("0.01"))
+
+
+# ---------------------------------------------------------------- Agent 1
+class RecordReaderAgent:
+    """Loads the invoice, supplier, PO and earlier invoices."""
+
+    def __call__(self, state: AgentState) -> AgentState:
+        state["status"]["RecordReader"] = "Running"
+        inv = INVOICES.get(state["invoice_id"])
+        if inv is None:
+            state["data"] = None
+            state["logs"].append("RecordReader: invoice not found")
+            state["status"]["RecordReader"] = "Failed"
+            return state
+        state["data"] = {
+            "invoice": inv,
+            "supplier": SUPPLIERS.get(inv["supplier_id"]),
+            "po": POS.get(inv["po_number"]) if inv.get("po_number") else None,
+            "history": [i for i in INVOICES.values()
+                        if i["supplier_id"] == inv["supplier_id"] and i["invoice_id"] != inv["invoice_id"]
+                        and i["invoice_date"] <= inv["invoice_date"]],
+        }
+        state["logs"].append(f"RecordReader: loaded {inv['invoice_id']} with {len(state['data']['history'])} earlier invoices")
+        state["status"]["RecordReader"] = "Done"
+        return state
+
+
+# ---------------------------------------------------------------- Agent 2
+class RiskInvestigatorAgent:
+    """Raises concerns using plain-code checks. All math is code, never a model."""
+
+    def __call__(self, state: AgentState) -> AgentState:
+        state["status"]["RiskInvestigator"] = "Running"
+        d = state["data"]
+        concerns = []
+
+        def add(code, claim, evidence, hold=False, **extra):
+            concerns.append({"id": f"C{len(concerns) + 1}", "code": code, "claim": claim,
+                             "evidence": evidence, "hold": hold, **extra})
+
+        if d:
+            inv, po, sup = d["invoice"], d["po"], d["supplier"]
+
+            computed = sum((line_total(l) for l in inv["lines"]), Decimal("0"))
+            if computed != D(inv["stated_total"]):
+                add("TOTAL_MISMATCH", f"Stated total {inv['stated_total']} != sum of lines {computed}", "stated_total")
+
+            for prev in d["history"]:
+                same_number = prev["invoice_number"] == inv["invoice_number"]
+                same_amount = D(prev["stated_total"]) == D(inv["stated_total"]) and prev.get("po_number") == inv.get("po_number")
+                if same_number or same_amount:
+                    add("POSSIBLE_DUPLICATE",
+                        f"Matches earlier invoice {prev['invoice_id']} ({'same number' if same_number else 'same amount and PO'})",
+                        prev["invoice_id"], prev_id=prev["invoice_id"])
+
+            if not po:
+                add("NO_PO", "No purchase order found", "po_number")
+            else:
+                po_lines = {l["sku"]: l for l in po["lines"]}
+                for l in inv["lines"]:
+                    pl = po_lines.get(l["sku"])
+                    if pl is None:
+                        add("SKU_NOT_ON_PO", f"{l['sku']} is not on the PO", l["sku"])
+                        continue
+                    if D(l["unit_price"]) > D(pl["unit_price"]) * (1 + PRICE_TOLERANCE):
+                        add("PRICE_OVER_PO", f"{l['sku']} billed at {l['unit_price']}, PO price {pl['unit_price']}",
+                            l["sku"], sku=l["sku"])
+                    if D(l["quantity"]) > D(pl["quantity"]):
+                        add("QTY_OVER_PO", f"{l['sku']} qty {l['quantity']} > PO qty {pl['quantity']}", l["sku"])
+
+            if sup and inv["bank_account"] != sup["bank_account"]:
+                add("BANK_CHANGED", "Bank account differs from supplier master record", "bank_account", hold=True)
+
+        state["concerns"] = concerns
+        state["logs"].append(f"RiskInvestigator: raised {len(concerns)} concerns")
+        state["status"]["RiskInvestigator"] = "Done"
+        return state
+
+
+# ---------------------------------------------------------------- Agent 3
+class SupplierAdvocateAgent:
+    """Looks for an honest explanation for each concern. Can never explain away changed bank details."""
+
+    def __call__(self, state: AgentState) -> AgentState:
+        state["status"]["SupplierAdvocate"] = "Running"
+        d = state["data"]
+        out = {}
+        for c in state["concerns"]:
+            if c["hold"]:
+                continue
+            if c["code"] == "POSSIBLE_DUPLICATE":
+                prev = next((h for h in d["history"] if h["invoice_id"] == c["prev_id"]), None)
+                if prev and prev["status"] == "voided":
+                    out[c["id"]] = f"Earlier invoice {c['prev_id']} was voided, so this is a reissue"
+            elif c["code"] == "PRICE_OVER_PO" and d["po"]:
+                new_price = d["po"].get("price_amendments", {}).get(c["sku"])
+                billed = next(D(l["unit_price"]) for l in d["invoice"]["lines"] if l["sku"] == c["sku"])
+                if new_price is not None and billed <= D(new_price):
+                    out[c["id"]] = f"Signed PO amendment sets {c['sku']} to {new_price}"
+        state["rebuttals"] = out
+        state["logs"].append(f"SupplierAdvocate: offered {len(out)} explanations")
+        state["status"]["SupplierAdvocate"] = "Done"
+        return state
+
+
+# ---------------------------------------------------------------- Agent 4
+class CaseWriterAgent:
+    """Writes the case for the human approver. It recommends; it never pays."""
+
+    def __call__(self, state: AgentState) -> AgentState:
+        state["status"]["CaseWriter"] = "Running"
+        open_c = [c for c in state["concerns"] if c["id"] not in state["rebuttals"]]
+        resolved = [c for c in state["concerns"] if c["id"] in state["rebuttals"]]
+        stop = None
+        if state["data"] is None:
+            rec, stop = "hold_for_person", "invoice not found"
+        elif any(c["hold"] for c in open_c):
+            rec, stop = "hold_for_person", "bank details changed"
+        elif open_c:
+            rec = "reject"
+        else:
+            rec = "approve"
+        state["case"] = {
+            "invoice_id": state["invoice_id"],
+            "recommendation": rec,
+            "stop_reason": stop,
+            "open_concerns": [f"{c['code']}: {c['claim']}" for c in open_c],
+            "explained_concerns": [f"{c['code']}: {state['rebuttals'][c['id']]}" for c in resolved],
+        }
+        facts = f"Recommendation: {rec}. Stop reason: {stop}. Open concerns: {state['case']['open_concerns']}. Explained concerns: {state['case']['explained_concerns']}."
+        state["case"]["ai_note"] = ask(facts, "You help a person who makes the final decision. In two plain sentences explain why this recommendation was reached. Use ONLY the facts given. Do not add numbers or names that are not given. Do not change the recommendation.")
+        state["logs"].append(f"CaseWriter: recommends {rec}")
+        state["status"]["CaseWriter"] = "Done"
+        return state

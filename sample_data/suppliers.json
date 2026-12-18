@@ -1,0 +1,4 @@
+[
+  {"supplier_id": "SUP-1", "name": "Example Paper Co (made up)", "bank_account": "XX00-1111"},
+  {"supplier_id": "SUP-2", "name": "Sample Parts Ltd (made up)", "bank_account": "XX00-2222"}
+]
