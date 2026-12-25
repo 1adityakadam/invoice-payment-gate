@@ -53,8 +53,9 @@ STATE_ICON = {
 CSS = """
 <style>
 #MainMenu, footer {visibility:hidden;}
-[data-testid="stHeader"] {background:transparent;}
-.block-container {padding-top: 1.2rem; max-width: 1500px;}
+[data-testid="stHeader"] {background:#f6f8f5; pointer-events:none;}
+[data-testid="stHeader"] * {pointer-events:auto;}
+.block-container {padding-top: 4rem; max-width: 1500px;}
 /* sidebar */
 [data-testid="stSidebar"] {background:#10261d; border-right:0;}
 [data-testid="stSidebar"] * {color:#cfe0d6;}
@@ -70,30 +71,28 @@ CSS = """
 .card {background:#fff; border:1px solid #e3e7e2; border-radius:12px; padding:18px 20px; margin-bottom:14px;}
 .card h3 {margin:0 0 2px !important; padding:0 !important; font-size:1.05rem !important;}
 .muted {color:#6b7280; font-size:.85rem;}
-.crumb {font-size:1.25rem; color:#6b7280; padding-top:.35rem;} .crumb b {color:#111827; font-weight:600;}
-.pill {display:inline-flex; align-items:center; gap:6px; padding:3px 11px; border-radius:999px; font-size:.8rem; font-weight:600;}
+.crumb {font-size:1.25rem; color:#6b7280; padding-top:.35rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;} .crumb b {color:#111827; font-weight:600;}
+.pill {white-space:nowrap; display:inline-flex; align-items:center; gap:6px; padding:3px 11px; border-radius:999px; font-size:.8rem; font-weight:600;}
 .pill i {width:7px; height:7px; border-radius:50%; background:currentColor; display:inline-block;}
 .pill.ok {background:#dcfce7; color:#166534;} .pill.warn {background:#fef3c7; color:#92400e;}
 .pill.bad {background:#fee2e2; color:#991b1b;} .pill.gray {background:#f1f5f9; color:#334155;}
 .head {display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
 .head .title {font-size:1.6rem; font-weight:700;}
-.metrics {display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:14px;}
+.metrics {display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:14px;}
 .metric {border:1px solid #e3e7e2; border-left:4px solid #1f6f4a; border-radius:10px; padding:12px 14px; background:#fff;}
 .metric .n {font-size:1.7rem; font-weight:700; line-height:1.1;} .metric .l {color:#6b7280; font-size:.85rem;}
 .banner {display:flex; gap:14px; border-radius:12px; padding:16px 20px; margin-bottom:14px; border:1px solid;}
 .banner.ok {background:#f0fdf4; border-color:#86efac;} .banner.warn {background:#fffbeb; border-color:#fcd34d;}
 .banner.bad {background:#fef2f2; border-color:#fca5a5;}
 .banner .m {font-weight:600;} .banner .s {color:#374151; font-size:.92rem; margin-top:8px;}
-.pipe {display:grid; grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr); gap:6px; align-items:stretch; margin-top:12px;}
-.pipe .arrow {align-self:center;}
-.pstep {border:1px solid #e3e7e2; border-radius:10px; padding:10px 12px; display:flex; flex-direction:column;}
-.pstep .h {display:flex; gap:8px; align-items:center; font-weight:600; font-size:.88rem;}
+.pipe {display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:12px;}
+.pstep {min-width:0; border:1px solid #e3e7e2; border-radius:10px; padding:10px 12px; display:flex; flex-direction:column;}
+.pstep .h {display:flex; gap:8px; align-items:flex-start; font-weight:600; font-size:.88rem; overflow-wrap:anywhere;}
 .pstep .d {color:#4b5563; font-size:.85rem; margin-top:8px;} .pstep .st {color:#6b7280; font-size:.8rem;}
 .pstep.running {border-color:#d97706; background:#fffbeb;} .pstep.failed {border-color:#fca5a5; background:#fef2f2;}
-.arrow {color:#9ca3af; text-align:center;}
 .spin {display:inline-flex; animation: sp 1s linear infinite;} @keyframes sp {to {transform: rotate(360deg);}}
 .rev {border-top:1px solid #eef0ee; padding:12px 4px 4px;}
-.rev .r1 {display:flex; justify-content:space-between; align-items:center; font-weight:600;}
+.rev .r1 {display:flex; flex-wrap:wrap; gap:4px 8px; justify-content:space-between; align-items:center; font-weight:600;}
 .rev .r2 {color:#6b7280; font-size:.82rem; margin-top:2px;}
 div[data-testid="stExpander"] {background:#fff; border-radius:12px;}
 </style>
@@ -176,8 +175,7 @@ def steps_html(status, detail=None):
         line = doing if s == "Running" else (detail or {}).get(agent, "Waiting" if s == "Pending" else s)
         cards.append(f'<div class="pstep {s.lower()}"><div class="h">{STATE_ICON.get(s, STATE_ICON["Pending"])}{title}</div>'
                      f'<div class="d">{esc(line)}</div><div class="st">{"" if s == "Running" else s}</div></div>')
-    arrow = '<div class="arrow">&rarr;</div>'
-    return '<div class="pipe">' + arrow.join(cards) + "</div>"
+    return '<div class="pipe">' + "".join(cards) + "</div>"
 
 
 def agent_details(state):
@@ -269,7 +267,7 @@ def show_case(r, idx):
     n_lines = len(inv.get("lines", []))
     iid = esc(case["invoice_id"])
 
-    top, exp = st.columns([4, 1])
+    top, exp = st.columns([3, 1.2])
     top.markdown(
         f'<div class="head"><span class="title">Invoice {esc(str(inv.get("invoice_number", case["invoice_id"])))}</span>'
         f'{pill(case["recommendation"])}{saved_html}</div>'
@@ -356,11 +354,9 @@ def page_desk():
     results = st.session_state.get("results")
     current = results[0]["invoice_id"] if results and results[0].get("invoice_id") else "New review"
 
-    # ---- top bar: breadcrumb on the left, intake picker on the right
-    crumb, pick_col = st.columns([4, 4.2])
-    crumb.markdown(f'<div class="crumb">Review Desk / <b>{esc(str(current))}</b></div>', unsafe_allow_html=True)
-    with pick_col:
-        st.segmented_control("Intake mode", MODES, key="mode", label_visibility="collapsed", on_change=_open_input, width="stretch")
+    # ---- top bar: breadcrumb, then the intake picker on its own row so neither can crowd the other
+    st.markdown(f'<div class="crumb">Review Desk / <b>{esc(str(current))}</b></div>', unsafe_allow_html=True)
+    st.segmented_control("Intake mode", MODES, key="mode", label_visibility="collapsed", on_change=_open_input, width="stretch")
     mode = st.session_state.get("mode") or MODES[0]
 
     # ---- input
@@ -442,7 +438,7 @@ def page_desk():
         return final
 
     # ---- main area: Past Reviews rail on the left, results on the right
-    side, main = st.columns([1.15, 3], gap="medium")
+    side, main = st.columns([1.3, 3], gap="medium")
 
     with main:
         if run:
