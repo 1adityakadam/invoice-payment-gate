@@ -49,12 +49,16 @@ class RecordReaderAgent:
             state["logs"].append("RecordReader: invoice not found")
             state["status"]["RecordReader"] = "Failed"
             return state
+        if not inv.get("supplier_id") and inv.get("supplier_name"):   # no id printed: match the name on file exactly
+            name = str(inv["supplier_name"]).strip().lower()
+            found = next((i for i, s in SUPPLIERS.items() if s["name"].split(" (")[0].lower() == name.split(" (")[0]), "")
+            inv = {**inv, "supplier_id": found}
         state["data"] = {
             "invoice": inv,
             "supplier": SUPPLIERS.get(inv["supplier_id"]),
             "po": POS.get(inv["po_number"]) if inv.get("po_number") else None,
             "history": [i for i in INVOICES.values()
-                        if i["supplier_id"] == inv["supplier_id"] and i["invoice_id"] != inv["invoice_id"]
+                        if inv["supplier_id"] and i["supplier_id"] == inv["supplier_id"] and i["invoice_id"] != inv["invoice_id"]
                         and i["invoice_date"] <= inv["invoice_date"]],
         }
         n = len(state["data"]["history"])
@@ -80,8 +84,11 @@ class RiskInvestigatorAgent:
             inv, po, sup = d["invoice"], d["po"], d["supplier"]
 
             computed = sum((line_total(l) for l in inv["lines"]), Decimal("0"))
-            if computed != D(inv["stated_total"]):
-                add("TOTAL_MISMATCH", f"Stated total {inv['stated_total']} != sum of lines {computed}", "stated_total")
+            tax, other = D(inv.get("tax") or 0), D(inv.get("other_charges") or 0)
+            expected = computed + tax + other
+            if expected != D(inv["stated_total"]):
+                parts = f"sum of lines {computed}" + (f" + tax {tax}" if tax else "") + (f" + other charges {other}" if other else "")
+                add("TOTAL_MISMATCH", f"Stated total {inv['stated_total']} != {parts}", "stated_total")
 
             for prev in d["history"]:
                 same_number = prev["invoice_number"] == inv["invoice_number"]
@@ -106,7 +113,12 @@ class RiskInvestigatorAgent:
                     if D(l["quantity"]) > D(pl["quantity"]):
                         add("QTY_OVER_PO", f"{l['sku']} qty {l['quantity']} > PO qty {pl['quantity']}", l["sku"])
 
-            if sup and inv["bank_account"] != sup["bank_account"]:
+            if not sup:
+                add("SUPPLIER_UNKNOWN", f"Supplier {inv['supplier_id']} is not in the supplier records" if inv["supplier_id"]
+                    else "No supplier ID on the invoice", "supplier_id", hold=True)
+            if not inv["bank_account"]:
+                add("BANK_MISSING", "No bank account on the invoice", "bank_account", hold=True)
+            elif sup and inv["bank_account"] != sup["bank_account"]:
                 add("BANK_CHANGED", "Bank account differs from supplier master record", "bank_account", hold=True)
 
         state["concerns"] = concerns
@@ -153,7 +165,8 @@ class CaseWriterAgent:
         if state["data"] is None:
             rec, stop = "hold_for_person", "invoice not found"
         elif any(c["hold"] for c in open_c):
-            rec, stop = "hold_for_person", "bank details changed"
+            changed = any(c["code"] == "BANK_CHANGED" for c in open_c)
+            rec, stop = "hold_for_person", "bank details changed" if changed else "supplier or bank details are missing"
         elif open_c:
             rec = "reject"
         else:

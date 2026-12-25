@@ -13,7 +13,7 @@ Four agents review a supplier invoice before payment. A person decides.
 
 ## Uploading supplier invoices and saving to Supabase
 
-The first intake mode reads supplier invoices from text or scanned PDFs, one or many at a time. PDFs from `make_invoice_pdfs.py` carry their data inside and are read exactly; any other PDF is read by Claude and the result is validated by code. Scanned PDFs work too: each page without a text layer is first read with OCR (Claude vision, using the same API key; the model is `claude-sonnet-5-6` unless `OCR_MODEL` says otherwise, because smaller models misread low resolution forms). If a required field is not on the document, the app lists what is missing and does not guess. The other modes are a sample invoice (with a tiny preview and a download button) and pasted or uploaded JSON.
+The first intake mode reads supplier invoices from text or scanned PDFs, one or many at a time. PDFs from `make_invoice_pdfs.py` carry their data inside and are read exactly; any other PDF is read by Claude and the result is validated by code. Scanned PDFs work too: each page without a text layer is first read with OCR (Claude vision, using the same API key; the model is `claude-sonnet-5-6` unless `OCR_MODEL` says otherwise, because smaller models misread low resolution forms). If a required field is not on the document, the app does not guess. A missing supplier or bank account puts the invoice on hold for a person; if the number, date, lines or total are missing, the app lists them and shows the text it read. Printed tax and other charges are included in the total check. The other modes are a sample invoice (with a tiny preview and a download button) and pasted or uploaded JSON.
 
 To save uploads and keep past reviews:
 

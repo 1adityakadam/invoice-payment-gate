@@ -207,7 +207,8 @@ def agent_details(state):
     return out
 
 
-CONCERN_LABELS = {
+CONCERN_LABELS = {"SUPPLIER_UNKNOWN": "Unknown supplier", "BANK_MISSING": "No bank account",
+                  
     "TOTAL_MISMATCH": "Total does not match the lines", "POSSIBLE_DUPLICATE": "Possible duplicate invoice", "NO_PO": "No purchase order",
     "SKU_NOT_ON_PO": "SKU not on the purchase order", "PRICE_OVER_PO": "Price over the purchase order",
     "QTY_OVER_PO": "Quantity over the purchase order", "BANK_CHANGED": "Bank details changed",
@@ -271,7 +272,12 @@ def review_cards(items, prefix):
 # ------------------------------------------------------------------ the case view
 def show_case(r, idx):
     if r["error"]:
-        st.error(f"{r['name']}: {r['error']}")
+        if hasattr(r["error"], "text"):
+            st.warning(f"{r['name']}: {r['error']}")
+            with st.expander("Text read from this document"):
+                st.code(r["error"].text, language=None, wrap_lines=True)
+        else:
+            st.error(f"{r['name']}: {r['error']}")
         return
     state, case = r["state"], r["state"]["case"]
     data = state["data"] or {}
@@ -356,6 +362,11 @@ def show_case(r, idx):
     with st.container(border=True):
         st.markdown('<h3 style="font-size:1.05rem;padding:0;margin:0 0 8px">Invoice lines</h3>', unsafe_allow_html=True)
         st.dataframe(line_rows, hide_index=True, width="stretch")
+        extra = [f"{label} {money(inv[k])}" for k, label in (("tax", "Tax"), ("other_charges", "Other charges")) if inv.get(k)]
+        if extra:
+            st.caption(", ".join(extra) + " (as printed on the invoice)")
+        if r.get("method") == "ai" and inv.get("notes"):
+            st.text(f"Reading notes: {inv['notes']}")
         if inv.get("bank_account") and sup.get("bank_account"):
             if inv["bank_account"] == sup["bank_account"]:
                 st.caption(f"Pay to {inv['bank_account']}: matches the supplier record.")
@@ -512,7 +523,7 @@ def page_desk():
             for j in jobs:
                 if j["error"]:
                     st.markdown(f"**{j['name']}**")
-                    st.error(j["error"])
+                    (st.warning if hasattr(j["error"], "text") else st.error)(j["error"])
                     out.append({**j, "state": None, "saved": None, "when": now_label()})
                     continue
                 if len(jobs) > 1:
@@ -540,7 +551,7 @@ def page_desk():
         show_case(results[0], 0)
     else:
         rows = ""
-        unreadable = '<span class="pill gray">Could not read</span>'
+        unreadable = '<span class="pill gray">Not reviewed</span>'
         for r in results:
             case = r["state"]["case"] if r["state"] else None
             rows += (f'<tr><td>{esc(r["name"])}</td><td>{esc(r["invoice_id"] or "-")}</td>'
