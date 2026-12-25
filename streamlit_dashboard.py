@@ -151,12 +151,17 @@ def gate():
 
 @st.cache_resource(show_spinner=False)
 def warm_up():
-    """After the first screen is drawn, load the heavy libraries in the background so the first review starts fast."""
+    """Load the heavy libraries in the background, but only once the user shows intent to review (picked a sample,
+    pasted JSON or uploaded a file). Doing it at page load would compete with the first clicks on a slow server."""
     import importlib
     import threading
 
     def go():
-        names = ["invoice_gate", "pymupdf", "anthropic"] + (["supabase"] if storage.enabled() else [])
+        names = ["invoice_gate", "pymupdf"]
+        if os.getenv("LLM_PROVIDER", "none").strip().lower() == "anthropic" and os.getenv("ANTHROPIC_API_KEY"):
+            names.append("anthropic")
+        if storage.enabled():
+            names.append("supabase")
         for n in names:
             try:
                 importlib.import_module(n)
@@ -366,7 +371,37 @@ def _open_input():
     st.session_state["open_input"] = True
 
 
+KEEP_KEYS = ("mode", "sample_pick", "paste_text")
+
+
+def keep_inputs():
+    """Streamlit forgets a widget's value when the widget is not drawn in a run (page change, other intake mode).
+    Re-assigning the values at the top of each run keeps them, so nothing the user entered is thrown away."""
+    for k in KEEP_KEYS:
+        if k in st.session_state:
+            st.session_state[k] = st.session_state[k]
+
+
+def _sync_pdfs():
+    """Runs when the user adds or removes uploaded PDFs: remember them so they survive a page or mode change."""
+    st.session_state["kept_pdfs"] = {f.name: f.getvalue() for f in (st.session_state.get("pdfs") or [])}
+
+
+def _sync_json():
+    f = st.session_state.get("jsonfile")
+    st.session_state["kept_json"] = f.getvalue().decode("utf-8", "replace") if f else ""
+
+
+def _clear_pdfs():
+    st.session_state["kept_pdfs"] = {}
+
+
+def _clear_json():
+    st.session_state["kept_json"] = ""
+
+
 def page_desk():
+    keep_inputs()
     st.session_state.setdefault("mode", MODES[0])
     results = st.session_state.get("results")
     current = results[0]["invoice_id"] if results and results[0].get("invoice_id") else "New review"
@@ -381,12 +416,16 @@ def page_desk():
     with st.expander(f"New review: {mode}", expanded=st.session_state.get("open_input", not results)):
         if mode == MODES[0]:
             st.write("Upload one or more supplier invoices as text-based PDFs. Each invoice is read and checked before payment.")
-            files = st.file_uploader("Invoice PDFs", type=["pdf"], accept_multiple_files=True, key="pdfs", label_visibility="collapsed")
+            files = st.file_uploader("Invoice PDFs", type=["pdf"], accept_multiple_files=True, key="pdfs", label_visibility="collapsed", on_change=_sync_pdfs)
+            files = list(st.session_state.get("kept_pdfs", {}).items())   # (name, bytes), kept across pages and modes
+            if files and not st.session_state.get("pdfs"):
+                st.markdown(f'<div class="muted">Kept from earlier: {esc(", ".join(n for n, _ in files))}</div>', unsafe_allow_html=True)
+                st.button("Clear kept files", key="clear_pdfs", on_click=_clear_pdfs)
             st.caption(f"Up to {MAX_FILES} files at a time. Use made-up data only; this demo is not set up for real supplier or bank details.")
             if len(files) > MAX_FILES:
                 st.warning(f"Only the first {MAX_FILES} files will be checked.")
         elif mode == MODES[1]:
-            sample_id = st.selectbox("Invoice", list(INVOICES.keys()))
+            sample_id = st.selectbox("Invoice", key="sample_pick", options=list(INVOICES.keys()))
             inv, thumb = INVOICES[sample_id], sample_thumb(sample_id)
             left, right = st.columns([4, 1.3])
             with left:
@@ -403,24 +442,29 @@ def page_desk():
                     st.info("No PDF is available for this sample invoice.")
         else:
             st.write("Upload an invoice as a JSON file, or paste it below. Same format as the example.")
-            up = st.file_uploader("Invoice file (.json)", type=["json"])
-            pasted = st.text_area("Or paste invoice JSON", value="", height=200, placeholder=EXAMPLE)
+            up = st.file_uploader("Invoice file (.json)", type=["json"], key="jsonfile", on_change=_sync_json)
+            if st.session_state.get("kept_json") and not up:
+                st.markdown('<div class="muted">A JSON file from earlier is kept and will be used.</div>', unsafe_allow_html=True)
+                st.button("Clear kept file", key="clear_json", on_click=_clear_json)
+            pasted = st.text_area("Or paste invoice JSON", value="", height=200, placeholder=EXAMPLE, key="paste_text")
             with st.expander("Show example format"):
                 st.code(EXAMPLE, language="json")
         run = st.button("Review for payment", type="primary", width="stretch", disabled=(mode == MODES[0] and not files))
 
+    if (mode == MODES[0] and files) or mode != MODES[0]:
+        warm_up()   # intent shown: preload the review engine while the user finishes
+
     def build_jobs():
         jobs = []
         if mode == MODES[0]:
-            for f in files[:MAX_FILES]:
-                data = f.getvalue()
+            for fname, data in files[:MAX_FILES]:
                 rec, method, err = extract_record(data)
-                jobs.append({"name": f.name, "invoice": rec, "invoice_id": rec["invoice_id"] if rec else None,
+                jobs.append({"name": fname, "invoice": rec, "invoice_id": rec["invoice_id"] if rec else None,
                              "source": ("pdf-" + method) if method else None, "method": method, "pdf": data, "error": err})
         elif mode == MODES[1]:
             jobs.append({"name": sample_id, "invoice": None, "invoice_id": sample_id, "source": "sample", "method": None, "pdf": None, "error": None})
         else:
-            text = up.getvalue().decode("utf-8", "replace") if up else pasted.strip()
+            text = st.session_state.get("kept_json") or pasted.strip()
             rec, err = None, None
             if not text:
                 err = "Upload a JSON file or paste an invoice first."
@@ -569,5 +613,5 @@ with st.sidebar:
         st.page_link(p)
     st.markdown(f'<div class="side-note">{svg(LEDGER, "#94a3b8", 18)}<span>Demo. Use made-up data only.</span></div>',
                 unsafe_allow_html=True)
+keep_inputs()   # runs on every page, so the intake choices survive a page change
 nav.run()
-warm_up()   # after the first screen is drawn
