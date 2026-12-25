@@ -415,7 +415,7 @@ def page_desk():
     files, up, pasted, sample_id = [], None, "", None
     with st.expander(f"New review: {mode}", expanded=st.session_state.get("open_input", not results)):
         if mode == MODES[0]:
-            st.write("Upload one or more supplier invoices as text-based PDFs. Each invoice is read and checked before payment.")
+            st.write("Upload one or more supplier invoices as text or scanned PDFs. Each invoice is read and checked before payment.")
             files = st.file_uploader("Invoice PDFs", type=["pdf"], accept_multiple_files=True, key="pdfs", label_visibility="collapsed", on_change=_sync_pdfs)
             files = list(st.session_state.get("kept_pdfs", {}).items())   # (name, bytes), kept across pages and modes
             if files and not st.session_state.get("pdfs"):
