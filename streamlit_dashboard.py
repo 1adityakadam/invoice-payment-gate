@@ -9,7 +9,6 @@ import streamlit as st
 
 import storage
 from agents import INVOICES, POS, SUPPLIERS
-from invoice_gate import ORDER, stream_review
 from pdf_reader import extract_record, normalize, validate
 
 st.set_page_config(page_title="Invoice Payment Gate", page_icon=":material/receipt_long:", layout="wide")
@@ -125,7 +124,9 @@ def pretty_when(iso):
         return iso[:16]
 
 
+@st.cache_resource(show_spinner=False)
 def sample_pdf(iid):
+    """A sample PDF's bytes, read from disk once and then shared by reference (never re-read or copied)."""
     path = os.path.join(PDF_DIR, iid + ".pdf")
     return open(path, "rb").read() if os.path.exists(path) else None
 
@@ -136,46 +137,61 @@ def first_page_png(pdf_bytes, dpi):
 
 
 @st.cache_resource(show_spinner=False)
-def thumbs():
-    """Tiny blurry first-page thumbnails of every sample PDF. Built once per server start, shared by all visitors."""
-    out = {}
-    for iid in INVOICES:
-        data = sample_pdf(iid)
-        if data:
-            out[iid] = first_page_png(data, THUMB_DPI)
-    return out
+def sample_thumb(rid):
+    """Tiny blurry first-page preview of ONE sample PDF. Made only when that sample is picked, then cached."""
+    data = sample_pdf(rid)
+    return first_page_png(data, THUMB_DPI) if data else None
 
 
-thumbs()   # warm the cache at start so the first click is instant
+def gate():
+    """The agent graph module (it pulls in langgraph). Imported on first use, not when the page loads."""
+    import importlib
+    return importlib.import_module("invoice_gate")
 
 
-@st.cache_data(show_spinner=False, max_entries=24)
-def page_png(pdf_bytes, dpi):
-    return first_page_png(pdf_bytes, dpi)
+@st.cache_resource(show_spinner=False)
+def warm_up():
+    """After the first screen is drawn, load the heavy libraries in the background so the first review starts fast."""
+    import importlib
+    import threading
+
+    def go():
+        names = ["invoice_gate", "pymupdf", "anthropic"] + (["supabase"] if storage.enabled() else [])
+        for n in names:
+            try:
+                importlib.import_module(n)
+            except Exception:
+                pass
+    threading.Thread(target=go, daemon=True).start()
+    return True
 
 
-@st.cache_data(ttl=120, show_spinner=False)
+@st.cache_resource(ttl=120, show_spinner=False)
 def load_saved(limit):
     """Saved reviews from Supabase. Only called when the user asks, then cached for two minutes."""
     return storage.recent_reviews(limit)
 
 
-@st.cache_data(ttl=300, show_spinner=False, max_entries=10)
-def fetch_pdf(path):
-    """One stored PDF, fetched only when the user clicks View PDF on it."""
-    return storage.download(path)
+@st.cache_resource(ttl=300, show_spinner=False, max_entries=10)
+def stored_pdf(path):
+    """One stored PDF and its page image, fetched and rendered once when View PDF is clicked, then shared by reference
+    (the History page and any other view reuse it). A failed fetch raises, so a failure is never cached."""
+    data = storage.download(path)
+    if not data:
+        raise LookupError(path)
+    return data, first_page_png(data, VIEW_DPI)
 
 
-def steps_html(status, detail=None):
+def steps_html(status, detail=None, live=False):
     """Four agent cards in a row (used live while running, and for the final result)."""
     cards = []
-    for _, agent in ORDER:
+    for _, agent in gate().ORDER:
         s = status[agent]
         title, doing = AGENTS[agent]
         line = doing if s == "Running" else (detail or {}).get(agent, "Waiting" if s == "Pending" else s)
         cards.append(f'<div class="pstep {s.lower()}"><div class="h">{STATE_ICON.get(s, STATE_ICON["Pending"])}{title}</div>'
                      f'<div class="d">{esc(line)}</div><div class="st">{"" if s == "Running" else s}</div></div>')
-    return '<div class="pipe">' + "".join(cards) + "</div>"
+    return '<div class="pipe">' + "".join(cards) + "</div>" + ('<div style="height:16px"></div>' if live else "")
 
 
 def agent_details(state):
@@ -225,12 +241,13 @@ def saved_items(rows):
 
 @st.dialog("Stored invoice PDF", width="large")
 def view_pdf(path, record_id):
-    with st.spinner("Loading this PDF"):
-        data = fetch_pdf(path)
-    if not data:
+    try:
+        with st.spinner("Loading this PDF"):
+            data, png = stored_pdf(path)
+    except Exception:
         st.error("Could not load this PDF.")
         return
-    st.image(page_png(data, VIEW_DPI), caption=f"{record_id}, page 1", width="stretch")
+    st.image(png, caption=f"{record_id}, page 1", width="stretch")
     st.download_button("Download PDF", data, file_name=f"{record_id}.pdf", mime="application/pdf", width="stretch",
                        icon=":material/download:")
 
@@ -370,7 +387,7 @@ def page_desk():
                 st.warning(f"Only the first {MAX_FILES} files will be checked.")
         elif mode == MODES[1]:
             sample_id = st.selectbox("Invoice", list(INVOICES.keys()))
-            inv, thumb = INVOICES[sample_id], thumbs().get(sample_id)
+            inv, thumb = INVOICES[sample_id], sample_thumb(sample_id)
             left, right = st.columns([4, 1.3])
             with left:
                 st.markdown(f"**{inv['invoice_number']}** ({sample_id})")
@@ -420,19 +437,20 @@ def page_desk():
         return jobs
 
     def run_one(job, pause):
-        status, detail, final = {a: "Pending" for _, a in ORDER}, {}, None
+        G = gate()
+        status, detail, final = {a: "Pending" for _, a in G.ORDER}, {}, None
         board = st.empty()
         status["RecordReader"] = "Running"
-        board.markdown(steps_html(status), unsafe_allow_html=True)
+        board.markdown(steps_html(status, live=True), unsafe_allow_html=True)
         time.sleep(pause)   # short pause so each stage is visible; the checks themselves take milliseconds
-        for i, (_, agent, state) in enumerate(stream_review(job["invoice_id"], job["invoice"]), 1):
+        for i, (_, agent, state) in enumerate(G.stream_review(job["invoice_id"], job["invoice"]), 1):
             final = state
             status[agent] = state["status"][agent]
             detail[agent] = (state["logs"][-1].split(": ", 1)[-1] if state["logs"] else "Done").replace("_", " ")
-            nxt = ORDER[i][1] if i < len(ORDER) else None
+            nxt = G.ORDER[i][1] if i < len(G.ORDER) else None
             if nxt and status[agent] != "Failed":
                 status[nxt] = "Running"
-            board.markdown(steps_html(status, detail), unsafe_allow_html=True)
+            board.markdown(steps_html(status, detail, live=True), unsafe_allow_html=True)
             if nxt:
                 time.sleep(pause)
         return final
@@ -521,16 +539,24 @@ def page_history():
                 view_pdf(it["path"], it["record_id"])
 
 
+@st.cache_resource(show_spinner=False)
+def ref_rows():
+    """Supplier and PO tables, built once and shared."""
+    sup = [{"Supplier": s["supplier_id"], "Name": s["name"], "Bank account on file": s["bank_account"]} for s in SUPPLIERS.values()]
+    pos = [{"PO": p["po_number"], "Supplier": p["supplier_id"], "SKU": l["sku"], "Description": l.get("description", ""),
+            "Qty": l["quantity"], "Unit price": l["unit_price"], "Amended price": (p.get("price_amendments") or {}).get(l["sku"], "")}
+           for p in POS.values() for l in p["lines"]]
+    return sup, pos
+
+
 def page_refs():
     st.markdown('<div class="crumb">Suppliers and Purchase Orders</div>', unsafe_allow_html=True)
     st.caption("The master data the agents compare invoices against. These are made-up sample records.")
+    sup, pos = ref_rows()
     st.markdown("**Suppliers**")
-    st.dataframe([{"Supplier": s["supplier_id"], "Name": s["name"], "Bank account on file": s["bank_account"]} for s in SUPPLIERS.values()],
-                 width="stretch", hide_index=True)
+    st.dataframe(sup, width="stretch", hide_index=True)
     st.markdown("**Purchase orders**")
-    st.dataframe([{"PO": p["po_number"], "Supplier": p["supplier_id"], "SKU": l["sku"], "Description": l.get("description", ""),
-                   "Qty": l["quantity"], "Unit price": l["unit_price"], "Amended price": (p.get("price_amendments") or {}).get(l["sku"], "")}
-                  for p in POS.values() for l in p["lines"]], width="stretch", hide_index=True)
+    st.dataframe(pos, width="stretch", hide_index=True)
 
 
 pages = [st.Page(page_desk, title="Review Desk", icon=":material/receipt_long:", default=True),
@@ -544,3 +570,4 @@ with st.sidebar:
     st.markdown(f'<div class="side-note">{svg(LEDGER, "#94a3b8", 18)}<span>Demo. Use made-up data only.</span></div>',
                 unsafe_allow_html=True)
 nav.run()
+warm_up()   # after the first screen is drawn
