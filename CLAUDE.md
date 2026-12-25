@@ -11,10 +11,10 @@ Standing instructions for anyone (human or AI agent) working in this repo. They 
 ## UI
 
 - No emoji anywhere in the UI. Use inline SVG icons, or Streamlit Material icons (`:material/...:`).
-- The three apps share one layout (the claim-denial-checker one): sidebar nav with brand and demo note, breadcrumb and intake picker on top, collapsible "New review" panel, verdict pill, metric tiles, banner with AI summary, horizontal agent pipeline, Past Reviews panel. Each app keeps its own accent so they do not look identical:
-  - claim-denial-checker: navy sidebar, Past Reviews panel on the right, mode buttons, warnings and fixes tables.
-  - invoice-payment-gate: deep green sidebar, Past Reviews rail on the left, segmented intake control, pipeline under the banner, concerns and invoice lines tables.
-  - warehouse-count-auditor: charcoal sidebar with orange accent, pill intake picker, Past Audits panel under the results, stock gap bar and tabs (Concerns, Explanations, SOP, Agents, Logs).
+- The three apps share one layout (the claim-denial-checker one): sidebar nav with brand and demo note, breadcrumb and intake picker on top, collapsible "New review" panel, verdict pill, metric tiles, banner with AI summary, horizontal agent pipeline. Past Reviews is its own page (not on the main page) with a Load saved reviews button. Each app keeps its own accent so they do not look identical:
+  - claim-denial-checker: navy sidebar, mode buttons, warnings and fixes tables.
+  - invoice-payment-gate: deep green sidebar, segmented intake control, pipeline under the banner, concerns and invoice lines tables.
+  - warehouse-count-auditor: charcoal sidebar with orange accent, pill intake picker, stock gap bar and tabs (Concerns, Explanations, SOP, Agents, Logs).
 - Show real progress while a review runs (one card per agent, spinner on the running one, overall bar for multiple files).
 - Only show things that are real. Do not add badges, pages or profile cards that claim something untrue. Examples to avoid: "HIPAA Compliant", a fake user name, pages with nothing behind them.
 - Escape every user-derived string (file names, claim ids, notes) with `html.escape` before putting it in `unsafe_allow_html` markup.
