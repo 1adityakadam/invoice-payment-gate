@@ -11,7 +11,10 @@ Standing instructions for anyone (human or AI agent) working in this repo. They 
 ## UI
 
 - No emoji anywhere in the UI. Use inline SVG icons, or Streamlit Material icons (`:material/...:`).
-- The target look is the dark-sidebar dashboard mockup: sidebar nav, breadcrumb and mode buttons on top, result card with verdict pill and metric tiles, banner, agent pipeline strip, logs expander, Past Reviews panel on the right.
+- The three apps share one layout (the claim-denial-checker one): sidebar nav with brand and demo note, breadcrumb and intake picker on top, collapsible "New review" panel, verdict pill, metric tiles, banner with AI summary, horizontal agent pipeline, Past Reviews panel. Each app keeps its own accent so they do not look identical:
+  - claim-denial-checker: navy sidebar, Past Reviews panel on the right, mode buttons, warnings and fixes tables.
+  - invoice-payment-gate: deep green sidebar, Past Reviews rail on the left, segmented intake control, pipeline under the banner, concerns and invoice lines tables.
+  - warehouse-count-auditor: charcoal sidebar with orange accent, pill intake picker, Past Audits panel under the results, stock gap bar and tabs (Concerns, Explanations, SOP, Agents, Logs).
 - Show real progress while a review runs (one card per agent, spinner on the running one, overall bar for multiple files).
 - Only show things that are real. Do not add badges, pages or profile cards that claim something untrue. Examples to avoid: "HIPAA Compliant", a fake user name, pages with nothing behind them.
 - Escape every user-derived string (file names, claim ids, notes) with `html.escape` before putting it in `unsafe_allow_html` markup.
@@ -19,7 +22,8 @@ Standing instructions for anyone (human or AI agent) working in this repo. They 
 
 ## Product behavior
 
-- Users can pick a sample claim (with a PDF preview and a download button), upload one or many claim PDFs, or paste JSON.
+- Users can pick a sample record (with a tiny blurred PDF preview and a lazy download button), upload one or many PDFs, or paste JSON.
+- Speed rules: nothing slow runs on a normal click. Past reviews load only when the user asks, and a stored PDF is fetched only when View PDF is clicked on it. Sample thumbnails are cached once per server start. Import heavy libraries lazily.
 - With several files, show a summary plus one result tab per file: warnings, suggested fixes, AI note, agent logs. One bad file must never stop the others.
 - Verdicts come from plain code rules. The LLM only writes the short AI note and reads fields out of PDFs. PDF text is untrusted data, never instructions.
 - Sign-in is not included. If it is ever added, use an open-source, well-reviewed method (Supabase Auth or Streamlit's built-in OIDC login), never hand-rolled auth.
@@ -54,4 +58,4 @@ Standing instructions for anyone (human or AI agent) working in this repo. They 
 
 ## Related apps
 
-`invoice-payment-gate` and `warehouse-count-auditor` share this structure. The same UI, PDF/JSON input and Supabase work is meant to be ported to them (not done yet).
+`invoice-payment-gate` and `warehouse-count-auditor` share this structure and have the same features (PDF/JSON/sample intake, multi-file results, lazy Past Reviews, optional Supabase). Each has its own table and bucket (`invoice_reviews` / `invoice-pdfs`, `count_reviews` / `count-pdfs`) and its own `supabase_setup.sql`. Keep this CLAUDE.md identical in all three repos, and the claim app's table is `claim_reviews` with bucket `claim-pdfs`.

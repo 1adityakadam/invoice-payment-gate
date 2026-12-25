@@ -17,11 +17,26 @@ graph.add_edge("writer", END)
 gate_graph = graph.compile()
 
 
-def review_invoice(invoice_id):
-    state = {"invoice_id": invoice_id, "data": None, "concerns": [], "rebuttals": {}, "case": {}, "logs": [],
-             "status": {"RecordReader": "Pending", "RiskInvestigator": "Pending",
-                        "SupplierAdvocate": "Pending", "CaseWriter": "Pending"}}
-    return gate_graph.invoke(state)
+ORDER = [("reader", "RecordReader"), ("investigator", "RiskInvestigator"), ("advocate", "SupplierAdvocate"), ("writer", "CaseWriter")]
+
+
+def new_state(invoice_id, invoice=None):
+    return {"invoice_id": invoice_id, "invoice": invoice, "data": None, "concerns": [], "rebuttals": {}, "case": {}, "logs": [],
+            "status": {"RecordReader": "Pending", "RiskInvestigator": "Pending",
+                       "SupplierAdvocate": "Pending", "CaseWriter": "Pending"}}
+
+
+def review_invoice(invoice_id, invoice=None):
+    """Review a sample invoice by id, or any invoice dict passed in `invoice`."""
+    return gate_graph.invoke(new_state(invoice_id, invoice))
+
+
+def stream_review(invoice_id, invoice=None):
+    """Yields (node, agent_name, state) after each agent finishes, so a UI can show live progress."""
+    state = new_state(invoice_id, invoice)
+    for update in gate_graph.stream(state, stream_mode="updates"):
+        node = next(iter(update))
+        yield node, dict(ORDER)[node], update[node]
 
 
 if __name__ == "__main__":

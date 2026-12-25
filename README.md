@@ -11,6 +11,18 @@ Four agents review a supplier invoice before payment. A person decides.
 
 `llm.py` reads `LLM_PROVIDER`, `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` from `.env` and adds a short AI note to the final case. If the key is missing or the call fails, the app still works without the note.
 
+## Uploading supplier invoices and saving to Supabase
+
+The first intake mode reads supplier invoices from text-based PDFs, one or many at a time. PDFs from `make_invoice_pdfs.py` carry their data inside and are read exactly; any other text-based PDF is read by Claude and the result is validated by code. Scans (images) are not supported. The other modes are a sample invoice (with a tiny preview and a download button) and pasted or uploaded JSON.
+
+To save uploads and keep past reviews:
+
+1. Create a free project at supabase.com (or reuse the one from another app).
+2. SQL Editor: paste and run `supabase_setup.sql` (makes a private `invoice-pdfs` bucket and a `invoice_reviews` table).
+3. Project Settings > API Keys: copy the Project URL and the secret key into `.env` (or Render's environment variables) as `SUPABASE_URL` and `SUPABASE_SERVICE_KEY`.
+
+Without these the app works the same but saves nothing. Past reviews load only when you ask, and a stored PDF is fetched only when you click View PDF on it. The service key stays on the server and the bucket is private. Use made-up data only.
+
 ## Run
 
 ```bash

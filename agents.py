@@ -20,6 +20,7 @@ PRICE_TOLERANCE = Decimal("0.02")   # 2% over PO price is allowed
 
 class AgentState(TypedDict):
     invoice_id: str
+    invoice: Dict
     data: Dict
     concerns: List[Dict]
     rebuttals: Dict
@@ -42,7 +43,7 @@ class RecordReaderAgent:
 
     def __call__(self, state: AgentState) -> AgentState:
         state["status"]["RecordReader"] = "Running"
-        inv = INVOICES.get(state["invoice_id"])
+        inv = state.get("invoice") or INVOICES.get(state["invoice_id"])   # an uploaded invoice wins over the samples
         if inv is None:
             state["data"] = None
             state["logs"].append("RecordReader: invoice not found")
@@ -56,7 +57,8 @@ class RecordReaderAgent:
                         if i["supplier_id"] == inv["supplier_id"] and i["invoice_id"] != inv["invoice_id"]
                         and i["invoice_date"] <= inv["invoice_date"]],
         }
-        state["logs"].append(f"RecordReader: loaded {inv['invoice_id']} with {len(state['data']['history'])} earlier invoices")
+        n = len(state["data"]["history"])
+        state["logs"].append(f"RecordReader: loaded {inv['invoice_id']} with {n} earlier invoice{'s' if n != 1 else ''}")
         state["status"]["RecordReader"] = "Done"
         return state
 
@@ -108,7 +110,7 @@ class RiskInvestigatorAgent:
                 add("BANK_CHANGED", "Bank account differs from supplier master record", "bank_account", hold=True)
 
         state["concerns"] = concerns
-        state["logs"].append(f"RiskInvestigator: raised {len(concerns)} concerns")
+        state["logs"].append(f"RiskInvestigator: raised {len(concerns)} concern{'s' if len(concerns) != 1 else ''}")
         state["status"]["RiskInvestigator"] = "Done"
         return state
 
@@ -134,7 +136,7 @@ class SupplierAdvocateAgent:
                 if new_price is not None and billed <= D(new_price):
                     out[c["id"]] = f"Signed PO amendment sets {c['sku']} to {new_price}"
         state["rebuttals"] = out
-        state["logs"].append(f"SupplierAdvocate: offered {len(out)} explanations")
+        state["logs"].append(f"SupplierAdvocate: offered {len(out)} explanation{'s' if len(out) != 1 else ''}")
         state["status"]["SupplierAdvocate"] = "Done"
         return state
 
