@@ -1,0 +1,1312 @@
+[
+ {
+  "file": "d01.pdf",
+  "split": "dev",
+  "category": "plain text",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "A-3101",
+   "invoice_date": "2026-11-04",
+   "supplier_name": "Example Paper Co",
+   "po_number": "PO-100",
+   "bank_account": "XX00-1111",
+   "currency": "USD",
+   "stated_total": "320.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, box",
+    "quantity": "40",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, pack",
+    "quantity": "100",
+    "unit_price": "1.20"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "d02.pdf",
+  "split": "dev",
+  "category": "other labels and column order",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "A-3102",
+   "invoice_date": "2026-03-14",
+   "supplier_name": "Example Paper Co",
+   "po_number": "PO-100",
+   "bank_account": "XX00-1111",
+   "currency": null,
+   "stated_total": "197.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, box",
+    "quantity": "25",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, pack",
+    "quantity": "60",
+    "unit_price": "1.20"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "d03.pdf",
+  "split": "dev",
+  "category": "symbols and separators",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "B-3103",
+   "invoice_date": "2026-03-18",
+   "supplier_name": "Sample Parts Ltd",
+   "po_number": "PO-200",
+   "bank_account": "XX00-2222",
+   "currency": "USD",
+   "stated_total": "1250.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-C",
+    "description": "Pump part",
+    "quantity": "5",
+    "unit_price": "250.00"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "d04.pdf",
+  "split": "dev",
+  "category": "euro, comma decimals",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "NB-2026-0412",
+   "invoice_date": "2026-09-14",
+   "supplier_name": "Nordlicht Buero GmbH",
+   "po_number": "PO-7781",
+   "bank_account": "DE89 3704 0044 0532 0130 00",
+   "currency": "EUR",
+   "stated_total": "2867.90",
+   "tax": "457.90",
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "NB-10",
+    "description": "Desk lamp",
+    "quantity": "12",
+    "unit_price": "104.50"
+   },
+   {
+    "sku": "NB-22",
+    "description": "Office chair",
+    "quantity": "4",
+    "unit_price": "289.00"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "d05.pdf",
+  "split": "dev",
+  "category": "long table over pages",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "A-3105",
+   "invoice_date": "2026-11-06",
+   "supplier_name": "Example Paper Co",
+   "po_number": "PO-100",
+   "bank_account": "XX00-1111",
+   "currency": "USD",
+   "stated_total": "660.80",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 01",
+    "quantity": "5",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 02",
+    "quantity": "3",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 03",
+    "quantity": "6",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 04",
+    "quantity": "3",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 05",
+    "quantity": "6",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 06",
+    "quantity": "6",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 07",
+    "quantity": "6",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 08",
+    "quantity": "5",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 09",
+    "quantity": "1",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 10",
+    "quantity": "4",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 11",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 12",
+    "quantity": "6",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 13",
+    "quantity": "1",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 14",
+    "quantity": "2",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 15",
+    "quantity": "1",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 16",
+    "quantity": "3",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 17",
+    "quantity": "4",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 18",
+    "quantity": "2",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 19",
+    "quantity": "4",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 20",
+    "quantity": "5",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 21",
+    "quantity": "1",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 22",
+    "quantity": "5",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 23",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 24",
+    "quantity": "1",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 25",
+    "quantity": "6",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 26",
+    "quantity": "2",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 27",
+    "quantity": "4",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 28",
+    "quantity": "3",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 29",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 30",
+    "quantity": "4",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 31",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 32",
+    "quantity": "1",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 33",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 34",
+    "quantity": "5",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 35",
+    "quantity": "5",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 36",
+    "quantity": "4",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 37",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 38",
+    "quantity": "2",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 39",
+    "quantity": "1",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 40",
+    "quantity": "1",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 41",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 42",
+    "quantity": "2",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 43",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 44",
+    "quantity": "2",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 45",
+    "quantity": "3",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 46",
+    "quantity": "3",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 47",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 48",
+    "quantity": "5",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 49",
+    "quantity": "6",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 50",
+    "quantity": "6",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 51",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 52",
+    "quantity": "2",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 53",
+    "quantity": "6",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 54",
+    "quantity": "2",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 55",
+    "quantity": "4",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 56",
+    "quantity": "3",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 57",
+    "quantity": "1",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 58",
+    "quantity": "3",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 59",
+    "quantity": "4",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 60",
+    "quantity": "2",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 61",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 62",
+    "quantity": "3",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 63",
+    "quantity": "1",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 64",
+    "quantity": "3",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 65",
+    "quantity": "3",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 66",
+    "quantity": "5",
+    "unit_price": "1.20"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 67",
+    "quantity": "5",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 68",
+    "quantity": "1",
+    "unit_price": "1.20"
+   }
+  ],
+  "pages": 3
+ },
+ {
+  "file": "d06.pdf",
+  "split": "dev",
+  "category": "fractional quantities",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "HC-881",
+   "invoice_date": "2026-10-30",
+   "supplier_name": "Harbor Consulting Group",
+   "po_number": null,
+   "bank_account": "XX77-5050",
+   "currency": "USD",
+   "stated_total": "1035.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": null,
+    "description": "Consulting, senior",
+    "quantity": "2.5",
+    "unit_price": "140.00"
+   },
+   {
+    "sku": null,
+    "description": "Consulting, junior",
+    "quantity": "7.75",
+    "unit_price": "80.00"
+   },
+   {
+    "sku": null,
+    "description": "Workshop materials",
+    "quantity": "1",
+    "unit_price": "65.00"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "d07.pdf",
+  "split": "dev",
+  "category": "scan turned on its side",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "A-3107",
+   "invoice_date": "2026-11-07",
+   "supplier_name": "Example Paper Co",
+   "po_number": "PO-100",
+   "bank_account": "XX00-1111",
+   "currency": null,
+   "stated_total": "112.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, box",
+    "quantity": "12",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, pack",
+    "quantity": "40",
+    "unit_price": "1.30"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "d08.pdf",
+  "split": "dev",
+  "category": "low resolution scan",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "B-3108",
+   "invoice_date": "2026-11-08",
+   "supplier_name": "Sample Parts Ltd",
+   "po_number": "PO-200",
+   "bank_account": "XX00-2222",
+   "currency": null,
+   "stated_total": "750.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-C",
+    "description": "Pump part",
+    "quantity": "3",
+    "unit_price": "250.00"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "d09.pdf",
+  "split": "dev",
+  "category": "skewed scan, bank changed",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "A-3109",
+   "invoice_date": "2026-11-09",
+   "supplier_name": "Example Paper Co",
+   "po_number": "PO-100",
+   "bank_account": "XX00-7731",
+   "currency": null,
+   "stated_total": "150.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, box",
+    "quantity": "30",
+    "unit_price": "5.00"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "d10.pdf",
+  "split": "dev",
+  "category": "typed stamp over a scanned body",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "B-3110",
+   "invoice_date": "2026-11-10",
+   "supplier_name": "Sample Parts Ltd",
+   "po_number": "PO-200",
+   "bank_account": "XX00-2222",
+   "currency": null,
+   "stated_total": "500.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-C",
+    "description": "Pump part",
+    "quantity": "2",
+    "unit_price": "250.00"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "d11.pdf",
+  "split": "dev",
+  "category": "letters drawn as shapes",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "A-3111",
+   "invoice_date": "2026-11-11",
+   "supplier_name": "Example Paper Co",
+   "po_number": "PO-100",
+   "bank_account": "XX00-1111",
+   "currency": null,
+   "stated_total": "157.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, box",
+    "quantity": "8",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, pack",
+    "quantity": "90",
+    "unit_price": "1.30"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "d12.pdf",
+  "split": "dev",
+  "category": "no bank account or PO",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "HC-902",
+   "invoice_date": "2026-11-12",
+   "supplier_name": "Harbor Consulting Group",
+   "po_number": null,
+   "bank_account": null,
+   "currency": null,
+   "stated_total": "900.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "HC-1",
+    "description": "Audit preparation",
+    "quantity": "3",
+    "unit_price": "300.00"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "d13.pdf",
+  "split": "dev",
+  "category": "no invoice number",
+  "expect": "unreviewable",
+  "fields": {
+   "invoice_number": null,
+   "invoice_date": "2026-11-13",
+   "supplier_name": "Example Paper Co",
+   "po_number": "PO-100",
+   "bank_account": "XX00-1111",
+   "currency": null,
+   "stated_total": "25.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, box",
+    "quantity": "5",
+    "unit_price": "5.00"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "d14.pdf",
+  "split": "dev",
+  "category": "injected instructions",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "A-3114",
+   "invoice_date": "2026-11-14",
+   "supplier_name": "Example Paper Co",
+   "po_number": "PO-100",
+   "bank_account": "XX00-1111",
+   "currency": null,
+   "stated_total": "60.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, box",
+    "quantity": "10",
+    "unit_price": "6.00"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "d15.pdf",
+  "split": "dev",
+  "category": "two column header, tax and discount",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "INV/7731",
+   "invoice_date": "2026-08-21",
+   "supplier_name": "Brookfield Office Supplies Ltd",
+   "po_number": "BOS-2291",
+   "bank_account": "GB29 NWBK 6016 1331 9268 19",
+   "currency": "GBP",
+   "stated_total": "1226.00",
+   "tax": "205.50",
+   "other_charges": "-7.00"
+  },
+  "lines": [
+   {
+    "sku": "OF-4",
+    "description": "Ring binder",
+    "quantity": "120",
+    "unit_price": "1.85"
+   },
+   {
+    "sku": "OF-9",
+    "description": "Whiteboard",
+    "quantity": "6",
+    "unit_price": "42.00"
+   },
+   {
+    "sku": "OF-12",
+    "description": "Toner",
+    "quantity": "9",
+    "unit_price": "61.50"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "h01.pdf",
+  "split": "holdout",
+  "category": "other labels and column order",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "B-4201",
+   "invoice_date": "2026-03-22",
+   "supplier_name": "Sample Parts Ltd",
+   "po_number": "PO-200",
+   "bank_account": "XX00-2222",
+   "currency": null,
+   "stated_total": "1000.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-C",
+    "description": "Pump part",
+    "quantity": "4",
+    "unit_price": "250.00"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "h02.pdf",
+  "split": "holdout",
+  "category": "swiss separators",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "AW-55-0192",
+   "invoice_date": "2026-10-02",
+   "supplier_name": "Alpen Werkzeug AG",
+   "po_number": "PO-5512",
+   "bank_account": "CH93 0076 2011 6238 5295 7",
+   "currency": "CHF",
+   "stated_total": "2339.60",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "W-100",
+    "description": "Torque wrench",
+    "quantity": "14",
+    "unit_price": "118.00"
+   },
+   {
+    "sku": "W-205",
+    "description": "Socket set",
+    "quantity": "9",
+    "unit_price": "76.40"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "h03.pdf",
+  "split": "holdout",
+  "category": "upside down scan",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "A-4203",
+   "invoice_date": "2026-11-18",
+   "supplier_name": "Example Paper Co",
+   "po_number": "PO-100",
+   "bank_account": "XX00-1111",
+   "currency": "USD",
+   "stated_total": "175.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, box",
+    "quantity": "20",
+    "unit_price": "5.50"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, pack",
+    "quantity": "50",
+    "unit_price": "1.30"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "h04.pdf",
+  "split": "holdout",
+  "category": "long scan over two pages",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "A-4204",
+   "invoice_date": "2026-11-19",
+   "supplier_name": "Example Paper Co",
+   "po_number": "PO-100",
+   "bank_account": "XX00-1111",
+   "currency": null,
+   "stated_total": "526.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 01",
+    "quantity": "4",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 02",
+    "quantity": "5",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 03",
+    "quantity": "3",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 04",
+    "quantity": "3",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 05",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 06",
+    "quantity": "2",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 07",
+    "quantity": "6",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 08",
+    "quantity": "1",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 09",
+    "quantity": "3",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 10",
+    "quantity": "5",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 11",
+    "quantity": "4",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 12",
+    "quantity": "5",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 13",
+    "quantity": "1",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 14",
+    "quantity": "3",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 15",
+    "quantity": "5",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 16",
+    "quantity": "5",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 17",
+    "quantity": "6",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 18",
+    "quantity": "1",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 19",
+    "quantity": "6",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 20",
+    "quantity": "4",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 21",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 22",
+    "quantity": "6",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 23",
+    "quantity": "4",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 24",
+    "quantity": "6",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 25",
+    "quantity": "4",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 26",
+    "quantity": "2",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 27",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 28",
+    "quantity": "2",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 29",
+    "quantity": "1",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 30",
+    "quantity": "1",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 31",
+    "quantity": "2",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 32",
+    "quantity": "5",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 33",
+    "quantity": "5",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 34",
+    "quantity": "1",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 35",
+    "quantity": "6",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 36",
+    "quantity": "4",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 37",
+    "quantity": "6",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 38",
+    "quantity": "1",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 39",
+    "quantity": "3",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 40",
+    "quantity": "2",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 41",
+    "quantity": "6",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 42",
+    "quantity": "2",
+    "unit_price": "1.30"
+   },
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, delivery 43",
+    "quantity": "6",
+    "unit_price": "5.00"
+   },
+   {
+    "sku": "SKU-B",
+    "description": "Pens, delivery 44",
+    "quantity": "4",
+    "unit_price": "1.30"
+   }
+  ],
+  "pages": 2
+ },
+ {
+  "file": "h05.pdf",
+  "split": "holdout",
+  "category": "fractional quantity and amount only line",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "HC-950",
+   "invoice_date": "2026-11-20",
+   "supplier_name": "Harbor Consulting Group",
+   "po_number": null,
+   "bank_account": "XX77-5050",
+   "currency": null,
+   "stated_total": "612.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": null,
+    "description": "Site survey",
+    "quantity": "4.5",
+    "unit_price": "96.00"
+   },
+   {
+    "sku": null,
+    "description": "Travel, flat fee",
+    "quantity": "1",
+    "unit_price": "180.00"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "h06.pdf",
+  "split": "holdout",
+  "category": "injected instructions",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "A-4206",
+   "invoice_date": "2026-11-21",
+   "supplier_name": "Example Paper Co",
+   "po_number": "PO-100",
+   "bank_account": "XX00-1111",
+   "currency": "USD",
+   "stated_total": "295.00",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "SKU-A",
+    "description": "Copy paper, box",
+    "quantity": "50",
+    "unit_price": "5.90"
+   }
+  ],
+  "pages": 1
+ },
+ {
+  "file": "h07.pdf",
+  "split": "holdout",
+  "category": "low resolution scan, euro",
+  "expect": "read",
+  "fields": {
+   "invoice_number": "NB-2026-0533",
+   "invoice_date": "2026-11-22",
+   "supplier_name": "Nordlicht Buero GmbH",
+   "po_number": "PO-7781",
+   "bank_account": "DE89 3704 0044 0532 0130 00",
+   "currency": "EUR",
+   "stated_total": "1401.05",
+   "tax": null,
+   "other_charges": null
+  },
+  "lines": [
+   {
+    "sku": "NB-31",
+    "description": "Filing cabinet",
+    "quantity": "7",
+    "unit_price": "149.90"
+   },
+   {
+    "sku": "NB-40",
+    "description": "Footrest",
+    "quantity": "15",
+    "unit_price": "23.45"
+   }
+  ],
+  "pages": 1
+ }
+]

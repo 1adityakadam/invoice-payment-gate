@@ -1,6 +1,6 @@
 langgraph>=0.2
 streamlit>=1.52
 python-dotenv
-anthropic
+anthropic>=2.25
 pymupdf>=1.24,<2
 supabase

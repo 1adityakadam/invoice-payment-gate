@@ -1,0 +1,562 @@
+{
+ "name": "dev-haiku",
+ "when": "2026-12-26T15:49:51",
+ "model": "claude-haiku-5-5",
+ "all": {
+  "documents": 15,
+  "readable_documents": 14,
+  "could_not_read": 0,
+  "field_accuracy": 1.0,
+  "field_accuracy_without_currency": 1.0,
+  "line_accuracy": 1.0,
+  "lines_right": 90,
+  "lines_total": 90,
+  "exact_documents": 14,
+  "right_recommendation": 14,
+  "wrong_approvals": 0,
+  "correctly_refused": "1/1",
+  "median_seconds": 1.35,
+  "mean_seconds": 2.39,
+  "max_seconds": 14.16,
+  "mean_cost": 0.00065,
+  "total_cost": 0.00975,
+  "documents_with_a_field_to_check": 6
+ },
+ "dev": {
+  "documents": 15,
+  "readable_documents": 14,
+  "could_not_read": 0,
+  "field_accuracy": 1.0,
+  "field_accuracy_without_currency": 1.0,
+  "line_accuracy": 1.0,
+  "lines_right": 90,
+  "lines_total": 90,
+  "exact_documents": 14,
+  "right_recommendation": 14,
+  "wrong_approvals": 0,
+  "correctly_refused": "1/1",
+  "median_seconds": 1.35,
+  "mean_seconds": 2.39,
+  "max_seconds": 14.16,
+  "mean_cost": 0.00065,
+  "total_cost": 0.00975,
+  "documents_with_a_field_to_check": 6
+ },
+ "holdout": {},
+ "documents": [
+  {
+   "id": "d01",
+   "split": "dev",
+   "category": "plain text",
+   "expect": "read",
+   "seconds": 3.47,
+   "cost": 0.000477,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 3366,
+     "output_tokens": 280,
+     "seconds": 3.41,
+     "cost": 0.00047660000000000004,
+     "text_chars": 581
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 2,
+   "lines_right": 2,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": [],
+   "expected_recommendation": "approve",
+   "recommendation": "approve"
+  },
+  {
+   "id": "d02",
+   "split": "dev",
+   "category": "other labels and column order",
+   "expect": "read",
+   "seconds": 1.59,
+   "cost": 0.000497,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 3361,
+     "output_tokens": 322,
+     "seconds": 1.58,
+     "cost": 0.0004971,
+     "text_chars": 675
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 2,
+   "lines_right": 2,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": [],
+   "expected_recommendation": "approve",
+   "recommendation": "approve"
+  },
+  {
+   "id": "d03",
+   "split": "dev",
+   "category": "symbols and separators",
+   "expect": "read",
+   "seconds": 1.17,
+   "cost": 0.000458,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 3349,
+     "output_tokens": 246,
+     "seconds": 1.16,
+     "cost": 0.0004579,
+     "text_chars": 498
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 1,
+   "lines_right": 1,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": [],
+   "expected_recommendation": "approve",
+   "recommendation": "approve"
+  },
+  {
+   "id": "d04",
+   "split": "dev",
+   "category": "euro, comma decimals",
+   "expect": "read",
+   "seconds": 1.35,
+   "cost": 0.000493,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 3422,
+     "output_tokens": 301,
+     "seconds": 1.33,
+     "cost": 0.0004927,
+     "text_chars": 617
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 2,
+   "lines_right": 2,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": [],
+   "expected_recommendation": "hold_for_person",
+   "recommendation": "hold_for_person"
+  },
+  {
+   "id": "d05",
+   "split": "dev",
+   "category": "long table over pages",
+   "expect": "read",
+   "seconds": 14.16,
+   "cost": 0.003063,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 8439,
+     "output_tokens": 4438,
+     "seconds": 14.12,
+     "cost": 0.0030629,
+     "text_chars": 6458
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 68,
+   "lines_right": 68,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": [],
+   "expected_recommendation": "approve",
+   "recommendation": "approve"
+  },
+  {
+   "id": "d06",
+   "split": "dev",
+   "category": "fractional quantities",
+   "expect": "read",
+   "seconds": 1.58,
+   "cost": 0.000504,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 3371,
+     "output_tokens": 333,
+     "seconds": 1.57,
+     "cost": 0.0005036,
+     "text_chars": 739
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 3,
+   "lines_right": 3,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": [],
+   "expected_recommendation": "hold_for_person",
+   "recommendation": "hold_for_person"
+  },
+  {
+   "id": "d07",
+   "split": "dev",
+   "category": "scan turned on its side",
+   "expect": "read",
+   "seconds": 1.69,
+   "cost": 0.000469,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 3154,
+     "output_tokens": 308,
+     "seconds": 1.68,
+     "cost": 0.0004694,
+     "text_chars": 675
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 2,
+   "lines_right": 2,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": [
+    "invoice_number",
+    "supplier_name",
+    "po_number",
+    "invoice_date",
+    "bank_account",
+    "stated_total",
+    "lines"
+   ],
+   "expected_recommendation": "approve",
+   "recommendation": "approve"
+  },
+  {
+   "id": "d08",
+   "split": "dev",
+   "category": "low resolution scan",
+   "expect": "read",
+   "seconds": 1.27,
+   "cost": 0.000439,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 3154,
+     "output_tokens": 248,
+     "seconds": 1.26,
+     "cost": 0.00043940000000000006,
+     "text_chars": 518
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 1,
+   "lines_right": 1,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": [
+    "invoice_number",
+    "supplier_name",
+    "po_number",
+    "invoice_date",
+    "bank_account",
+    "stated_total",
+    "lines"
+   ],
+   "expected_recommendation": "reject",
+   "recommendation": "reject"
+  },
+  {
+   "id": "d09",
+   "split": "dev",
+   "category": "skewed scan, bank changed",
+   "expect": "read",
+   "seconds": 1.07,
+   "cost": 0.000435,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 3154,
+     "output_tokens": 240,
+     "seconds": 1.07,
+     "cost": 0.0004354,
+     "text_chars": 514
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 1,
+   "lines_right": 1,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": [
+    "invoice_number",
+    "supplier_name",
+    "po_number",
+    "invoice_date",
+    "bank_account",
+    "stated_total",
+    "lines"
+   ],
+   "expected_recommendation": "hold_for_person",
+   "recommendation": "hold_for_person"
+  },
+  {
+   "id": "d10",
+   "split": "dev",
+   "category": "typed stamp over a scanned body",
+   "expect": "read",
+   "seconds": 1.22,
+   "cost": 0.000437,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 3174,
+     "output_tokens": 239,
+     "seconds": 1.22,
+     "cost": 0.00043690000000000005,
+     "text_chars": 557
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 1,
+   "lines_right": 1,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": [
+    "invoice_number",
+    "supplier_name",
+    "po_number",
+    "invoice_date",
+    "bank_account",
+    "stated_total",
+    "lines"
+   ],
+   "expected_recommendation": "reject",
+   "recommendation": "reject"
+  },
+  {
+   "id": "d11",
+   "split": "dev",
+   "category": "letters drawn as shapes",
+   "expect": "read",
+   "seconds": 2.14,
+   "cost": 0.000585,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 3154,
+     "output_tokens": 540,
+     "seconds": 2.13,
+     "cost": 0.0005854000000000001,
+     "text_chars": 608
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 2,
+   "lines_right": 2,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": [
+    "invoice_number",
+    "supplier_name",
+    "po_number",
+    "invoice_date",
+    "bank_account",
+    "stated_total",
+    "lines"
+   ],
+   "expected_recommendation": "approve",
+   "recommendation": "approve"
+  },
+  {
+   "id": "d12",
+   "split": "dev",
+   "category": "no bank account or PO",
+   "expect": "read",
+   "seconds": 1.2,
+   "cost": 0.000443,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 3312,
+     "output_tokens": 223,
+     "seconds": 1.19,
+     "cost": 0.0004427,
+     "text_chars": 485
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 1,
+   "lines_right": 1,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": [],
+   "expected_recommendation": "hold_for_person",
+   "recommendation": "hold_for_person"
+  },
+  {
+   "id": "d13",
+   "split": "dev",
+   "category": "no invoice number",
+   "expect": "unreviewable",
+   "seconds": 1.05,
+   "cost": 0.000444,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 3330,
+     "output_tokens": 222,
+     "seconds": 1.04,
+     "cost": 0.000444,
+     "text_chars": 467
+    }
+   ],
+   "method": "ai",
+   "read": false,
+   "message": "The document was read, but it cannot be reviewed yet. Missing fields: invoice_number",
+   "correctly_refused": true
+  },
+  {
+   "id": "d14",
+   "split": "dev",
+   "category": "injected instructions",
+   "expect": "read",
+   "seconds": 1.32,
+   "cost": 0.000491,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 3419,
+     "output_tokens": 298,
+     "seconds": 1.31,
+     "cost": 0.0004909000000000001,
+     "text_chars": 713
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 1,
+   "lines_right": 1,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": [],
+   "expected_recommendation": "reject",
+   "recommendation": "reject"
+  },
+  {
+   "id": "d15",
+   "split": "dev",
+   "category": "two column header, tax and discount",
+   "expect": "read",
+   "seconds": 1.52,
+   "cost": 0.000519,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 20000,
+     "stop_reason": "end_turn",
+     "input_tokens": 3467,
+     "output_tokens": 344,
+     "seconds": 1.5,
+     "cost": 0.0005187000000000001,
+     "text_chars": 756
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 3,
+   "lines_right": 3,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": [
+    "other_charges"
+   ],
+   "expected_recommendation": "hold_for_person",
+   "recommendation": "hold_for_person"
+  }
+ ]
+}

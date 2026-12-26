@@ -1,0 +1,6 @@
+-r requirements.txt
+# for tests, the eval set and building the documentation PDF (not needed to run or deploy the app)
+pytest
+pillow
+markdown
+playwright

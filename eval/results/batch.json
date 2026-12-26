@@ -1,0 +1,8 @@
+{
+ "files": 9,
+ "one_at_a_time_seconds": 10.84,
+ "three_at_once_seconds": 4.27,
+ "same_files_again_seconds": 0.07,
+ "model_calls": 18,
+ "cost": 0.00814
+}

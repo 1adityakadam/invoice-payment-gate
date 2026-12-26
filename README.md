@@ -18,16 +18,22 @@ Four agents review a supplier invoice before payment. A person decides.
 
 ## LLM
 
-`llm.py` reads `LLM_PROVIDER`, `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` from `.env` and adds a short AI note to the final case. If the key is missing or the call fails, the app still works without the note.
+`gate/llm.py` reads `LLM_PROVIDER`, `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` from `.env`. Claude does two things: it reads the fields off an uploaded PDF, and it adds a short note to the final case. Every decision is plain code. Without a key the samples and pasted JSON still work, only without the note; other PDFs cannot be read.
 
-## Uploading supplier invoices and saving to Supabase
+## Uploading supplier invoices
 
-The first intake mode reads supplier invoices from text or scanned PDFs, one or many at a time. PDFs from `make_invoice_pdfs.py` carry their data inside and are read exactly; any other PDF is read by Claude and the result is validated by code. Scanned PDFs work too: each page without a text layer is first read with OCR (Claude vision, using the same API key; the model is `claude-sonnet-5-6` unless `OCR_MODEL` says otherwise, because smaller models misread low resolution forms). If a required field is not on the document, the app does not guess. A missing supplier or bank account puts the invoice on hold for a person; if the number, date, lines or total are missing, the app lists them and shows the text it read. Printed tax and other charges are included in the total check. The other modes are a sample invoice (with a tiny preview and a download button) and pasted or uploaded JSON.
+The first intake mode reads supplier invoices from text or scanned PDFs, up to 10 at a time, 10 MB and 10 pages each. Claude gets the whole PDF (text and page pictures) and returns the fields in a fixed shape; code tidies and checks them, and marks values that are not in the PDF's text with "Check this". Every result has an "Edit and re-run" button. The ten sample PDFs carry their data inside and are read exactly; an attachment on any other PDF is ignored. If a required field is not on the document, the app does not guess. A missing supplier or bank account, or a currency other than US dollars, puts the invoice on hold for a person. The other modes are a sample invoice (with a tiny preview and a download button) and pasted or uploaded JSON.
+
+## Limits and history
+
+Requests are limited per IP address (20 documents per 10 minutes, 60 per day) and for the whole site (300 per day), so clearing the cache or using a private window does not reset them. See `.env.example` to change the numbers.
+
+Saved history is private to each browser, is deleted after 7 days, and can be removed at once with **Clear history**.
 
 To save uploads and keep past reviews:
 
 1. Create a free project at supabase.com (or reuse the one from another app).
-2. SQL Editor: paste and run `supabase_setup.sql` (makes a private `invoice-pdfs` bucket and a `invoice_reviews` table).
+2. SQL Editor: paste and run `sql/supabase_setup.sql` (private `invoice-pdfs` bucket, `invoice_reviews` table, request counter). Safe to run again. Run it **before** deploying a new version.
 3. Project Settings > API Keys: copy the Project URL and the secret key into `.env` (or Render's environment variables) as `SUPABASE_URL` and `SUPABASE_SERVICE_KEY`.
 
 Without these the app works the same but saves nothing. Past reviews load only when you ask, and a stored PDF is fetched only when you click View PDF on it. The service key stays on the server and the bucket is private. Use made-up data only.
@@ -36,11 +42,24 @@ Without these the app works the same but saves nothing. Past reviews load only w
 
 ```bash
 pip install -r requirements.txt
-python invoice_gate.py INV-001 INV-002
+python -m gate.graph INV-001 INV-002
 streamlit run streamlit_dashboard.py
 ```
 
-Files: `agents.py` (agents), `invoice_gate.py` (graph), `streamlit_dashboard.py` (UI), `design.py` (styles, top nav and home page), `smooth_scroll.py` (scrolling), `sample_data/` (made-up data).
+## Test and measure
+
+```bash
+pip install -r requirements-dev.txt
+SUPABASE_URL= SUPABASE_SERVICE_KEY= python -m pytest tests
+SUPABASE_URL= SUPABASE_SERVICE_KEY= python eval/run_eval.py --name my-run   # paid model calls, about $0.02
+python scripts/build_docs.py                                                # docs/DOCUMENTATION.pdf
+```
+
+How it works, the decisions behind it, the measured results and the limits: [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md).
+
+## Folders
+
+`gate/` (reading, rules, limits, storage), `ui/` (pages and styles), `data/` (made-up records and sample PDFs), `sql/`, `eval/` (test set and results), `tests/`, `scripts/`, `docs/`.
 
 ## Deploy on Render
 

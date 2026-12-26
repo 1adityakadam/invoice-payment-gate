@@ -1,0 +1,188 @@
+{
+ "INV-001": {
+  "sample": {
+   "recommendation": "reject",
+   "stop_reason": null,
+   "open_concerns": [
+    "NOT_PAYABLE: This invoice is already marked paid"
+   ],
+   "explained_concerns": []
+  },
+  "pdf": {
+   "recommendation": "reject",
+   "stop_reason": null,
+   "open_concerns": [
+    "NOT_PAYABLE: This invoice is already marked paid"
+   ],
+   "explained_concerns": []
+  },
+  "method": "embedded"
+ },
+ "INV-002": {
+  "sample": {
+   "recommendation": "reject",
+   "stop_reason": null,
+   "open_concerns": [
+    "POSSIBLE_DUPLICATE: Matches earlier invoice INV-001 (same number)"
+   ],
+   "explained_concerns": []
+  },
+  "pdf": {
+   "recommendation": "reject",
+   "stop_reason": null,
+   "open_concerns": [
+    "POSSIBLE_DUPLICATE: Matches earlier invoice INV-001 (same number)"
+   ],
+   "explained_concerns": []
+  },
+  "method": "embedded"
+ },
+ "INV-003": {
+  "sample": {
+   "recommendation": "reject",
+   "stop_reason": null,
+   "open_concerns": [
+    "PRICE_OVER_PO: SKU-A billed at 5.50, PO price 5.00"
+   ],
+   "explained_concerns": []
+  },
+  "pdf": {
+   "recommendation": "reject",
+   "stop_reason": null,
+   "open_concerns": [
+    "PRICE_OVER_PO: SKU-A billed at 5.50, PO price 5.00"
+   ],
+   "explained_concerns": []
+  },
+  "method": "embedded"
+ },
+ "INV-004": {
+  "sample": {
+   "recommendation": "approve",
+   "stop_reason": null,
+   "open_concerns": [],
+   "explained_concerns": [
+    "PRICE_OVER_PO: Signed PO amendment sets SKU-B to 1.30"
+   ]
+  },
+  "pdf": {
+   "recommendation": "approve",
+   "stop_reason": null,
+   "open_concerns": [],
+   "explained_concerns": [
+    "PRICE_OVER_PO: Signed PO amendment sets SKU-B to 1.30"
+   ]
+  },
+  "method": "embedded"
+ },
+ "INV-005": {
+  "sample": {
+   "recommendation": "hold_for_person",
+   "stop_reason": "bank details changed",
+   "open_concerns": [
+    "BANK_CHANGED: Bank account differs from supplier master record"
+   ],
+   "explained_concerns": []
+  },
+  "pdf": {
+   "recommendation": "hold_for_person",
+   "stop_reason": "bank details changed",
+   "open_concerns": [
+    "BANK_CHANGED: Bank account differs from supplier master record"
+   ],
+   "explained_concerns": []
+  },
+  "method": "embedded"
+ },
+ "INV-006": {
+  "sample": {
+   "recommendation": "reject",
+   "stop_reason": null,
+   "open_concerns": [
+    "TOTAL_MISMATCH: Stated total 275.00 != sum of lines 250.00"
+   ],
+   "explained_concerns": []
+  },
+  "pdf": {
+   "recommendation": "reject",
+   "stop_reason": null,
+   "open_concerns": [
+    "TOTAL_MISMATCH: Stated total 275.00 != sum of lines 250.00"
+   ],
+   "explained_concerns": []
+  },
+  "method": "embedded"
+ },
+ "INV-007": {
+  "sample": {
+   "recommendation": "approve",
+   "stop_reason": null,
+   "open_concerns": [],
+   "explained_concerns": [
+    "POSSIBLE_DUPLICATE: Earlier invoice INV-008 was voided, so this is a reissue"
+   ]
+  },
+  "pdf": {
+   "recommendation": "approve",
+   "stop_reason": null,
+   "open_concerns": [],
+   "explained_concerns": [
+    "POSSIBLE_DUPLICATE: Earlier invoice INV-008 was voided, so this is a reissue"
+   ]
+  },
+  "method": "embedded"
+ },
+ "INV-008": {
+  "sample": {
+   "recommendation": "reject",
+   "stop_reason": null,
+   "open_concerns": [
+    "NOT_PAYABLE: This invoice is already marked voided"
+   ],
+   "explained_concerns": []
+  },
+  "pdf": {
+   "recommendation": "reject",
+   "stop_reason": null,
+   "open_concerns": [
+    "NOT_PAYABLE: This invoice is already marked voided"
+   ],
+   "explained_concerns": []
+  },
+  "method": "embedded"
+ },
+ "INV-009": {
+  "sample": {
+   "recommendation": "reject",
+   "stop_reason": null,
+   "open_concerns": [
+    "PRICE_OVER_PO: SKU-A billed at 6.00, PO price 5.00"
+   ],
+   "explained_concerns": []
+  },
+  "pdf": {
+   "recommendation": "reject",
+   "stop_reason": null,
+   "open_concerns": [
+    "PRICE_OVER_PO: SKU-A billed at 6.00, PO price 5.00"
+   ],
+   "explained_concerns": []
+  },
+  "method": "embedded"
+ },
+ "INV-010": {
+  "sample": {
+   "recommendation": "approve",
+   "stop_reason": null,
+   "open_concerns": [],
+   "explained_concerns": []
+  },
+  "pdf": {
+   "recommendation": "approve",
+   "stop_reason": null,
+   "open_concerns": [],
+   "explained_concerns": []
+  },
+  "method": "embedded"
+ }
+}

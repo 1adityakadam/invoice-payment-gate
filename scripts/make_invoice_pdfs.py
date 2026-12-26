@@ -1,6 +1,6 @@
 """Draws one invoice PDF per sample invoice. Each PDF carries the invoice as an attached invoice.json.
 
-Usage:  python make_invoice_pdfs.py [out_dir]
+Usage:  python scripts/make_invoice_pdfs.py [out_dir]
 Needs:  pip install pymupdf
 All suppliers, banks and amounts are made up.
 """
@@ -9,10 +9,10 @@ import os
 import sys
 import pymupdf
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "invoice_pdfs")
-INVOICES = json.load(open(os.path.join(HERE, "sample_data", "invoices.json")))
-SUPPLIERS = {s["supplier_id"]: s for s in json.load(open(os.path.join(HERE, "sample_data", "suppliers.json")))}
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(DATA, "invoice_pdfs")
+INVOICES = json.load(open(os.path.join(DATA, "sample_data", "invoices.json")))
+SUPPLIERS = {s["supplier_id"]: s for s in json.load(open(os.path.join(DATA, "sample_data", "suppliers.json")))}
 INK, GREY, RULE = (0.1, 0.1, 0.12), (0.45, 0.45, 0.5), (0.8, 0.8, 0.82)
 
 

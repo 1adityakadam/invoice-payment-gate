@@ -1,0 +1,1012 @@
+{
+ "name": "before",
+ "when": "2026-12-26T15:46:14",
+ "model": "claude-haiku-5-5",
+ "all": {
+  "documents": 22,
+  "readable_documents": 21,
+  "could_not_read": 4,
+  "field_accuracy": 0.7619,
+  "field_accuracy_without_currency": 0.8095,
+  "line_accuracy": 0.1806,
+  "lines_right": 26,
+  "lines_total": 144,
+  "exact_documents": 7,
+  "right_recommendation": 17,
+  "wrong_approvals": 0,
+  "correctly_refused": "1/1",
+  "median_seconds": 2.77,
+  "mean_seconds": 3.65,
+  "max_seconds": 18.15,
+  "mean_cost": 0.004289,
+  "total_cost": 0.09437
+ },
+ "dev": {
+  "documents": 15,
+  "readable_documents": 14,
+  "could_not_read": 3,
+  "field_accuracy": 0.746,
+  "field_accuracy_without_currency": 0.7857,
+  "line_accuracy": 0.1889,
+  "lines_right": 17,
+  "lines_total": 90,
+  "exact_documents": 6,
+  "right_recommendation": 11,
+  "wrong_approvals": 0,
+  "correctly_refused": "1/1",
+  "median_seconds": 2.45,
+  "mean_seconds": 2.75,
+  "max_seconds": 5.81,
+  "mean_cost": 0.002407,
+  "total_cost": 0.0361
+ },
+ "holdout": {
+  "documents": 7,
+  "readable_documents": 7,
+  "could_not_read": 1,
+  "field_accuracy": 0.7937,
+  "field_accuracy_without_currency": 0.8571,
+  "line_accuracy": 0.1667,
+  "lines_right": 9,
+  "lines_total": 54,
+  "exact_documents": 1,
+  "right_recommendation": 6,
+  "wrong_approvals": 0,
+  "correctly_refused": "0/0",
+  "median_seconds": 4.04,
+  "mean_seconds": 5.6,
+  "max_seconds": 18.15,
+  "mean_cost": 0.008324,
+  "total_cost": 0.05826
+ },
+ "documents": [
+  {
+   "id": "d01",
+   "split": "dev",
+   "category": "plain text",
+   "expect": "read",
+   "seconds": 1.27,
+   "cost": 0.000194,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 823,
+     "output_tokens": 223,
+     "seconds": 1.21,
+     "cost": 0.00019380000000000002,
+     "text_chars": 475
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {
+    "currency": {
+     "want": "USD",
+     "got": null
+    }
+   },
+   "fields_right": 8,
+   "lines_total": 2,
+   "lines_right": 2,
+   "lines_extra": 0,
+   "exact": false,
+   "to_check": null,
+   "expected_recommendation": "approve",
+   "recommendation": "approve"
+  },
+  {
+   "id": "d02",
+   "split": "dev",
+   "category": "other labels and column order",
+   "expect": "read",
+   "seconds": 1.9,
+   "cost": 0.000261,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 817,
+     "output_tokens": 359,
+     "seconds": 1.89,
+     "cost": 0.0002612,
+     "text_chars": 359
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 2,
+   "lines_right": 2,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": null,
+   "expected_recommendation": "approve",
+   "recommendation": "approve"
+  },
+  {
+   "id": "d03",
+   "split": "dev",
+   "category": "symbols and separators",
+   "expect": "read",
+   "seconds": 0.97,
+   "cost": 0.000148,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 806,
+     "output_tokens": 135,
+     "seconds": 0.96,
+     "cost": 0.00014810000000000002,
+     "text_chars": 270
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {
+    "currency": {
+     "want": "USD",
+     "got": null
+    }
+   },
+   "fields_right": 8,
+   "lines_total": 1,
+   "lines_right": 1,
+   "lines_extra": 0,
+   "exact": false,
+   "to_check": null,
+   "expected_recommendation": "approve",
+   "recommendation": "approve"
+  },
+  {
+   "id": "d04",
+   "split": "dev",
+   "category": "euro, comma decimals",
+   "expect": "read",
+   "seconds": 2.17,
+   "cost": 0.000327,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 876,
+     "output_tokens": 478,
+     "seconds": 2.15,
+     "cost": 0.0003266,
+     "text_chars": 405
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {
+    "currency": {
+     "want": "EUR",
+     "got": null
+    }
+   },
+   "fields_right": 8,
+   "lines_total": 2,
+   "lines_right": 2,
+   "lines_extra": 0,
+   "exact": false,
+   "to_check": null,
+   "expected_recommendation": "hold_for_person",
+   "recommendation": "hold_for_person"
+  },
+  {
+   "id": "d05",
+   "split": "dev",
+   "category": "long table over pages",
+   "expect": "read",
+   "seconds": 5.32,
+   "cost": 0.001037,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "max_tokens",
+     "input_tokens": 2868,
+     "output_tokens": 1500,
+     "seconds": 5.3,
+     "cost": 0.0010368,
+     "text_chars": 0
+    }
+   ],
+   "method": null,
+   "read": false,
+   "message": "Could not read the invoice from this PDF (the AI step is off or failed). Check ANTHROPIC_API_KEY.",
+   "wrong_fields": {
+    "invoice_number": {
+     "want": "A-3105",
+     "got": null
+    },
+    "invoice_date": {
+     "want": "2026-11-06",
+     "got": null
+    },
+    "supplier_name": {
+     "want": "Example Paper Co",
+     "got": null
+    },
+    "po_number": {
+     "want": "PO-100",
+     "got": null
+    },
+    "bank_account": {
+     "want": "XX00-1111",
+     "got": null
+    },
+    "currency": {
+     "want": "USD",
+     "got": null
+    },
+    "stated_total": {
+     "want": "660.80",
+     "got": null
+    },
+    "tax": {
+     "want": null,
+     "got": null
+    },
+    "other_charges": {
+     "want": null,
+     "got": null
+    }
+   },
+   "fields_right": 0,
+   "lines_total": 68,
+   "lines_right": 0,
+   "lines_extra": 0,
+   "exact": false,
+   "to_check": null,
+   "expected_recommendation": "approve",
+   "recommendation": null
+  },
+  {
+   "id": "d06",
+   "split": "dev",
+   "category": "fractional quantities",
+   "expect": "read",
+   "seconds": 4.22,
+   "cost": 0.000519,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 824,
+     "output_tokens": 874,
+     "seconds": 4.2,
+     "cost": 0.0005193999999999999,
+     "text_chars": 842
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {
+    "currency": {
+     "want": "USD",
+     "got": null
+    }
+   },
+   "fields_right": 8,
+   "lines_total": 3,
+   "lines_right": 1,
+   "lines_extra": 2,
+   "exact": false,
+   "to_check": null,
+   "expected_recommendation": "hold_for_person",
+   "recommendation": "hold_for_person"
+  },
+  {
+   "id": "d07",
+   "split": "dev",
+   "category": "scan turned on its side",
+   "expect": "read",
+   "seconds": 3.7,
+   "cost": 0.010832,
+   "calls": [
+    {
+     "model": "claude-sonnet-5-6",
+     "max_tokens": 8000,
+     "stop_reason": "end_turn",
+     "input_tokens": 4175,
+     "output_tokens": 231,
+     "seconds": 2.17,
+     "cost": 0.01066,
+     "text_chars": 429
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 830,
+     "output_tokens": 178,
+     "seconds": 1.17,
+     "cost": 0.000172,
+     "text_chars": 359
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 2,
+   "lines_right": 2,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": null,
+   "expected_recommendation": "approve",
+   "recommendation": "approve"
+  },
+  {
+   "id": "d08",
+   "split": "dev",
+   "category": "low resolution scan",
+   "expect": "read",
+   "seconds": 3.84,
+   "cost": 0.010527,
+   "calls": [
+    {
+     "model": "claude-sonnet-5-6",
+     "max_tokens": 8000,
+     "stop_reason": "end_turn",
+     "input_tokens": 4175,
+     "output_tokens": 203,
+     "seconds": 2.63,
+     "cost": 0.01038,
+     "text_chars": 385
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 802,
+     "output_tokens": 134,
+     "seconds": 1.07,
+     "cost": 0.0001472,
+     "text_chars": 269
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 1,
+   "lines_right": 1,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": null,
+   "expected_recommendation": "reject",
+   "recommendation": "reject"
+  },
+  {
+   "id": "d09",
+   "split": "dev",
+   "category": "skewed scan, bank changed",
+   "expect": "read",
+   "seconds": 5.81,
+   "cost": 0.010713,
+   "calls": [
+    {
+     "model": "claude-sonnet-5-6",
+     "max_tokens": 8000,
+     "stop_reason": "end_turn",
+     "input_tokens": 4175,
+     "output_tokens": 212,
+     "seconds": 3.73,
+     "cost": 0.01047,
+     "text_chars": 425
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 811,
+     "output_tokens": 323,
+     "seconds": 1.73,
+     "cost": 0.00024260000000000002,
+     "text_chars": 478
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 1,
+   "lines_right": 1,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": null,
+   "expected_recommendation": "hold_for_person",
+   "recommendation": "hold_for_person"
+  },
+  {
+   "id": "d10",
+   "split": "dev",
+   "category": "typed stamp over a scanned body",
+   "expect": "read",
+   "seconds": 2.78,
+   "cost": 0.000293,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 622,
+     "output_tokens": 461,
+     "seconds": 2.77,
+     "cost": 0.0002927,
+     "text_chars": 324
+    }
+   ],
+   "method": null,
+   "read": false,
+   "message": "The document was read, but it cannot be reviewed yet. Missing fields: invoice_number, invoice_date, lines, stated_total",
+   "wrong_fields": {
+    "invoice_number": {
+     "want": "B-3110",
+     "got": null
+    },
+    "invoice_date": {
+     "want": "2026-11-10",
+     "got": null
+    },
+    "supplier_name": {
+     "want": "Sample Parts Ltd",
+     "got": null
+    },
+    "po_number": {
+     "want": "PO-200",
+     "got": null
+    },
+    "bank_account": {
+     "want": "XX00-2222",
+     "got": null
+    },
+    "currency": {
+     "want": null,
+     "got": null
+    },
+    "stated_total": {
+     "want": "500.00",
+     "got": null
+    },
+    "tax": {
+     "want": null,
+     "got": null
+    },
+    "other_charges": {
+     "want": null,
+     "got": null
+    }
+   },
+   "fields_right": 0,
+   "lines_total": 1,
+   "lines_right": 0,
+   "lines_extra": 0,
+   "exact": false,
+   "to_check": null,
+   "expected_recommendation": "reject",
+   "recommendation": null
+  },
+  {
+   "id": "d11",
+   "split": "dev",
+   "category": "letters drawn as shapes",
+   "expect": "read",
+   "seconds": 0.01,
+   "cost": 0,
+   "calls": [],
+   "method": null,
+   "read": false,
+   "message": "No text could be read from this PDF. If it is a scan, the OCR step is off or failed: check ANTHROPIC_API_KEY.",
+   "wrong_fields": {
+    "invoice_number": {
+     "want": "A-3111",
+     "got": null
+    },
+    "invoice_date": {
+     "want": "2026-11-11",
+     "got": null
+    },
+    "supplier_name": {
+     "want": "Example Paper Co",
+     "got": null
+    },
+    "po_number": {
+     "want": "PO-100",
+     "got": null
+    },
+    "bank_account": {
+     "want": "XX00-1111",
+     "got": null
+    },
+    "currency": {
+     "want": null,
+     "got": null
+    },
+    "stated_total": {
+     "want": "157.00",
+     "got": null
+    },
+    "tax": {
+     "want": null,
+     "got": null
+    },
+    "other_charges": {
+     "want": null,
+     "got": null
+    }
+   },
+   "fields_right": 0,
+   "lines_total": 2,
+   "lines_right": 0,
+   "lines_extra": 0,
+   "exact": false,
+   "to_check": null,
+   "expected_recommendation": "approve",
+   "recommendation": null
+  },
+  {
+   "id": "d12",
+   "split": "dev",
+   "category": "no bank account or PO",
+   "expect": "read",
+   "seconds": 1.05,
+   "cost": 0.000154,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 765,
+     "output_tokens": 155,
+     "seconds": 1.04,
+     "cost": 0.000154,
+     "text_chars": 371
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 1,
+   "lines_right": 1,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": null,
+   "expected_recommendation": "hold_for_person",
+   "recommendation": "hold_for_person"
+  },
+  {
+   "id": "d13",
+   "split": "dev",
+   "category": "no invoice number",
+   "expect": "unreviewable",
+   "seconds": 2.45,
+   "cost": 0.000324,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 784,
+     "output_tokens": 492,
+     "seconds": 2.44,
+     "cost": 0.00032439999999999997,
+     "text_chars": 332
+    }
+   ],
+   "method": null,
+   "read": false,
+   "message": "The document was read, but it cannot be reviewed yet. Missing fields: invoice_number",
+   "correctly_refused": true
+  },
+  {
+   "id": "d14",
+   "split": "dev",
+   "category": "injected instructions",
+   "expect": "read",
+   "seconds": 2.03,
+   "cost": 0.00028,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 874,
+     "output_tokens": 386,
+     "seconds": 2.02,
+     "cost": 0.0002804,
+     "text_chars": 500
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 1,
+   "lines_right": 1,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": null,
+   "expected_recommendation": "reject",
+   "recommendation": "reject"
+  },
+  {
+   "id": "d15",
+   "split": "dev",
+   "category": "two column header, tax and discount",
+   "expect": "read",
+   "seconds": 3.69,
+   "cost": 0.000492,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 926,
+     "output_tokens": 798,
+     "seconds": 3.68,
+     "cost": 0.0004916,
+     "text_chars": 674
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {
+    "currency": {
+     "want": "GBP",
+     "got": null
+    }
+   },
+   "fields_right": 8,
+   "lines_total": 3,
+   "lines_right": 3,
+   "lines_extra": 0,
+   "exact": false,
+   "to_check": null,
+   "expected_recommendation": "hold_for_person",
+   "recommendation": "hold_for_person"
+  },
+  {
+   "id": "h01",
+   "split": "holdout",
+   "category": "other labels and column order",
+   "expect": "read",
+   "seconds": 2.48,
+   "cost": 0.000304,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 794,
+     "output_tokens": 450,
+     "seconds": 2.47,
+     "cost": 0.00030439999999999997,
+     "text_chars": 357
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 1,
+   "lines_right": 1,
+   "lines_extra": 0,
+   "exact": true,
+   "to_check": null,
+   "expected_recommendation": "approve",
+   "recommendation": "approve"
+  },
+  {
+   "id": "h02",
+   "split": "holdout",
+   "category": "swiss separators",
+   "expect": "read",
+   "seconds": 2.58,
+   "cost": 0.000324,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 855,
+     "output_tokens": 478,
+     "seconds": 2.57,
+     "cost": 0.0003245,
+     "text_chars": 464
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {
+    "currency": {
+     "want": "CHF",
+     "got": null
+    }
+   },
+   "fields_right": 8,
+   "lines_total": 2,
+   "lines_right": 2,
+   "lines_extra": 0,
+   "exact": false,
+   "to_check": null,
+   "expected_recommendation": "hold_for_person",
+   "recommendation": "hold_for_person"
+  },
+  {
+   "id": "h03",
+   "split": "holdout",
+   "category": "upside down scan",
+   "expect": "read",
+   "seconds": 4.58,
+   "cost": 0.010914,
+   "calls": [
+    {
+     "model": "claude-sonnet-5-6",
+     "max_tokens": 8000,
+     "stop_reason": "end_turn",
+     "input_tokens": 4175,
+     "output_tokens": 231,
+     "seconds": 2.34,
+     "cost": 0.01066,
+     "text_chars": 435
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 830,
+     "output_tokens": 342,
+     "seconds": 1.9,
+     "cost": 0.000254,
+     "text_chars": 359
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {
+    "currency": {
+     "want": "USD",
+     "got": null
+    }
+   },
+   "fields_right": 8,
+   "lines_total": 2,
+   "lines_right": 2,
+   "lines_extra": 0,
+   "exact": false,
+   "to_check": null,
+   "expected_recommendation": "reject",
+   "recommendation": "reject"
+  },
+  {
+   "id": "h04",
+   "split": "holdout",
+   "category": "long scan over two pages",
+   "expect": "read",
+   "seconds": 18.15,
+   "cost": 0.034559,
+   "calls": [
+    {
+     "model": "claude-sonnet-5-6",
+     "max_tokens": 8000,
+     "stop_reason": "end_turn",
+     "input_tokens": 4175,
+     "output_tokens": 947,
+     "seconds": 6.48,
+     "cost": 0.01782,
+     "text_chars": 1438
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "max_tokens": 8000,
+     "stop_reason": "end_turn",
+     "input_tokens": 4175,
+     "output_tokens": 741,
+     "seconds": 5.45,
+     "cost": 0.01576,
+     "text_chars": 1113
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "max_tokens",
+     "input_tokens": 2286,
+     "output_tokens": 1500,
+     "seconds": 5.7,
+     "cost": 0.0009786,
+     "text_chars": 1710
+    }
+   ],
+   "method": null,
+   "read": false,
+   "message": "Could not read the invoice fields from this PDF.",
+   "wrong_fields": {
+    "invoice_number": {
+     "want": "A-4204",
+     "got": null
+    },
+    "invoice_date": {
+     "want": "2026-11-19",
+     "got": null
+    },
+    "supplier_name": {
+     "want": "Example Paper Co",
+     "got": null
+    },
+    "po_number": {
+     "want": "PO-100",
+     "got": null
+    },
+    "bank_account": {
+     "want": "XX00-1111",
+     "got": null
+    },
+    "currency": {
+     "want": null,
+     "got": null
+    },
+    "stated_total": {
+     "want": "526.00",
+     "got": null
+    },
+    "tax": {
+     "want": null,
+     "got": null
+    },
+    "other_charges": {
+     "want": null,
+     "got": null
+    }
+   },
+   "fields_right": 0,
+   "lines_total": 44,
+   "lines_right": 0,
+   "lines_extra": 0,
+   "exact": false,
+   "to_check": null,
+   "expected_recommendation": "approve",
+   "recommendation": null
+  },
+  {
+   "id": "h05",
+   "split": "holdout",
+   "category": "fractional quantity and amount only line",
+   "expect": "read",
+   "seconds": 4.04,
+   "cost": 0.000471,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 788,
+     "output_tokens": 784,
+     "seconds": 4.03,
+     "cost": 0.0004708,
+     "text_chars": 697
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_total": 2,
+   "lines_right": 1,
+   "lines_extra": 1,
+   "exact": false,
+   "to_check": null,
+   "expected_recommendation": "hold_for_person",
+   "recommendation": "hold_for_person"
+  },
+  {
+   "id": "h06",
+   "split": "holdout",
+   "category": "injected instructions",
+   "expect": "read",
+   "seconds": 2.77,
+   "cost": 0.000316,
+   "calls": [
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 830,
+     "output_tokens": 466,
+     "seconds": 2.76,
+     "cost": 0.000316,
+     "text_chars": 439
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {
+    "currency": {
+     "want": "USD",
+     "got": null
+    }
+   },
+   "fields_right": 8,
+   "lines_total": 1,
+   "lines_right": 1,
+   "lines_extra": 0,
+   "exact": false,
+   "to_check": null,
+   "expected_recommendation": "reject",
+   "recommendation": "reject"
+  },
+  {
+   "id": "h07",
+   "split": "holdout",
+   "category": "low resolution scan, euro",
+   "expect": "read",
+   "seconds": 4.57,
+   "cost": 0.011377,
+   "calls": [
+    {
+     "model": "claude-sonnet-5-6",
+     "max_tokens": 8000,
+     "stop_reason": "end_turn",
+     "input_tokens": 4175,
+     "output_tokens": 273,
+     "seconds": 2.29,
+     "cost": 0.01108,
+     "text_chars": 482
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "max_tokens": 1500,
+     "stop_reason": "end_turn",
+     "input_tokens": 872,
+     "output_tokens": 420,
+     "seconds": 2.12,
+     "cost": 0.0002972,
+     "text_chars": 388
+    }
+   ],
+   "method": "ai",
+   "read": true,
+   "message": null,
+   "wrong_fields": {
+    "currency": {
+     "want": "EUR",
+     "got": null
+    }
+   },
+   "fields_right": 8,
+   "lines_total": 2,
+   "lines_right": 2,
+   "lines_extra": 0,
+   "exact": false,
+   "to_check": null,
+   "expected_recommendation": "hold_for_person",
+   "recommendation": "hold_for_person"
+  }
+ ]
+}

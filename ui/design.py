@@ -1,7 +1,7 @@
 """Look and layout: theme CSS, inline SVG icons, top nav, page headings and the home page.
 
 Everything here is static markup written by us. The home page examples are the real results for the made-up
-sample invoices in sample_data/; if the rules or samples change, update the text here too.
+sample invoices in data/sample_data/; if the rules or samples change, update the text here too.
 """
 import streamlit as st
 
@@ -350,7 +350,7 @@ def _features():
     reads = "".join(
         f'<div class="line l{i}">{svg(body, color, 18)}{name}<span class="r">{how}</span></div>'
         for i, (body, color, name, how) in enumerate((
-            (DOC, "#d5361b", "Text PDF", "read directly or by AI"), (SCAN, "#1673ff", "Scanned PDF", "OCR by AI"),
+            (DOC, "#d5361b", "Text PDF", "read by AI"), (SCAN, "#1673ff", "Scanned PDF", "read by AI"),
             (BRACES, "#12a594", "JSON", "paste or upload")), 1))
     agents = "".join(
         f'<div class="line">{svg(CHECK, "#12a594", 17)}<b>{name}</b><span class="r">{job}</span></div>'

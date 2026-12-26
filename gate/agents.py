@@ -1,9 +1,9 @@
-from llm import ask
-from typing import TypedDict, List, Dict
+from gate.llm import ask
+from typing import TypedDict, List, Dict, Callable, Optional
 from decimal import Decimal
-import json, os
+import json, os, re
 
-DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_data")
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "sample_data")
 
 
 def load(name):
@@ -16,6 +16,24 @@ POS = {p["po_number"]: p for p in load("purchase_orders")}
 INVOICES = {i["invoice_id"]: i for i in load("invoices")}
 
 PRICE_TOLERANCE = Decimal("0.02")   # 2% over PO price is allowed
+RECORDS_CURRENCY = "USD"            # a purchase order without a currency is in this money
+
+
+def key(value):
+    """For matching names and codes: spacing, punctuation and capitals are ignored, so "PO 100" is "po-100"."""
+    return re.sub(r"[\W_]+", "", str(value or "")).casefold()
+
+
+def name_key(name):
+    """A company name for matching: no remarks in brackets, and Ltd/Limited and Co/Company are the same."""
+    words = re.findall(r"[^\W_]+", re.sub(r"\([^)]*\)", " ", str(name or "")).casefold())
+    return "".join({"limited": "ltd", "company": "co"}.get(w, w) for w in words)
+
+
+def find(table, value):
+    """The record in `table` whose key matches, ignoring spacing and punctuation."""
+    wanted = key(value)
+    return next((record for name, record in table.items() if key(name) == wanted), None) if wanted else None
 
 
 class AgentState(TypedDict):
@@ -27,6 +45,7 @@ class AgentState(TypedDict):
     case: Dict
     logs: List[str]
     status: Dict
+    allow_note: Optional[Callable]   # asked before the paid AI note; None means always allowed
 
 
 def D(x):
@@ -39,8 +58,8 @@ def line_total(line):
 
 def payment_status(inv):
     """'paid' or 'voided' if the invoice, or the record already on file for it, says so. Otherwise None."""
-    on_file = INVOICES.get(inv["invoice_id"], {})
-    same = all(on_file.get(k) == inv.get(k) for k in ("supplier_id", "invoice_number"))
+    on_file = find(INVOICES, inv["invoice_id"]) or {}
+    same = all(key(on_file.get(k)) == key(inv.get(k)) for k in ("supplier_id", "invoice_number"))
     for record in (inv, on_file if same else {}):
         status = str(record.get("status", "")).strip().lower()
         if status in ("paid", "voided"):
@@ -60,17 +79,20 @@ class RecordReaderAgent:
             state["logs"].append("RecordReader: invoice not found")
             state["status"]["RecordReader"] = "Failed"
             return state
-        if not inv.get("supplier_id") and inv.get("supplier_name"):   # no id printed: match the name on file exactly
-            name = str(inv["supplier_name"]).strip().lower()
-            found = next((i for i, s in SUPPLIERS.items() if s["name"].split(" (")[0].lower() == name.split(" (")[0]), "")
+        if not inv.get("supplier_id") and inv.get("supplier_name"):   # no id printed: match the name on file
+            name = name_key(inv["supplier_name"])
+            found = next((i for i, s in SUPPLIERS.items() if name and name_key(s["name"]) == name), "")
             inv = {**inv, "supplier_id": found}
+        supplier = find(SUPPLIERS, inv["supplier_id"])
+        if supplier:   # use the id as the records write it
+            inv = {**inv, "supplier_id": supplier["supplier_id"]}
         state["data"] = {
             "invoice": inv,
-            "supplier": SUPPLIERS.get(inv["supplier_id"]),
-            "po": POS.get(inv["po_number"]) if inv.get("po_number") else None,
+            "supplier": supplier,
+            "po": find(POS, inv.get("po_number")),
             "history": [i for i in INVOICES.values()
-                        if inv["supplier_id"] and i["supplier_id"] == inv["supplier_id"] and i["invoice_id"] != inv["invoice_id"]
-                        and i["invoice_date"] <= inv["invoice_date"]],
+                        if inv["supplier_id"] and i["supplier_id"] == inv["supplier_id"]
+                        and key(i["invoice_id"]) != key(inv["invoice_id"]) and i["invoice_date"] <= inv["invoice_date"]],
         }
         n = len(state["data"]["history"])
         state["logs"].append(f"RecordReader: loaded {inv['invoice_id']} with {n} earlier invoice{'s' if n != 1 else ''}")
@@ -106,39 +128,49 @@ class RiskInvestigatorAgent:
                 add("NOT_PAYABLE", f"This invoice is already marked {status}", "status")
 
             for prev in d["history"]:
-                same_number = prev["invoice_number"] == inv["invoice_number"]
-                same_amount = D(prev["stated_total"]) == D(inv["stated_total"]) and prev.get("po_number") == inv.get("po_number")
+                same_number = key(prev["invoice_number"]) == key(inv["invoice_number"])
+                same_amount = (D(prev["stated_total"]) == D(inv["stated_total"])
+                               and key(prev.get("po_number")) == key(inv.get("po_number")))
                 if same_number or same_amount:
                     add("POSSIBLE_DUPLICATE",
                         f"Matches earlier invoice {prev['invoice_id']} ({'same number' if same_number else 'same amount and PO'})",
                         prev["invoice_id"], prev_id=prev["invoice_id"])
 
+            currency = str(inv.get("currency") or "").upper()
+            records = str((po or {}).get("currency") or RECORDS_CURRENCY)
+            other_money = bool(currency) and currency != records   # prices cannot be compared then
+            if other_money:
+                add("CURRENCY_MISMATCH", f"Invoice is in {currency}, but the price records are in {records}",
+                    "currency", hold=True)
+
             if not po:
                 add("NO_PO", "No purchase order found", "po_number")
-            elif sup and po["supplier_id"] != inv["supplier_id"]:
+            elif sup and key(po["supplier_id"]) != key(inv["supplier_id"]):
                 add("PO_WRONG_SUPPLIER", f"{po['po_number']} belongs to {po['supplier_id']}, not {inv['supplier_id']}", "po_number")
             else:
-                po_lines = {l["sku"]: l for l in po["lines"]}
+                po_lines = {key(l["sku"]): l for l in po["lines"]}
                 billed_qty = {}   # per SKU, so splitting a quantity over several lines cannot get past the PO
                 for l in inv["lines"]:
-                    pl = po_lines.get(l["sku"])
+                    pl = po_lines.get(key(l["sku"]))
                     if pl is None:
                         add("SKU_NOT_ON_PO", f"{l['sku']} is not on the PO", l["sku"])
                         continue
-                    if D(l["unit_price"]) > D(pl["unit_price"]) * (1 + PRICE_TOLERANCE):
+                    if not other_money and D(l["unit_price"]) > D(pl["unit_price"]) * (1 + PRICE_TOLERANCE):
                         add("PRICE_OVER_PO", f"{l['sku']} billed at {l['unit_price']}, PO price {pl['unit_price']}",
-                            l["sku"], sku=l["sku"], billed=l["unit_price"])
-                    billed_qty[l["sku"]] = billed_qty.get(l["sku"], Decimal("0")) + max(D(l["quantity"]), Decimal("0"))
+                            l["sku"], sku=pl["sku"], billed=l["unit_price"])
+                    billed_qty[pl["sku"]] = billed_qty.get(pl["sku"], Decimal("0")) + max(D(l["quantity"]), Decimal("0"))
                 for sku, qty in billed_qty.items():
-                    if qty > D(po_lines[sku]["quantity"]):
-                        add("QTY_OVER_PO", f"{sku} qty {qty} > PO qty {po_lines[sku]['quantity']}", sku)
+                    ordered = po_lines[key(sku)]["quantity"]
+                    if qty > D(ordered):
+                        add("QTY_OVER_PO", f"{sku} qty {qty} > PO qty {ordered}", sku)
 
             if not sup:
-                add("SUPPLIER_UNKNOWN", f"Supplier {inv['supplier_id']} is not in the supplier records" if inv["supplier_id"]
+                named = inv["supplier_id"] or inv.get("supplier_name")
+                add("SUPPLIER_UNKNOWN", f"Supplier {named} is not in the supplier records" if named
                     else "No supplier ID on the invoice", "supplier_id", hold=True)
             if not inv["bank_account"]:
                 add("BANK_MISSING", "No bank account on the invoice", "bank_account", hold=True)
-            elif sup and inv["bank_account"] != sup["bank_account"]:
+            elif sup and key(inv["bank_account"]) != key(sup["bank_account"]):
                 add("BANK_CHANGED", "Bank account differs from supplier master record", "bank_account", hold=True)
 
         state["concerns"] = concerns
@@ -184,8 +216,11 @@ class CaseWriterAgent:
         if state["data"] is None:
             rec, stop = "hold_for_person", "invoice not found"
         elif any(c["hold"] for c in open_c):
-            changed = any(c["code"] == "BANK_CHANGED" for c in open_c)
-            rec, stop = "hold_for_person", "bank details changed" if changed else "supplier or bank details are missing"
+            held = {c["code"] for c in open_c if c["hold"]}
+            rec = "hold_for_person"
+            stop = ("bank details changed" if "BANK_CHANGED" in held else
+                    "supplier or bank details are missing" if held & {"SUPPLIER_UNKNOWN", "BANK_MISSING"} else
+                    "the invoice is in another currency")
         elif open_c:
             rec = "reject"
         else:
@@ -197,8 +232,9 @@ class CaseWriterAgent:
             "open_concerns": [f"{c['code']}: {c['claim']}" for c in open_c],
             "explained_concerns": [f"{c['code']}: {state['rebuttals'][c['id']]}" for c in resolved],
         }
-        facts = f"Recommendation: {rec}. Stop reason: {stop}. Open concerns: {state['case']['open_concerns']}. Explained concerns: {state['case']['explained_concerns']}."
-        state["case"]["ai_note"] = ask(facts, "You help a person who makes the final decision. In two plain sentences explain why this recommendation was reached. Use ONLY the facts given. Do not add numbers or names that are not given. Do not change the recommendation.")
+        reason = f"Stop reason: {stop}. " if stop else ""
+        facts = f"Recommendation: {rec}. {reason}Open concerns: {state['case']['open_concerns']}. Explained concerns: {state['case']['explained_concerns']}."
+        state["case"]["ai_note"] = ask(facts, "You help a person who makes the final decision. In two plain sentences explain why this recommendation was reached. Use ONLY the facts given. Do not add numbers or names that are not given. Do not change the recommendation.", allow=state.get("allow_note"))
         state["logs"].append(f"CaseWriter: recommends {rec}")
         state["status"]["CaseWriter"] = "Done"
         return state
