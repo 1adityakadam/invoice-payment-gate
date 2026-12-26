@@ -1,10 +1,11 @@
 [theme]
 base = "light"
-primaryColor = "#1f6f4a"
-backgroundColor = "#f6f8f5"
+primaryColor = "#1673ff"
+backgroundColor = "#fafafa"
 secondaryBackgroundColor = "#ffffff"
-textColor = "#111827"
-font = "sans serif"
+textColor = "#0c0c0d"
+font = "Wix Madefor Display:https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700&display=swap"
+baseRadius = "0.75rem"
 
 [client]
 toolbarMode = "minimal"

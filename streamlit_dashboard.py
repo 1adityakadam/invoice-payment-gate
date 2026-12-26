@@ -7,8 +7,11 @@ from decimal import Decimal, InvalidOperation
 
 import streamlit as st
 
+import design
+import smooth_scroll
 import storage
 from agents import INVOICES, POS, SUPPLIERS
+from design import ALERT, CHECK, CROSS, DASH, LEDGER, RING, SPIN, TICK, svg
 from pdf_reader import extract_record, normalize, validate
 
 st.set_page_config(page_title="Invoice Payment Gate", page_icon=":material/receipt_long:", layout="wide")
@@ -29,74 +32,12 @@ AGENTS = {
     "CaseWriter": ("4. Case Writer", "Writing the recommendation and AI note"),
 }
 
-# ------------------------------------------------------------------ icons (inline SVG)
-
-
-def svg(body, color="currentColor", size=20, sw=2):
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="{sw}" '
-            f'stroke-linecap="round" stroke-linejoin="round" style="flex:none">{body}</svg>')
-
-
-LEDGER = '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>'
-ALERT = '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>'
-CHECK = '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'
-CROSS = '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>'
-RING = '<circle cx="12" cy="12" r="9"/>'
-SPIN = '<path d="M12 3a9 9 0 1 0 9 9"/>'
-DASH = '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>'
 STATE_ICON = {
-    "Pending": svg(RING, "#94a3b8", 20), "Done": svg(CHECK, "#16a34a", 20), "Failed": svg(CROSS, "#dc2626", 20),
-    "Skipped": svg(DASH, "#94a3b8", 20), "Running": '<span class="spin">' + svg(SPIN, "#d97706", 20) + "</span>",
+    "Pending": svg(RING, "#a0a2a8", 20), "Done": svg(CHECK, "#12a594", 20), "Failed": svg(CROSS, "#d5361b", 20),
+    "Skipped": svg(DASH, "#a0a2a8", 20), "Running": '<span class="spin">' + svg(SPIN, "#1673ff", 20) + "</span>",
 }
 
-CSS = """
-<style>
-#MainMenu, footer {visibility:hidden;}
-[data-testid="stHeader"] {background:#f6f8f5; pointer-events:none;}
-[data-testid="stHeader"] * {pointer-events:auto;}
-.block-container {padding-top: 4rem; max-width: 1500px;}
-/* sidebar */
-[data-testid="stSidebar"] {background:#10261d; border-right:0;}
-[data-testid="stSidebar"] * {color:#cfe0d6;}
-[data-testid="stSidebar"] a[data-testid="stPageLink-NavLink"] {border-radius:8px; padding:.45rem .7rem; margin:2px 0;}
-[data-testid="stSidebar"] a[data-testid="stPageLink-NavLink"]:hover {background:rgba(255,255,255,.07);}
-[data-testid="stSidebar"] a[data-testid="stPageLink-NavLink"][aria-current="page"] {background:rgba(255,255,255,.12);}
-[data-testid="stSidebar"] a[aria-current="page"] * {color:#fff; font-weight:600;}
-.brand {display:flex; align-items:center; gap:12px; padding:.4rem .4rem 1rem; border-bottom:1px solid rgba(255,255,255,.1); margin-bottom:.8rem;}
-.brand .t {color:#fff !important; font-weight:700; font-size:1.15rem; line-height:1.2;}
-.side-note {display:flex; gap:8px; align-items:center; padding:.6rem .7rem; border:1px solid rgba(255,255,255,.14);
-  border-radius:8px; font-size:.78rem; margin-top:2rem;}
-/* cards */
-.card {background:#fff; border:1px solid #e3e7e2; border-radius:12px; padding:18px 20px; margin-bottom:14px;}
-.card h3 {margin:0 0 2px !important; padding:0 !important; font-size:1.05rem !important;}
-.muted {color:#6b7280; font-size:.85rem;}
-.crumb {font-size:1.25rem; color:#6b7280; padding-top:.35rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;} .crumb b {color:#111827; font-weight:600;}
-.pill {white-space:nowrap; display:inline-flex; align-items:center; gap:6px; padding:3px 11px; border-radius:999px; font-size:.8rem; font-weight:600;}
-.pill i {width:7px; height:7px; border-radius:50%; background:currentColor; display:inline-block;}
-.pill.ok {background:#dcfce7; color:#166534;} .pill.warn {background:#fef3c7; color:#92400e;}
-.pill.bad {background:#fee2e2; color:#991b1b;} .pill.gray {background:#f1f5f9; color:#334155;}
-.head {display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
-.head .title {font-size:1.6rem; font-weight:700;}
-.metrics {display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:14px;}
-.metric {border:1px solid #e3e7e2; border-left:4px solid #1f6f4a; border-radius:10px; padding:12px 14px; background:#fff;}
-.metric .n {font-size:1.7rem; font-weight:700; line-height:1.1;} .metric .l {color:#6b7280; font-size:.85rem;}
-.banner {display:flex; gap:14px; border-radius:12px; padding:16px 20px; margin-bottom:14px; border:1px solid;}
-.banner.ok {background:#f0fdf4; border-color:#86efac;} .banner.warn {background:#fffbeb; border-color:#fcd34d;}
-.banner.bad {background:#fef2f2; border-color:#fca5a5;}
-.banner .m {font-weight:600;} .banner .s {color:#374151; font-size:.92rem; margin-top:8px;}
-.pipe {display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:12px;}
-.pstep {min-width:0; border:1px solid #e3e7e2; border-radius:10px; padding:10px 12px; display:flex; flex-direction:column;}
-.pstep .h {display:flex; gap:8px; align-items:flex-start; font-weight:600; font-size:.88rem; overflow-wrap:anywhere;}
-.pstep .d {color:#4b5563; font-size:.85rem; margin-top:8px;} .pstep .st {color:#6b7280; font-size:.8rem;}
-.pstep.running {border-color:#d97706; background:#fffbeb;} .pstep.failed {border-color:#fca5a5; background:#fef2f2;}
-.spin {display:inline-flex; animation: sp 1s linear infinite;} @keyframes sp {to {transform: rotate(360deg);}}
-.rev {border-top:1px solid #eef0ee; padding:12px 4px 4px;}
-.rev .r1 {display:flex; flex-wrap:wrap; gap:4px 8px; justify-content:space-between; align-items:center; font-weight:600;}
-.rev .r2 {color:#6b7280; font-size:.82rem; margin-top:2px;}
-div[data-testid="stExpander"] {background:#fff; border-radius:12px;}
-</style>
-"""
-st.markdown(CSS, unsafe_allow_html=True)
+design.apply()
 
 # ------------------------------------------------------------------ helpers
 
@@ -289,7 +230,7 @@ def show_case(r, idx):
     saved = r.get("saved")
     saved_html = ""
     if saved:
-        tick = svg('<path d="M5 12.5l4.5 4.5L19 7"/>', "#166534", 13, 3)
+        tick = svg(TICK, "#0b7564", 13, 3)
         saved_html = (f'<span class="pill ok">Saved {tick}</span>' if saved[0]
                       else f'<span class="pill warn" title="{esc(saved[1])}">Not saved</span>')
     n_open, n_exp = len(case["open_concerns"]), len(case["explained_concerns"])
@@ -308,20 +249,19 @@ def show_case(r, idx):
     if r.get("method") == "ai":
         st.caption("This invoice was read from the PDF by AI extraction. Please check the fields.")
 
-    open_color = "#dc2626" if n_open else "#16a34a"
-    st.markdown(
-        '<div class="metrics">'
-        f'<div class="metric"><div class="n">{money(inv.get("stated_total", 0))}</div><div class="l">Invoice Total</div></div>'
-        f'<div class="metric"><div class="n" style="color:{open_color}">{n_open}</div><div class="l">Open Concerns</div></div>'
-        f'<div class="metric"><div class="n">{n_exp}</div><div class="l">Explained</div></div>'
-        f'<div class="metric"><div class="n">{n_lines}</div><div class="l">Line Item{"s" if n_lines != 1 else ""}</div></div>'
-        '</div>', unsafe_allow_html=True)
+    tiles = [("Invoice total", money(inv.get("stated_total", 0)), "#1673ff", ""),
+             ("Open concerns", n_open, "#f59e0b", "#d5361b" if n_open else "#0b7564"),
+             ("Explained", n_exp, "#12a594", ""),
+             (f"Line item{'s' if n_lines != 1 else ''}", n_lines, "#2cc4fb", "")]
+    st.markdown('<div class="metrics">' + "".join(
+        f'<div class="metric"><div class="l" style="border-color:{bar}">{label}</div><div class="n" style="color:{ink}">{value}</div></div>'
+        for label, value, bar, ink in tiles) + "</div>", unsafe_allow_html=True)
     st.write("")
 
     if case["recommendation"] == "approve":
-        icon, head = svg(CHECK, "#16a34a", 26), f"Safe to pay: no open concerns for {iid}."
+        icon, head = svg(CHECK, "#12a594", 26), f"Safe to pay: no open concerns for {iid}."
     elif case["recommendation"] == "reject":
-        icon, head = svg(CROSS, "#dc2626", 26), f"Do not pay {iid}: {n_open} open concern{'s' if n_open != 1 else ''}."
+        icon, head = svg(CROSS, "#d5361b", 26), f"Do not pay {iid}: {n_open} open concern{'s' if n_open != 1 else ''}."
     else:
         why = esc((case["stop_reason"] or "unresolved concern").replace("_", " "))
         icon, head = svg(ALERT, "#d97706", 26), f"A person needs to look at {iid}: {why}."
@@ -347,7 +287,7 @@ def show_case(r, idx):
                           "Unit price": f"${l['unit_price']}", "PO price": f"${pp}" if pp else "-",
                           "Line total": money(total) if total is not None else "-", "Over PO": "Yes" if over else ""})
 
-    with st.container(border=True):
+    with st.container(border=True, key=f"box_concerns_{idx}"):
         st.markdown('<h3 style="font-size:1.05rem;padding:0;margin:0 0 8px">Concerns</h3>', unsafe_allow_html=True)
         crow = []
         for c in case["open_concerns"]:
@@ -360,7 +300,7 @@ def show_case(r, idx):
             st.dataframe(crow, hide_index=True, width="stretch")
         else:
             st.write("No concerns were raised for this invoice.")
-    with st.container(border=True):
+    with st.container(border=True, key=f"box_lines_{idx}"):
         st.markdown('<h3 style="font-size:1.05rem;padding:0;margin:0 0 8px">Invoice lines</h3>', unsafe_allow_html=True)
         st.dataframe(line_rows, hide_index=True, width="stretch")
         extra = [f"{label} {money(inv[k])}" for k, label in (("tax", "Tax"), ("other_charges", "Other charges")) if inv.get(k)]
@@ -418,8 +358,8 @@ def page_desk():
     results = st.session_state.get("results")
     current = results[0]["invoice_id"] if results and results[0].get("invoice_id") else "New review"
 
-    # ---- top bar: breadcrumb, then the intake picker on its own row so neither can crowd the other
-    st.markdown(f'<div class="crumb">Review Desk / <b>{esc(str(current))}</b></div>', unsafe_allow_html=True)
+    # ---- page heading, then the intake picker on its own row so neither can crowd the other
+    design.page_head("Review", "Review Desk,", esc(str(current)))
     st.segmented_control("Intake mode", MODES, key="mode", label_visibility="collapsed", on_change=_open_input, width="stretch")
     mode = st.session_state.get("mode") or MODES[0]
 
@@ -544,8 +484,9 @@ def page_desk():
         st.rerun()   # redraw so the top bar and Past Reviews rail show the new review
 
     if not results:
-        st.markdown(f'<div class="card"><div class="head">{svg(LEDGER, "#1f6f4a", 28)}<div class="title">No case open</div></div>'
-                    '<div class="muted" style="margin-top:6px">Choose Upload invoices, Sample invoice or Paste JSON above, then press '
+        st.markdown(f'<div class="card empty"><div class="tile">{svg(LEDGER, "#1673ff", 30, 1.8)}</div>'
+                    '<div class="head" style="justify-content:center"><div class="title">No case open</div></div>'
+                    '<div class="muted">Choose Upload invoices, Sample invoice or Paste JSON above, then press '
                     '"Review for payment". Four agents check the invoice and recommend approve, reject or hold. A person always decides.</div></div>',
                     unsafe_allow_html=True)
     elif len(results) == 1:
@@ -568,7 +509,7 @@ def page_desk():
 
 
 def page_history():
-    st.markdown('<div class="crumb">Past Reviews</div>', unsafe_allow_html=True)
+    design.page_head("History", "Past", "Reviews")
     saved_rows = st.session_state.get("saved_rows")
     if storage.enabled():
         label = "Refresh saved reviews" if saved_rows is not None else "Load saved reviews"
@@ -586,7 +527,7 @@ def page_history():
     if not items:
         st.write("Nothing here yet." if storage.enabled() is False else "Nothing here yet. Press Load saved reviews to fetch earlier ones.")
     for i, it in enumerate(items):
-        with st.container(border=True):
+        with st.container(border=True, key=f"box_hist_{i}"):
             a, b, c, d = st.columns([2, 2, 3, 1.4])
             a.markdown(f"**{esc(it['record_id'])}**")
             b.markdown(pill(it["verdict"]), unsafe_allow_html=True)
@@ -606,24 +547,26 @@ def ref_rows():
 
 
 def page_refs():
-    st.markdown('<div class="crumb">Suppliers and Purchase Orders</div>', unsafe_allow_html=True)
-    st.caption("The master data the agents compare invoices against. These are made-up sample records.")
+    design.page_head("Records", "Suppliers and", "Purchase Orders",
+                     "The master data the agents compare invoices against. These are made-up sample records.")
     sup, pos = ref_rows()
-    st.markdown("**Suppliers**")
-    st.dataframe(sup, width="stretch", hide_index=True)
-    st.markdown("**Purchase orders**")
-    st.dataframe(pos, width="stretch", hide_index=True)
+    for key, title, rows in (("box_suppliers", "Suppliers", sup), ("box_pos", "Purchase orders", pos)):
+        with st.container(border=True, key=key):
+            st.markdown(f"**{title}**")
+            st.dataframe(rows, width="stretch", hide_index=True)
 
 
-pages = [st.Page(page_desk, title="Review Desk", icon=":material/receipt_long:", default=True),
+def page_home():
+    design.home(PAGE_DESK)
+
+
+PAGE_DESK = st.Page(page_desk, title="Review Desk", icon=":material/receipt_long:", url_path="review-desk")
+pages = [st.Page(page_home, title="Home", icon=":material/home:", default=True), PAGE_DESK,
          st.Page(page_history, title="Past Reviews", icon=":material/history:", url_path="past-reviews"),
          st.Page(page_refs, title="Suppliers and POs", icon=":material/inventory_2:", url_path="suppliers-and-pos")]
 nav = st.navigation(pages, position="hidden")
-with st.sidebar:
-    st.markdown(f'<div class="brand">{svg(LEDGER, "#fbbf24", 34, 1.8)}<div class="t">Invoice<br>Payment Gate</div></div>', unsafe_allow_html=True)
-    for p in pages:
-        st.page_link(p)
-    st.markdown(f'<div class="side-note">{svg(LEDGER, "#94a3b8", 18)}<span>Demo. Use made-up data only.</span></div>',
-                unsafe_allow_html=True)
 keep_inputs()   # runs on every page, so the intake choices survive a page change
+design.top_nav(pages, nav)
 nav.run()
+design.footer()
+smooth_scroll.enable()

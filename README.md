@@ -41,7 +41,7 @@ python invoice_gate.py INV-001 INV-002
 streamlit run streamlit_dashboard.py
 ```
 
-Files: `agents.py` (agents), `invoice_gate.py` (graph), `streamlit_dashboard.py` (UI), `sample_data/` (made-up data).
+Files: `agents.py` (agents), `invoice_gate.py` (graph), `streamlit_dashboard.py` (UI), `design.py` (styles, top nav and home page), `smooth_scroll.py` (scrolling), `sample_data/` (made-up data).
 
 ## Deploy on Render
 

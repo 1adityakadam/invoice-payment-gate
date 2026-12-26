@@ -213,6 +213,10 @@ sequenceDiagram
     Page-->>You: Recommendation, concerns and invoice lines
 ```
 
+### Where you start
+
+The app opens on a **Home** page that explains the checks and shows the results for some of the sample invoices. **Review an invoice** there, or **Review Desk** in the top bar, takes you to the page where invoices are reviewed.
+
 ### Three ways to give it an invoice
 
 | Way | What happens before the four workers start |
@@ -286,6 +290,8 @@ The text inside a PDF is treated as information only. The AI is told never to fo
 ```mermaid
 flowchart TD
     UI["streamlit_dashboard.py<br/>the web page"] --> PDF["pdf_reader.py<br/>PDF to invoice"]
+    UI --> D["design.py<br/>look and home page"]
+    UI --> SS["smooth_scroll.py<br/>scrolling"]
     UI --> G["invoice_gate.py<br/>the order of the steps"]
     UI --> ST["storage.py<br/>database"]
     G --> AG["agents.py<br/>the four workers"]
@@ -297,6 +303,8 @@ flowchart TD
 | File | What it is for |
 |---|---|
 | `streamlit_dashboard.py` | Everything you see: input, progress cards, results, Past Reviews, Suppliers and POs |
+| `design.py` | The styles, icons, top bar, page headings and the Home page. The Home page examples are written by hand, so update them if the rules or samples change |
+| `smooth_scroll.py` | Eases mouse wheel scrolling and in-page links. Trackpads, tables and the reduced motion setting are left alone |
 | `invoice_gate.py` | Connects the four workers in order using LangGraph. Also runs from the command line |
 | `agents.py` | The four workers, all checks and all sums |
 | `pdf_reader.py` | Turns an uploaded PDF into an invoice and checks it |
