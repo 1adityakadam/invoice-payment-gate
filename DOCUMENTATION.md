@@ -270,6 +270,8 @@ The text inside a PDF is treated as information only. The AI is told never to fo
 | Invoice date not written as YYYY-MM-DD | A message saying so. It is not reviewed |
 | Number, date, lines or total missing | "The document was read, but it cannot be reviewed yet" plus the missing fields and the text read |
 | A price, quantity or total is not a number | A message naming the line or field |
+| A number where text is expected, such as invoice number 1001 | It is read as text and reviewed |
+| A list where one value is expected, or a price written as NaN or Infinity | A message naming the line or field |
 | Supplier or bank account missing | The review runs and recommends Hold for person |
 | Pasted text is not valid JSON | "That is not valid JSON" with the position of the error |
 | The AI note fails | The review still works. A plain sentence replaces the note |

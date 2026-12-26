@@ -33,12 +33,23 @@ and unit_price 75.00. If you did either, say so in notes.
 Money values are plain numbers as strings, such as "1250.00". If a field is not on the invoice, leave it out; never guess."""
 
 
+TEXT_FIELDS = ("invoice_id", "invoice_number", "supplier_id", "po_number", "bank_account")   # a number here is read as text
+
+
 def _num(x):
     try:
-        Decimal(str(x))
-        return True
+        return Decimal(str(x)).is_finite()   # "NaN" and "Infinity" are not amounts
     except InvalidOperation:
         return False
+
+
+def _single(x):
+    """True for text, a number or nothing. Not a list, a group of fields or true/false."""
+    return x is None or (isinstance(x, (str, int, float)) and not isinstance(x, bool))
+
+
+def _as_text(x):
+    return x if x is None else str(x)
 
 
 def _iso_date(x):
@@ -59,6 +70,9 @@ def validate(r):
     missing = [k for k in REQUIRED if r.get(k) in (None, "", [])]
     if missing:
         return "Missing fields: " + ", ".join(missing)
+    for k in TEXT_FIELDS:
+        if not _single(r.get(k)):
+            return f"'{k}' must be a single value, such as text."
     if not _iso_date(r["invoice_date"]):
         return "'invoice_date' must be a date written as YYYY-MM-DD."
     if not _num(r["stated_total"]):
@@ -71,6 +85,8 @@ def validate(r):
     for i, l in enumerate(r["lines"], 1):
         if not isinstance(l, dict) or not (l.get("sku") or l.get("description")) or not all(k in l for k in ("quantity", "unit_price")):
             return f"Line {i} needs 'sku' or 'description', plus 'quantity' and 'unit_price'."
+        if not _single(l.get("sku")) or not _single(l.get("description")):
+            return f"Line {i}: 'sku' and 'description' must be single values, such as text."
         if not _num(l["quantity"]) or not _num(l["unit_price"]):
             return f"Line {i} has a quantity or price that is not a number."
     return None
@@ -78,8 +94,9 @@ def validate(r):
 
 def normalize(r):
     """Fills optional fields the agents expect."""
-    r = dict(r)
-    r["lines"] = [{**l, "sku": l.get("sku") or l["description"], "description": l.get("description") or l["sku"]} for l in r["lines"]]
+    r = {k: _as_text(v) if k in TEXT_FIELDS else v for k, v in r.items()}
+    r["lines"] = [{**l, "sku": str(l.get("sku") or l["description"]), "description": str(l.get("description") or l["sku"])}
+                  for l in r["lines"]]
     for k in ("invoice_id", "supplier_id", "bank_account"):
         r[k] = r.get(k) or ""
     r["invoice_id"] = r["invoice_id"] or r["invoice_number"]
