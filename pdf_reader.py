@@ -6,6 +6,8 @@
    the model's answer is parsed and validated by code, and it never decides the recommendation.
 """
 import json
+import re
+from datetime import date
 from decimal import Decimal, InvalidOperation
 from llm import extract_json, read_page
 
@@ -39,6 +41,17 @@ def _num(x):
         return False
 
 
+def _iso_date(x):
+    """True only for a real date written YYYY-MM-DD. Dates are compared as text to find earlier invoices."""
+    if not isinstance(x, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", x):
+        return False
+    try:
+        date.fromisoformat(x)
+        return True
+    except ValueError:
+        return False
+
+
 def validate(r):
     """Returns an error message if the invoice is not usable, else None."""
     if not isinstance(r, dict):
@@ -46,6 +59,8 @@ def validate(r):
     missing = [k for k in REQUIRED if r.get(k) in (None, "", [])]
     if missing:
         return "Missing fields: " + ", ".join(missing)
+    if not _iso_date(r["invoice_date"]):
+        return "'invoice_date' must be a date written as YYYY-MM-DD."
     if not _num(r["stated_total"]):
         return "'stated_total' must be a number."
     for k in ("tax", "other_charges"):

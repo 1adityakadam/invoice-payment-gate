@@ -37,6 +37,17 @@ def line_total(line):
     return (D(line["quantity"]) * D(line["unit_price"])).quantize(Decimal("0.01"))
 
 
+def payment_status(inv):
+    """'paid' or 'voided' if the invoice, or the record already on file for it, says so. Otherwise None."""
+    on_file = INVOICES.get(inv["invoice_id"], {})
+    same = all(on_file.get(k) == inv.get(k) for k in ("supplier_id", "invoice_number"))
+    for record in (inv, on_file if same else {}):
+        status = str(record.get("status", "")).strip().lower()
+        if status in ("paid", "voided"):
+            return status
+    return None
+
+
 # ---------------------------------------------------------------- Agent 1
 class RecordReaderAgent:
     """Loads the invoice, supplier, PO and earlier invoices."""
@@ -90,6 +101,10 @@ class RiskInvestigatorAgent:
                 parts = f"sum of lines {computed}" + (f" + tax {tax}" if tax else "") + (f" + other charges {other}" if other else "")
                 add("TOTAL_MISMATCH", f"Stated total {inv['stated_total']} != {parts}", "stated_total")
 
+            status = payment_status(inv)
+            if status:
+                add("NOT_PAYABLE", f"This invoice is already marked {status}", "status")
+
             for prev in d["history"]:
                 same_number = prev["invoice_number"] == inv["invoice_number"]
                 same_amount = D(prev["stated_total"]) == D(inv["stated_total"]) and prev.get("po_number") == inv.get("po_number")
@@ -100,8 +115,11 @@ class RiskInvestigatorAgent:
 
             if not po:
                 add("NO_PO", "No purchase order found", "po_number")
+            elif sup and po["supplier_id"] != inv["supplier_id"]:
+                add("PO_WRONG_SUPPLIER", f"{po['po_number']} belongs to {po['supplier_id']}, not {inv['supplier_id']}", "po_number")
             else:
                 po_lines = {l["sku"]: l for l in po["lines"]}
+                billed_qty = {}   # per SKU, so splitting a quantity over several lines cannot get past the PO
                 for l in inv["lines"]:
                     pl = po_lines.get(l["sku"])
                     if pl is None:
@@ -109,9 +127,11 @@ class RiskInvestigatorAgent:
                         continue
                     if D(l["unit_price"]) > D(pl["unit_price"]) * (1 + PRICE_TOLERANCE):
                         add("PRICE_OVER_PO", f"{l['sku']} billed at {l['unit_price']}, PO price {pl['unit_price']}",
-                            l["sku"], sku=l["sku"])
-                    if D(l["quantity"]) > D(pl["quantity"]):
-                        add("QTY_OVER_PO", f"{l['sku']} qty {l['quantity']} > PO qty {pl['quantity']}", l["sku"])
+                            l["sku"], sku=l["sku"], billed=l["unit_price"])
+                    billed_qty[l["sku"]] = billed_qty.get(l["sku"], Decimal("0")) + max(D(l["quantity"]), Decimal("0"))
+                for sku, qty in billed_qty.items():
+                    if qty > D(po_lines[sku]["quantity"]):
+                        add("QTY_OVER_PO", f"{sku} qty {qty} > PO qty {po_lines[sku]['quantity']}", sku)
 
             if not sup:
                 add("SUPPLIER_UNKNOWN", f"Supplier {inv['supplier_id']} is not in the supplier records" if inv["supplier_id"]
@@ -144,8 +164,7 @@ class SupplierAdvocateAgent:
                     out[c["id"]] = f"Earlier invoice {c['prev_id']} was voided, so this is a reissue"
             elif c["code"] == "PRICE_OVER_PO" and d["po"]:
                 new_price = d["po"].get("price_amendments", {}).get(c["sku"])
-                billed = next(D(l["unit_price"]) for l in d["invoice"]["lines"] if l["sku"] == c["sku"])
-                if new_price is not None and billed <= D(new_price):
+                if new_price is not None and D(c["billed"]) <= D(new_price):   # the price on this concern's own line
                     out[c["id"]] = f"Signed PO amendment sets {c['sku']} to {new_price}"
         state["rebuttals"] = out
         state["logs"].append(f"SupplierAdvocate: offered {len(out)} explanation{'s' if len(out) != 1 else ''}")

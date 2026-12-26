@@ -212,6 +212,7 @@ CONCERN_LABELS = {"SUPPLIER_UNKNOWN": "Unknown supplier", "BANK_MISSING": "No ba
     "TOTAL_MISMATCH": "Total does not match the lines", "POSSIBLE_DUPLICATE": "Possible duplicate invoice", "NO_PO": "No purchase order",
     "SKU_NOT_ON_PO": "SKU not on the purchase order", "PRICE_OVER_PO": "Price over the purchase order",
     "QTY_OVER_PO": "Quantity over the purchase order", "BANK_CHANGED": "Bank details changed",
+    "NOT_PAYABLE": "Already paid or voided", "PO_WRONG_SUPPLIER": "Purchase order of another supplier",
 }
 
 
