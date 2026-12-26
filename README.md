@@ -2,10 +2,9 @@
 
 Live @ https://invoice-payment-gate.onrender.com/
 
-<img width="2904" height="1632" alt="image" src="https://github.com/user-attachments/assets/87a91d04-db78-486e-803b-76a954110157" />
-<img width="2102" height="1468" alt="image" src="https://github.com/user-attachments/assets/e5ab8beb-c115-499d-b868-edb8c9e0569f" />
-<img width="2080" height="1226" alt="image" src="https://github.com/user-attachments/assets/e04c8957-398c-4882-b4c0-546d2d4e2e59" />
-<img width="2106" height="862" alt="image" src="https://github.com/user-attachments/assets/d32c79b4-b247-4f4c-b1c0-425ea9109924" />
+<img width="1155" height="885" alt="Screenshot 2026-12-26 at 3 48 37 AM" src="https://github.com/user-attachments/assets/10098f6c-5c70-4f09-958f-211838793f24" />
+<img width="1157" height="916" alt="Screenshot 2026-12-26 at 3 48 49 AM" src="https://github.com/user-attachments/assets/51877261-1a49-4289-916f-b6496b72cd72" />
+<img width="1116" height="936" alt="Screenshot 2026-12-26 at 3 49 12 AM" src="https://github.com/user-attachments/assets/b6b583ea-783a-4d00-b4d1-9f979c9dbf0c" />
 
 
 
