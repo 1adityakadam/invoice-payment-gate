@@ -9,12 +9,22 @@ Live @ https://invoice-payment-gate.onrender.com/
 
 
 
-Four agents review a supplier invoice before payment. A person decides.
+Agents review a supplier invoice before payment. A person decides.
 
 1. **Record Reader**: loads the invoice, supplier, purchase order and earlier invoices.
 2. **Risk Investigator**: looks for double billing, wrong prices and changed bank details.
 3. **Supplier Advocate**: looks for an honest explanation (voided earlier invoice, signed PO amendment). It can never explain away changed bank details.
 4. **Case Writer**: recommends `approve`, `reject` or `hold_for_person`.
+
+Plain code routes between them: a clean invoice goes straight to the Case Writer.
+
+## Approvals, API, MCP and tracing
+
+- **Approvals page**: rejected and held invoices wait for a person. Approving needs a reason. Reviews and decisions go to an append-only audit log that Clear history does not remove.
+- **REST API**: `uvicorn api:app`, header `X-API-Key` equal to `API_KEY`. Routes: `/v1/reviews`, `/v1/reviews/pdf`, `/v1/approvals`, `/v1/audit`. `/health` needs no key.
+- **MCP server**: `python mcp_server.py` (stdio). It can check and look up, and cannot approve or reject.
+- **Docker**: `docker build -t invoice-gate . && docker run -p 8000:8000 -e API_KEY=choose-one invoice-gate`
+- **Langfuse**: set `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` to trace each review and decision.
 
 ## LLM
 
@@ -33,7 +43,7 @@ Saved history is private to each browser, is deleted after 7 days, and can be re
 To save uploads and keep past reviews:
 
 1. Create a free project at supabase.com (or reuse the one from another app).
-2. SQL Editor: paste and run `sql/supabase_setup.sql` (private `invoice-pdfs` bucket, `invoice_reviews` table, request counter). Safe to run again. Run it **before** deploying a new version.
+2. SQL Editor: paste and run `sql/supabase_setup.sql` (private `invoice-pdfs` bucket, `invoice_reviews`, `invoice_queue` and `invoice_audit_events` tables, request counter). Safe to run again. Run it **before** deploying a new version.
 3. Project Settings > API Keys: copy the Project URL and the secret key into `.env` (or Render's environment variables) as `SUPABASE_URL` and `SUPABASE_SERVICE_KEY`.
 
 Without these the app works the same but saves nothing. Past reviews load only when you ask, and a stored PDF is fetched only when you click View PDF on it. The service key stays on the server and the bucket is private. Use made-up data only.
@@ -52,8 +62,12 @@ streamlit run streamlit_dashboard.py
 pip install -r requirements-dev.txt
 SUPABASE_URL= SUPABASE_SERVICE_KEY= python -m pytest tests
 SUPABASE_URL= SUPABASE_SERVICE_KEY= python eval/run_eval.py --name my-run   # paid model calls, about $0.02
+python eval/make_benchmark.py                                               # draws the 120 invoices
+SUPABASE_URL= SUPABASE_SERVICE_KEY= python eval/run_benchmark.py --name my-run   # paid, about $0.06
 python scripts/build_docs.py                                                # docs/DOCUMENTATION.pdf
 ```
+
+On a synthetic benchmark of 120 invoices (74 wrong), the guardrails caught 88% of the wrong ones with 96% precision. All 9 misses were of kinds no rule covers, 10 of which were put in on purpose.
 
 How it works, the decisions behind it, the measured results and the limits: [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md).
 

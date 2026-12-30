@@ -67,3 +67,54 @@ $$;
 -- Only the server (service key) may call it. Postgres lets everyone run new functions unless this is removed.
 revoke all on function public.invoice_gate_take(text[], integer[], integer[], integer) from public, anon, authenticated;
 grant execute on function public.invoice_gate_take(text[], integer[], integer[], integer) to service_role;
+
+-- ------------------------------------------------------------------ approval queue and audit log
+create table if not exists public.invoice_queue (
+  id             uuid primary key default gen_random_uuid(),
+  created_at     timestamptz not null default now(),
+  visitor_id     text not null,
+  review_id      uuid not null,
+  invoice_id     text not null,
+  invoice_number text not null,
+  supplier       text not null,
+  total          text not null,
+  source         text not null,
+  recommendation text not null,        -- reject | hold_for_person
+  stop_reason    text,
+  concerns       jsonb not null,
+  codes          jsonb not null,
+  status         text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
+  note           text,
+  decided_at     timestamptz
+);
+create index if not exists invoice_queue_visitor_idx on public.invoice_queue (visitor_id, status, created_at desc);
+alter table public.invoice_queue enable row level security;
+
+create table if not exists public.invoice_audit_events (
+  id             uuid primary key default gen_random_uuid(),
+  created_at     timestamptz not null default now(),
+  visitor_id     text not null,
+  review_id      uuid not null,
+  invoice_id     text not null,
+  event          text not null,        -- reviewed | queued | approved | rejected
+  recommendation text not null,
+  codes          jsonb not null,
+  fingerprint    text                  -- hash of the file or record, so one review is logged once
+);
+create index if not exists invoice_audit_visitor_idx on public.invoice_audit_events (visitor_id, created_at desc);
+alter table public.invoice_audit_events enable row level security;
+
+-- An audit log is only ever added to. This stops changes and deletions, including by the server's own key.
+create or replace function public.invoice_audit_is_append_only()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  raise exception 'the audit log cannot be changed';
+end;
+$$;
+
+drop trigger if exists invoice_audit_no_change on public.invoice_audit_events;
+create trigger invoice_audit_no_change before update or delete on public.invoice_audit_events
+  for each row execute function public.invoice_audit_is_append_only();

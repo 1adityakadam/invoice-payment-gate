@@ -1,7 +1,7 @@
 """The Past Reviews page and the Suppliers and POs page."""
 import streamlit as st
 
-from gate import storage, visitor
+from gate import approvals, storage, visitor
 from gate.agents import POS, SUPPLIERS
 from ui import design
 from ui.common import SOURCE, pill, plain, pretty_when
@@ -49,6 +49,7 @@ def _load(offset=0):
 def _clear():
     ok, message = storage.clear_history(visitor.visitor_id())
     if ok:
+        approvals.clear(visitor.visitor_id())
         for name in ("history", "saved_rows", "more_rows", "history_error"):
             st.session_state.pop(name, None)
         for result in st.session_state.get("results") or []:
@@ -77,7 +78,8 @@ def page_history():
                       icon=":material/history:", on_click=_load)
         st.button("Clear history", key="clear_history", icon=":material/delete:", on_click=_confirm, args=(True,))
     if st.session_state.get("confirm_clear"):
-        st.warning("Delete all your reviews, including stored PDFs? This cannot be undone.")
+        st.warning("Delete all your reviews, including stored PDFs and your approval queue? This cannot be undone. "
+                   "The audit log of ids, rule codes and decisions is kept.")
         with st.container(horizontal=True):
             st.button("Yes, delete", key="clear_yes", type="primary", on_click=_clear)
             st.button("Cancel", key="clear_no", on_click=_confirm, args=(False,))

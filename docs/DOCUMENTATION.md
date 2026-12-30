@@ -49,16 +49,20 @@ Words used in this document:
 
 ## 2. The big picture
 
-An invoice goes through four workers, always in the same order. Think of an accounts clerk, an auditor, someone who speaks for the supplier, and a manager writing up the case.
+An invoice goes through up to four workers. Think of an accounts clerk, an auditor, someone who speaks for the supplier, and a manager writing up the case. Plain code skips a worker that has nothing to do.
 
 ```mermaid
 flowchart TD
-    IN["An invoice comes in<br/>PDF upload, sample invoice or pasted JSON"] --> R
-    R["1. Record Reader<br/>Gathers the invoice, supplier record,<br/>purchase order and earlier invoices"] --> I
-    I["2. Risk Investigator<br/>Lists everything that looks wrong"] --> A
-    A["3. Supplier Advocate<br/>Looks for an honest explanation for each item"] --> W
-    W["4. Case Writer<br/>Recommends approve, reject or hold"] --> H
-    H["A person decides whether to pay"]
+    IN["An invoice comes in<br/>web page, REST API or MCP tool"] --> R
+    R["1. Record Reader<br/>Gathers the invoice, supplier record,<br/>purchase order and earlier invoices"]
+    R -- "invoice found" --> I["2. Risk Investigator<br/>Lists everything that looks wrong"]
+    R -- "nothing to check" --> W
+    I -- "a concern that may be explained" --> A["3. Supplier Advocate<br/>Looks for an honest explanation"]
+    I -- "clean, or only holds" --> W
+    A --> W["4. Case Writer<br/>Recommends approve, reject or hold"]
+    W -- "approve" --> P["A person decides whether to pay"]
+    W -- "reject or hold" --> Q["Approval queue<br/>A person approves with a reason, or rejects"]
+    Q --> P
 ```
 
 The important part: **all sums and all decisions are done by ordinary program rules, not by AI.** The AI is used for two things only: reading the fields off a PDF, and writing a two sentence note that explains the recommendation.
@@ -88,7 +92,7 @@ The invoice says: from supplier `SUP-1` (Example Paper Co), purchase order `PO-1
 
 It raises one concern: *PRICE_OVER_PO: SKU-B billed at 1.30, PO price 1.20*.
 
-**Step 4. The Supplier Advocate looks for an explanation.** The purchase order has a signed amendment that changed `SKU-B` to 1.30. The concern is now **explained**.
+**Step 4. The Supplier Advocate looks for an explanation.** (On a clean invoice this worker is skipped.) The purchase order has a signed amendment that changed `SKU-B` to 1.30. The concern is now **explained**.
 
 **Step 5. The Case Writer decides.** No concern is left open, so it recommends **Approve**.
 
@@ -216,6 +220,30 @@ flowchart TD
 - Rows saved before history became private have no ID. The app never shows them and never deletes them.
 - Past reviews are loaded only when you press **Load saved reviews**, ten at a time.
 
+### The approval queue and the audit trail
+
+An invoice that is not recommended for payment waits on the **Approvals** page. A person approves or rejects it.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Waiting: recommendation is reject or hold
+    Waiting --> Approved: a reason is required
+    Waiting --> Rejected
+```
+
+A decision is made once. Every review, queueing and decision is also added to an **audit log**: ids, rule codes, the recommendation, the decision and the time. It never holds a PDF, a bank account or a note. It is **not** removed by Clear history or after 7 days, and the database refuses to change or delete its rows. The app says so on screen.
+
+With Langfuse keys set, each review is also sent as a trace with one step per worker, and a later decision lands on the same trace.
+
+### Asking from another program
+
+| Way in | How | What it can do |
+|---|---|---|
+| REST API | `uvicorn api:app`, header `X-API-Key` equal to `API_KEY` | Check an invoice (JSON or PDF), list the queue, record a decision, read the audit log |
+| MCP server | `python mcp_server.py` | Check an invoice, look up a purchase order or supplier, list what is waiting, read an audit trail |
+
+The MCP server has **no tool to approve or reject**, so an assistant cannot release a payment. The API and MCP server share one queue, separate from each web visitor's.
+
 ## 7. Request limits
 
 Clearing the cache or opening a private window used to make no difference, because there was no limit at all. Limits are now counted against things a visitor cannot clear:
@@ -257,7 +285,7 @@ Clearing the cache or opening a private window used to make no difference, becau
 | What problem is solved? | Wrong or fraudulent supplier invoices are caught before payment: double billing, prices over the order, wrong totals, changed bank accounts |
 | What decisions were made, and why? | Money decisions are rules in code so they are repeatable and can be explained. The model only reads and describes. Full list in section 10 |
 | How can it fail? | Section 11 lists the failures found and their fixes. Section 13 lists what can still go wrong |
-| How do we know it works? | A labelled set of 22 synthetic invoices with field accuracy, line accuracy, time and cost, before and after. 125 automated tests. Section 12 |
+| How do we know it works? | A labelled set of 22 synthetic invoices with field accuracy, line accuracy, time and cost, before and after, a 120 invoice anomaly benchmark, and 139 automated tests. Section 12 |
 | What happens with more users or more data? | Limits cap AI spend per visitor and per day, and 3 files are read at once. Not load tested. One free server instance |
 | Tradeoffs between accuracy, speed, reliability and cost? | Measured: the small model matched the larger one on the test set at about one eighteenth of the cost. Section 10 |
 
@@ -276,6 +304,10 @@ Clearing the cache or opening a private window used to make no difference, becau
 | History private per browser, no sign-in | Keeps visitors apart without accounts | Sign-in | Clearing cookies loses the history |
 | Limits per IP and per day for the whole site | A new session cannot reset them | Per session limits | People behind one shared address share a limit |
 | Rows without a browser ID are left alone | They cannot be attributed to anyone, and deleting is not reversible | Delete them | They stay in the database, unseen |
+| Skip a worker that has nothing to do | Clearer trace and a shorter path | Run all four every time | More than one route to test |
+| Approving from the queue needs a reason | It goes against the recommendation | One click | Slower for the person |
+| An audit log that nothing can change | A record of who decided what has to survive Clear history | Delete it with other saved work | It grows, and holds ids after a visitor has cleared their history |
+| No approve tool over MCP | Text on an invoice could steer an assistant | Give the assistant the full set of actions | A person has to use the app or the API |
 
 ## 11. Failures found and how they were fixed
 
@@ -364,9 +396,39 @@ So for scans the app reads well but cannot prove it, and says so.
 
 Each timing is from one machine on one day. The free server this runs on is slower and sleeps when idle.
 
+### The 120 invoice anomaly benchmark
+
+`eval/make_benchmark.py` draws 120 more invoices from six made-up suppliers, each with its own purchase order and earlier records. 74 have something wrong with them and 46 are honest, some of which look suspicious. The label says what a careful approver should do, because of how the invoice was built. 94 are text PDFs, 22 are scans and 4 have letters drawn as shapes. 41 form the development set and 79 are held out. Every invoice was read by `claude-haiku-5-5`, and the guardrails and recommendation ran on what was read.
+
+| Measure | All 120 | Held out 79 |
+|---|---|---|
+| Anomaly recall (wrong invoices not approved) | 87.8% (65 of 74) | 87.8% (43 of 49) |
+| Precision (invoices not approved that were wrong) | 95.6% (65 of 68) | 95.6% (43 of 45) |
+| False approvals | 9 | 6 |
+| Honest invoices sent to a person or rejected | 3 of 46 | 2 of 30 |
+| Recommendation as labelled | 108 | 71 |
+| Field accuracy | 99.9% | 99.9% |
+| Line accuracy | 100% | 100% |
+| Median seconds per invoice | 1.8 | 1.6 |
+| Cost, total and per invoice | $0.060, $0.0005 | $0.039, $0.0005 |
+
+**The misses are all of three kinds that no rule looks for.** 10 of the 74 wrong invoices were built that way, on purpose:
+
+| Kind | Caught |
+|---|---|
+| Two invoices that together exceed the purchase order | 0 of 4 |
+| A large fee nobody agreed to, listed as an extra charge | 0 of 3 |
+| A new bank account written only in a note | 1 of 3 (the one caught was read into the bank field) |
+
+All 64 wrong invoices of the kinds the rules cover were caught. So the recall figure mostly reflects how many uncovered cases the benchmark holds. It is not an estimate for real invoices.
+
+The 3 honest invoices that were flagged are regular orders: the same goods and amount as an earlier paid invoice, on a purchase order that covers both.
+
+One person wrote the guardrails and the benchmark. Raw results are in `eval/results/benchmark.json`.
+
 ### Automated tests
 
-`python -m pytest tests` runs 125 tests with no network. They cover: the ten samples give the same results as the old code; a new session on the same address is still limited; one visitor cannot see or clear another's history; only old rows with a browser ID are purged; an attachment on an unknown PDF is ignored; one bad file never stops a batch; each API failure has its own message; and the number and date tidying.
+`python -m pytest tests` runs 139 tests with no network. They cover: the ten samples give the same results as the old code; a new session on the same address is still limited; one visitor cannot see or clear another's history; only old rows with a browser ID are purged; an attachment on an unknown PDF is ignored; one bad file never stops a batch; each API failure has its own message; the number and date tidying; which workers each kind of invoice passes through; that a queued invoice can be decided only once and approval needs a reason; and that the API refuses requests without the key.
 
 ## 13. What is still weak
 
@@ -378,6 +440,10 @@ Read these before trusting an Approve.
 - **Hidden text in a PDF** reaches the model together with the page picture. It is told to prefer what is visible, and one test invoice with white text was read correctly, but this is not a guarantee.
 - **Quantities are not added up across invoices**, and **uploaded invoices are not part of the duplicate check**. Uploading the same real invoice twice is not flagged.
 - **Regular orders can look like duplicates**: two genuine invoices for the same amount on the same PO are flagged.
+- **A fee nobody agreed to is not noticed.** Other charges are added into the expected total, and no rule compares them with an order.
+- **A new bank account written only in a note is not noticed.** The bank check reads the payment field.
+- **The API and MCP server share one queue and one key.** There are no accounts, so the audit log does not say which person decided.
+- **Langfuse has not been tried with a real account**, the new SQL has not been run on a real Supabase project (it was run on a local Postgres), and the GitHub workflow has not run on GitHub.
 - **All records are taken to be in US dollars.** A bare `$` is read as US dollars.
 - **Payment status is only as good as the records** in `data/sample_data/invoices.json`.
 - **Limits protect the AI bill, not against a flood of connections.** That needs a service such as Cloudflare in front.
@@ -398,6 +464,10 @@ flowchart TD
     UI --> IN["gate/intake.py<br/>limits, reading several files"]
     UI --> G["gate/graph.py<br/>the order of the steps"]
     UI --> ST["gate/storage.py<br/>private history"]
+    API["api.py and mcp_server.py"] --> SV["gate/service.py"]
+    SV --> G
+    UI --> AP["gate/approvals.py<br/>queue and audit log"]
+    SV --> AP
     IN --> PDF["gate/pdf_reader.py<br/>PDF to invoice"]
     IN --> LIM["gate/limits.py"]
     PDF --> LLM["gate/llm.py<br/>calls to Claude"]
@@ -418,9 +488,13 @@ flowchart TD
 | `gate/intake.py` | Counts documents against the limits and reads files three at a time |
 | `gate/limits.py`, `gate/visitor.py` | Request limits, and the private browser ID |
 | `gate/storage.py` | Supabase: save, list, clear, purge |
+| `gate/approvals.py`, `ui/approvals.py` | The approval queue, the audit log and their page |
+| `gate/service.py`, `api.py`, `mcp_server.py` | One check used by the REST API and the MCP server |
+| `gate/tracing.py` | Langfuse traces, when keys are set |
+| `Dockerfile`, `.github/workflows/ci.yml` | The API's container, and tests on every push |
 | `data/` | Made-up suppliers, orders, ten invoices and their PDFs |
-| `sql/supabase_setup.sql` | Table, private bucket, limit counter |
-| `eval/` | Test set generator, labels, runner, results |
+| `sql/supabase_setup.sql` | Tables, private bucket, limit counter |
+| `eval/` | Test set and benchmark generators, labels, runners, results |
 | `tests/` | Automated tests |
 | `scripts/` | Draw the sample PDFs, build this PDF |
 
@@ -467,15 +541,22 @@ An invoice looks like this:
 | `LOG_CLIENT_IP` | Set once after deploying to see which address is counted (masked) |
 | `CLIENT_IP_HEADER` | The one header to trust for the address, if the host needs it |
 | `RATE_LIMIT_SALT` | Optional secret used when hashing addresses |
+| `API_KEY` | Opens the REST API. Without it those routes are closed |
+| `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` | Turn tracing on |
 
 ```bash
 pip install -r requirements.txt
 python -m gate.graph INV-004 INV-005        # command line
 streamlit run streamlit_dashboard.py        # web page
+uvicorn api:app                             # REST API
+python mcp_server.py                        # MCP tools
+docker build -t invoice-gate . && docker run -p 8000:8000 invoice-gate
 
 pip install -r requirements-dev.txt
 SUPABASE_URL= SUPABASE_SERVICE_KEY= python -m pytest tests
 SUPABASE_URL= SUPABASE_SERVICE_KEY= python eval/run_eval.py --name my-run     # paid, about $0.02
+python eval/make_benchmark.py               # draws the 120 invoices
+SUPABASE_URL= SUPABASE_SERVICE_KEY= python eval/run_benchmark.py --name my-run   # paid, about $0.06
 python scripts/build_docs.py                # this document as a PDF
 ```
 
@@ -483,6 +564,6 @@ python scripts/build_docs.py                # this document as a PDF
 
 To deploy:
 
-1. Run `sql/supabase_setup.sql` in the Supabase SQL Editor **first**. It only adds columns, an index, a counter table and a function. Until it is run, the new app shows "Not saved" and no saved history.
+1. Run `sql/supabase_setup.sql` in the Supabase SQL Editor **first**. It only adds columns, indexes, tables, functions and a trigger on the audit table. Until it is run, the new app shows "Not saved" and no saved history.
 2. Deploy on Render. `render.yaml` sets Python 3.11.9, the build command and the start command.
 3. Set `LOG_CLIENT_IP=1`, send a few requests, and check that the logged address is yours and does not change when a fake `X-Forwarded-For` header is sent. Then remove the setting.

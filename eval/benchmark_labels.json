@@ -1,0 +1,8325 @@
+{
+ "suppliers": [
+  {
+   "supplier_id": "SUP-B1",
+   "name": "Harbor Supply Co (made up)",
+   "bank_account": "XX10-4101"
+  },
+  {
+   "supplier_id": "SUP-B2",
+   "name": "Northfield Parts Ltd (made up)",
+   "bank_account": "XX20-4202"
+  },
+  {
+   "supplier_id": "SUP-B3",
+   "name": "Copperline Office Ltd (made up)",
+   "bank_account": "XX30-4303"
+  },
+  {
+   "supplier_id": "SUP-B4",
+   "name": "Meadow Tools Inc (made up)",
+   "bank_account": "XX40-4404"
+  },
+  {
+   "supplier_id": "SUP-B5",
+   "name": "Blue Ridge Paper Co (made up)",
+   "bank_account": "XX50-4505"
+  },
+  {
+   "supplier_id": "SUP-B6",
+   "name": "Summit Lab Supplies Ltd (made up)",
+   "bank_account": "XX60-4606"
+  }
+ ],
+ "purchase_orders": [
+  {
+   "po_number": "PO-70001",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 63,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 120,
+     "unit_price": "3.35"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70002",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 69,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 148,
+     "unit_price": "118.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70003",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 140,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 131,
+     "unit_price": "118.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70004",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 137,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 110,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 168,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 169,
+     "unit_price": "24.90"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70005",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 192,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 65,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 103,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 74,
+     "unit_price": "118.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70006",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 93,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 175,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 181,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 184,
+     "unit_price": "3.35"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70007",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 157,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 141,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 99,
+     "unit_price": "3.35"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70008",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 74,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 176,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70009",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 189,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 125,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 102,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 94,
+     "unit_price": "3.35"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70010",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 179,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 88,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 171,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70011",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 51,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 58,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 192,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70012",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 72,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 42,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 93,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 163,
+     "unit_price": "24.90"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70013",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 127,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 169,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 84,
+     "unit_price": "14.75"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70014",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 163,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 140,
+     "unit_price": "61.50"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70015",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 70,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 137,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 97,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 50,
+     "unit_price": "14.75"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70016",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 126,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 67,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 83,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 157,
+     "unit_price": "24.90"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70017",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 118,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 182,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 183,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 198,
+     "unit_price": "1.20"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70018",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 126,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 164,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 190,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 67,
+     "unit_price": "8.60"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70019",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 129,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 96,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70020",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 77,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 194,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 117,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70021",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 49,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 180,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 61,
+     "unit_price": "24.90"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70022",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 128,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 122,
+     "unit_price": "14.75"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70023",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 122,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 179,
+     "unit_price": "38.40"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70024",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 119,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 192,
+     "unit_price": "14.75"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70025",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 127,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 125,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 193,
+     "unit_price": "24.90"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70026",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 175,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 90,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 140,
+     "unit_price": "149.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70027",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 121,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 138,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 181,
+     "unit_price": "3.35"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70028",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 82,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 155,
+     "unit_price": "61.50"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70029",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 43,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 175,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 146,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 41,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70030",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 147,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 195,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 53,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 109,
+     "unit_price": "61.50"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70031",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 126,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 91,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 189,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70032",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 134,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 47,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 56,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 195,
+     "unit_price": "24.90"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70033",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 33,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 111,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 15,
+     "unit_price": "3.35"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70034",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 87,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 87,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 33,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 105,
+     "unit_price": "118.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70035",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 93,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 48,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 42,
+     "unit_price": "1.20"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70036",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 122,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 42,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 123,
+     "unit_price": "149.00"
+    }
+   ],
+   "price_amendments": {
+    "IT-40": "3.62"
+   }
+  },
+  {
+   "po_number": "PO-70037",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 44,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 113,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 102,
+     "unit_price": "5.00"
+    }
+   ],
+   "price_amendments": {
+    "IT-21": "41.47"
+   }
+  },
+  {
+   "po_number": "PO-70038",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 121,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 58,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 165,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 138,
+     "unit_price": "8.60"
+    }
+   ],
+   "price_amendments": {
+    "IT-21": "41.47"
+   }
+  },
+  {
+   "po_number": "PO-70039",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 97,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 170,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 92,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 191,
+     "unit_price": "1.20"
+    }
+   ],
+   "price_amendments": {
+    "IT-30": "26.89"
+   }
+  },
+  {
+   "po_number": "PO-70040",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 72,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 126,
+     "unit_price": "24.90"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70041",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 46,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 170,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 185,
+     "unit_price": "38.40"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70042",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 81,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 62,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 100,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 120,
+     "unit_price": "38.40"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70043",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 44,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 70,
+     "unit_price": "1.20"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70044",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 123,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 51,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 117,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70045",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 161,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 41,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 181,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 184,
+     "unit_price": "1.20"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70046",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 187,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 188,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 122,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 114,
+     "unit_price": "3.35"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70047",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 188,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 94,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 41,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 195,
+     "unit_price": "1.20"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70048",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 43,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 87,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 120,
+     "unit_price": "61.50"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70049",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 126,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 95,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 80,
+     "unit_price": "118.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70050",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 131,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 159,
+     "unit_price": "8.60"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70051",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 83,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 191,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 80,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 121,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70052",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 166,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 125,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 140,
+     "unit_price": "61.50"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70053",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 82,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 55,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 35,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 49,
+     "unit_price": "149.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70054",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 9,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 45,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 13,
+     "unit_price": "24.90"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70055",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 62,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 86,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70056",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 34,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 44,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 5,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70057",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 145,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 75,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 93,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 78,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70058",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 134,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 147,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 149,
+     "unit_price": "8.60"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70059",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 58,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 117,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 145,
+     "unit_price": "149.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70060",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 162,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 71,
+     "unit_price": "38.40"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70061",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 134,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 48,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 180,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 157,
+     "unit_price": "1.20"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70062",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 77,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 56,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 178,
+     "unit_price": "118.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70063",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 198,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 146,
+     "unit_price": "14.75"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70064",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 57,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 80,
+     "unit_price": "3.35"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70065",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 52,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 123,
+     "unit_price": "8.60"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70066",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 148,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 142,
+     "unit_price": "1.20"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70067",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 138,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 155,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 91,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 79,
+     "unit_price": "3.35"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70068",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 173,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 133,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 96,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 149,
+     "unit_price": "3.35"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70069",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 175,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 120,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 104,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 152,
+     "unit_price": "24.90"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70070",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 150,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 51,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 51,
+     "unit_price": "14.75"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70071",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 66,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 116,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 178,
+     "unit_price": "14.75"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70072",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 196,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 178,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 165,
+     "unit_price": "24.90"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70073",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 193,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 73,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 141,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70074",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 179,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 179,
+     "unit_price": "38.40"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70075",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 125,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 94,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 186,
+     "unit_price": "118.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70076",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 153,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 51,
+     "unit_price": "8.60"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70077",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 175,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 162,
+     "unit_price": "8.60"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70078",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 181,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 113,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 156,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 50,
+     "unit_price": "61.50"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70079",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 119,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 75,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 92,
+     "unit_price": "38.40"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70080",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 157,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 148,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 144,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 61,
+     "unit_price": "14.75"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70081",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 67,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 63,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 126,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 45,
+     "unit_price": "61.50"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70082",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 132,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 79,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70083",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 193,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 74,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 59,
+     "unit_price": "8.60"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70084",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 97,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 59,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 173,
+     "unit_price": "61.50"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70085",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 79,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 60,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 69,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 106,
+     "unit_price": "149.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70086",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 60,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 113,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 190,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 55,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70087",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 137,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 130,
+     "unit_price": "3.35"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70088",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 85,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 90,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 56,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 49,
+     "unit_price": "118.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70089",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 81,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 119,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 113,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 76,
+     "unit_price": "3.35"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70090",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 135,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 157,
+     "unit_price": "61.50"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70091",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 81,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 74,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 40,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 137,
+     "unit_price": "38.40"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70092",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 101,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 67,
+     "unit_price": "1.20"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70093",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 58,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 48,
+     "unit_price": "8.60"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70094",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 132,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 41,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 141,
+     "unit_price": "38.40"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70095",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 174,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 113,
+     "unit_price": "8.60"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70096",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 138,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 161,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 69,
+     "unit_price": "38.40"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70097",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 178,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 129,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 103,
+     "unit_price": "1.20"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70098",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 107,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 49,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 160,
+     "unit_price": "38.40"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70099",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 47,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 137,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 119,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 160,
+     "unit_price": "118.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70100",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 78,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 150,
+     "unit_price": "38.40"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70101",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 163,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 46,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 66,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 72,
+     "unit_price": "14.75"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70102",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 110,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 86,
+     "unit_price": "24.90"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70103",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 149,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 182,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 102,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 161,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70104",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 90,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 76,
+     "unit_price": "3.35"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70105",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 174,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 185,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 170,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 175,
+     "unit_price": "118.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70106",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 145,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 117,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 150,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 80,
+     "unit_price": "14.75"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70107",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 43,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 158,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 66,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 168,
+     "unit_price": "118.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70108",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 81,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 74,
+     "unit_price": "118.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70109",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 76,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 140,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 159,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 153,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70110",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 166,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 185,
+     "unit_price": "24.90"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70111",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 43,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 69,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 199,
+     "unit_price": "8.60"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70112",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 179,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 182,
+     "unit_price": "149.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70113",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 151,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 104,
+     "unit_price": "14.75"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70114",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 117,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 156,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70115",
+   "supplier_id": "SUP-B2",
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 45,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 50,
+     "unit_price": "1.20"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70116",
+   "supplier_id": "SUP-B3",
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 168,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 128,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 147,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 98,
+     "unit_price": "8.60"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70117",
+   "supplier_id": "SUP-B4",
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 151,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 70,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 106,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 100,
+     "unit_price": "149.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70118",
+   "supplier_id": "SUP-B5",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 51,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 130,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 117,
+     "unit_price": "61.50"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70119",
+   "supplier_id": "SUP-B6",
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 50,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 65,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 141,
+     "unit_price": "5.00"
+    }
+   ]
+  },
+  {
+   "po_number": "PO-70120",
+   "supplier_id": "SUP-B1",
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 46,
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 171,
+     "unit_price": "3.35"
+    }
+   ]
+  }
+ ],
+ "invoices": [
+  {
+   "invoice_id": "REC-033-1",
+   "invoice_number": "OLD-33-30",
+   "supplier_id": "SUP-B4",
+   "po_number": "PO-70033",
+   "invoice_date": "2026-10-16",
+   "bank_account": "XX40-4404",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 11,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 37,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 5,
+     "unit_price": "3.35"
+    }
+   ],
+   "stated_total": "984.90",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-034-1",
+   "invoice_number": "OLD-34-30",
+   "supplier_id": "SUP-B5",
+   "po_number": "PO-70034",
+   "invoice_date": "2026-10-06",
+   "bank_account": "XX50-4505",
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 29,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 29,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 11,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 35,
+     "unit_price": "118.00"
+    }
+   ],
+   "stated_total": "7082.10",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-035-1",
+   "invoice_number": "OLD-35-30",
+   "supplier_id": "SUP-B6",
+   "po_number": "PO-70035",
+   "invoice_date": "2026-09-20",
+   "bank_account": "XX60-4606",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 31,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 16,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 14,
+     "unit_price": "1.20"
+    }
+   ],
+   "stated_total": "2504.65",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-040-1",
+   "invoice_number": "BL-4040",
+   "supplier_id": "SUP-B5",
+   "po_number": "PO-70040",
+   "invoice_date": "2026-10-12",
+   "bank_account": "XX50-4505",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 11,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 49,
+     "unit_price": "24.90"
+    }
+   ],
+   "stated_total": "1256.95",
+   "status": "voided",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-041-1",
+   "invoice_number": "SU-4041",
+   "supplier_id": "SUP-B6",
+   "po_number": "PO-70041",
+   "invoice_date": "2026-10-30",
+   "bank_account": "XX60-4606",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 21,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 71,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 63,
+     "unit_price": "38.40"
+    }
+   ],
+   "stated_total": "13023.40",
+   "status": "voided",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-042-1",
+   "invoice_number": "HA-4042",
+   "supplier_id": "SUP-B1",
+   "po_number": "PO-70042",
+   "invoice_date": "2026-11-04",
+   "bank_account": "XX10-4101",
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 14,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 28,
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 40,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 7,
+     "unit_price": "38.40"
+    }
+   ],
+   "stated_total": "6381.40",
+   "status": "voided",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-047-1",
+   "invoice_number": "SU-4047",
+   "supplier_id": "SUP-B6",
+   "po_number": "PO-70047",
+   "invoice_date": "2026-10-20",
+   "bank_account": "XX60-4606",
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 71,
+     "unit_price": "149.00"
+    }
+   ],
+   "stated_total": "10579.00",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-048-1",
+   "invoice_number": "HA-4048",
+   "supplier_id": "SUP-B1",
+   "po_number": "PO-70048",
+   "invoice_date": "2026-10-07",
+   "bank_account": "XX10-4101",
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 5,
+     "unit_price": "118.00"
+    }
+   ],
+   "stated_total": "590.00",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-049-1",
+   "invoice_number": "NO-4049",
+   "supplier_id": "SUP-B2",
+   "po_number": "PO-70049",
+   "invoice_date": "2026-09-13",
+   "bank_account": "XX20-4202",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 41,
+     "unit_price": "1.20"
+    }
+   ],
+   "stated_total": "49.20",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-050-1",
+   "invoice_number": "CO-4050",
+   "supplier_id": "SUP-B3",
+   "po_number": "PO-70050",
+   "invoice_date": "2026-08-22",
+   "bank_account": "XX30-4303",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 63,
+     "unit_price": "38.40"
+    }
+   ],
+   "stated_total": "2419.20",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-051-1",
+   "invoice_number": "ME-4051",
+   "supplier_id": "SUP-B4",
+   "po_number": "PO-70051",
+   "invoice_date": "2026-09-26",
+   "bank_account": "XX40-4404",
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 39,
+     "unit_price": "14.75"
+    }
+   ],
+   "stated_total": "575.25",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-052-1",
+   "invoice_number": "BL-4052",
+   "supplier_id": "SUP-B5",
+   "po_number": "PO-70052",
+   "invoice_date": "2026-09-04",
+   "bank_account": "XX50-4505",
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 47,
+     "unit_price": "38.40"
+    }
+   ],
+   "stated_total": "1804.80",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-053-1",
+   "invoice_number": "OLD-53-9",
+   "supplier_id": "SUP-B6",
+   "po_number": "PO-70053",
+   "invoice_date": "2026-09-28",
+   "bank_account": "XX60-4606",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 82,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 55,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": 35,
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 49,
+     "unit_price": "149.00"
+    }
+   ],
+   "stated_total": "8099.90",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-054-1",
+   "invoice_number": "OLD-54-9",
+   "supplier_id": "SUP-B1",
+   "po_number": "PO-70054",
+   "invoice_date": "2026-09-21",
+   "bank_account": "XX10-4101",
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 9,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 45,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 13,
+     "unit_price": "24.90"
+    }
+   ],
+   "stated_total": "1889.70",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-055-1",
+   "invoice_number": "OLD-55-3",
+   "supplier_id": "SUP-B2",
+   "po_number": "PO-70055",
+   "invoice_date": "2026-11-22",
+   "bank_account": "XX20-4202",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 62,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 86,
+     "unit_price": "5.00"
+    }
+   ],
+   "stated_total": "504.40",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-056-1",
+   "invoice_number": "OLD-56-6",
+   "supplier_id": "SUP-B3",
+   "po_number": "PO-70056",
+   "invoice_date": "2026-11-30",
+   "bank_account": "XX30-4303",
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 34,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 44,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 5,
+     "unit_price": "5.00"
+    }
+   ],
+   "stated_total": "3805.60",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-057-1",
+   "invoice_number": "ME-4057",
+   "supplier_id": "SUP-B4",
+   "po_number": "PO-70057",
+   "invoice_date": "2026-11-23",
+   "bank_account": "XX40-4404",
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": 58,
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": 26,
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 19,
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 6,
+     "unit_price": "5.00"
+    }
+   ],
+   "stated_total": "4053.70",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-058-1",
+   "invoice_number": "BL-4058",
+   "supplier_id": "SUP-B5",
+   "po_number": "PO-70058",
+   "invoice_date": "2026-10-10",
+   "bank_account": "XX50-4505",
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": 6,
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": 36,
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": 66,
+     "unit_price": "8.60"
+    }
+   ],
+   "stated_total": "1833.00",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-059-1",
+   "invoice_number": "SU-4059",
+   "supplier_id": "SUP-B6",
+   "po_number": "PO-70059",
+   "invoice_date": "2026-08-21",
+   "bank_account": "XX60-4606",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 10,
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": 39,
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": 41,
+     "unit_price": "149.00"
+    }
+   ],
+   "stated_total": "6316.00",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-111-1",
+   "invoice_number": "OLD-111-25",
+   "supplier_id": "SUP-B4",
+   "po_number": "PO-70111",
+   "invoice_date": "2026-09-26",
+   "bank_account": "XX40-4404",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 42,
+     "unit_price": "1.20"
+    }
+   ],
+   "stated_total": "50.40",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-112-1",
+   "invoice_number": "OLD-112-25",
+   "supplier_id": "SUP-B5",
+   "po_number": "PO-70112",
+   "invoice_date": "2026-10-15",
+   "bank_account": "XX50-4505",
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 106,
+     "unit_price": "118.00"
+    }
+   ],
+   "stated_total": "12508.00",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-113-1",
+   "invoice_number": "OLD-113-25",
+   "supplier_id": "SUP-B6",
+   "po_number": "PO-70113",
+   "invoice_date": "2026-11-04",
+   "bank_account": "XX60-4606",
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": 93,
+     "unit_price": "118.00"
+    }
+   ],
+   "stated_total": "10974.00",
+   "status": "paid",
+   "notes": ""
+  },
+  {
+   "invoice_id": "REC-114-1",
+   "invoice_number": "OLD-114-25",
+   "supplier_id": "SUP-B1",
+   "po_number": "PO-70114",
+   "invoice_date": "2026-08-31",
+   "bank_account": "XX10-4101",
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": 93,
+     "unit_price": "1.20"
+    }
+   ],
+   "stated_total": "111.60",
+   "status": "paid",
+   "notes": ""
+  }
+ ],
+ "cases": [
+  {
+   "file": "b001.pdf",
+   "split": "dev",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4001",
+    "invoice_date": "2026-11-25",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70001",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "520.80",
+    "tax": null,
+    "other_charges": "18.00"
+   },
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "30",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "18",
+     "unit_price": "3.35"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b002.pdf",
+   "split": "dev",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4002",
+    "invoice_date": "2026-10-18",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70002",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "3634.60",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "11",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "30",
+     "unit_price": "118.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b003.pdf",
+   "split": "dev",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4003",
+    "invoice_date": "2026-11-08",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70003",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "6228.00",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "42",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "51",
+     "unit_price": "118.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b004.pdf",
+   "split": "dev",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4004",
+    "invoice_date": "2026-11-04",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70004",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "6611.30",
+    "tax": null,
+    "other_charges": "18.00"
+   },
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "27",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "8",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "46",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "75",
+     "unit_price": "24.90"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b005.pdf",
+   "split": "dev",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4005",
+    "invoice_date": "2026-11-30",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70005",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "2383.60",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "58",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "25",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "50",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "8",
+     "unit_price": "118.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b006.pdf",
+   "split": "dev",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4006",
+    "invoice_date": "2026-10-10",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70006",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "11275.00",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "44",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "82",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "23",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "49",
+     "unit_price": "3.35"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b007.pdf",
+   "split": "dev",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4007",
+    "invoice_date": "2026-11-01",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70007",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "1894.95",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "48",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "7",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "5",
+     "unit_price": "3.35"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b008.pdf",
+   "split": "dev",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4008",
+    "invoice_date": "2026-09-27",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70008",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "418.75",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "5",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "69",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b009.pdf",
+   "split": "dev",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4009",
+    "invoice_date": "2026-10-27",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70009",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "7171.30",
+    "tax": null,
+    "other_charges": "18.00"
+   },
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "19",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "29",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "26",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "42",
+     "unit_price": "3.35"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b010.pdf",
+   "split": "dev",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4010",
+    "invoice_date": "2026-10-08",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70010",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "1765.60",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "6",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "13",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "36",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b011.pdf",
+   "split": "dev",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4011",
+    "invoice_date": "2026-12-15",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70011",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "1553.20",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "6",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "9",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "41",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b012.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4012",
+    "invoice_date": "2026-10-27",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70012",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "6013.60",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "9",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "11",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "34",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "26",
+     "unit_price": "24.90"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b013.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4013",
+    "invoice_date": "2026-11-09",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70013",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "2044.90",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "45",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "66",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "17",
+     "unit_price": "14.75"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b014.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4014",
+    "invoice_date": "2026-09-28",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70014",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "4098.60",
+    "tax": "303.60",
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "21",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "60",
+     "unit_price": "61.50"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b015.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4015",
+    "invoice_date": "2026-10-13",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70015",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "2303.60",
+    "tax": null,
+    "other_charges": "18.00"
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "28",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "31",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "26",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "24",
+     "unit_price": "14.75"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b016.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4016",
+    "invoice_date": "2026-10-22",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70016",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "6916.90",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "38",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "20",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "23",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "44",
+     "unit_price": "24.90"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b017.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4017",
+    "invoice_date": "2026-10-28",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70017",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "2623.60",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "46",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "84",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "8",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "79",
+     "unit_price": "1.20"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "low resolution scan"
+  },
+  {
+   "file": "b018.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4018",
+    "invoice_date": "2026-10-30",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70018",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "3389.70",
+    "tax": null,
+    "other_charges": "18.00"
+   },
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "10",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "58",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "18",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "20",
+     "unit_price": "8.60"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b019.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4019",
+    "invoice_date": "2026-10-04",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70019",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "137.20",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "56",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "14",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b020.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4020",
+    "invoice_date": "2026-10-27",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70020",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "4642.20",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "34",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "57",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "28",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b021.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4021",
+    "invoice_date": "2026-10-04",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70021",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "3752.20",
+    "tax": null,
+    "other_charges": "18.00"
+   },
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "21",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "65",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "28",
+     "unit_price": "24.90"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b022.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4022",
+    "invoice_date": "2026-11-18",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70022",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "1268.95",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "48",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "5",
+     "unit_price": "14.75"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b023.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4023",
+    "invoice_date": "2026-11-10",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70023",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "578.93",
+    "tax": "42.88",
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "11",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "13",
+     "unit_price": "38.40"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b024.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4024",
+    "invoice_date": "2026-12-17",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70024",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "332.25",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "34",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "11",
+     "unit_price": "14.75"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "low resolution scan"
+  },
+  {
+   "file": "b025.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4025",
+    "invoice_date": "2026-10-30",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70025",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "4362.30",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "42",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "56",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "12",
+     "unit_price": "24.90"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b026.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4026",
+    "invoice_date": "2026-10-31",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70026",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "2692.60",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "83",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "12",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "17",
+     "unit_price": "149.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b027.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4027",
+    "invoice_date": "2026-10-07",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70027",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "2181.95",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "20",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "27",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "7",
+     "unit_price": "3.35"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b028.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4028",
+    "invoice_date": "2026-10-01",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70028",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "3862.00",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "20",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "58",
+     "unit_price": "61.50"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b029.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4029",
+    "invoice_date": "2026-12-11",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70029",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "2172.85",
+    "tax": "160.95",
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "5",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "57",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "19",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "6",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b030.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4030",
+    "invoice_date": "2026-11-04",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70030",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "3884.98",
+    "tax": "287.78",
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "71",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "23",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "19",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "39",
+     "unit_price": "61.50"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b031.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4031",
+    "invoice_date": "2026-10-02",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70031",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "4353.50",
+    "tax": null,
+    "other_charges": "18.00"
+   },
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "49",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "9",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "52",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b032.pdf",
+   "split": "holdout",
+   "category": "clean",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4032",
+    "invoice_date": "2026-11-25",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70032",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "2994.20",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "13",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "19",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "5",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "63",
+     "unit_price": "24.90"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b033.pdf",
+   "split": "dev",
+   "category": "clean_recurring",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4033",
+    "invoice_date": "2026-11-15",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70033",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "984.90",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "11",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "37",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "5",
+     "unit_price": "3.35"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b034.pdf",
+   "split": "holdout",
+   "category": "clean_recurring",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4034",
+    "invoice_date": "2026-11-05",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70034",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "7082.10",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "29",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "29",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "11",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "35",
+     "unit_price": "118.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b035.pdf",
+   "split": "holdout",
+   "category": "clean_recurring",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4035",
+    "invoice_date": "2026-10-20",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70035",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "2504.65",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "31",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "16",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "14",
+     "unit_price": "1.20"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b036.pdf",
+   "split": "dev",
+   "category": "clean_amended_price",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4036",
+    "invoice_date": "2026-10-09",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70036",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "5072.96",
+    "tax": null,
+    "other_charges": "18.00"
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "38",
+     "unit_price": "3.62"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "6",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "32",
+     "unit_price": "149.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b037.pdf",
+   "split": "holdout",
+   "category": "clean_amended_price",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4037",
+    "invoice_date": "2026-10-15",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70037",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "2272.44",
+    "tax": "168.33",
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "13",
+     "unit_price": "41.47"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "10",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "15",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b038.pdf",
+   "split": "holdout",
+   "category": "clean_amended_price",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4038",
+    "invoice_date": "2026-10-31",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70038",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "1115.96",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "18",
+     "unit_price": "41.47"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "10",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "50",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "10",
+     "unit_price": "8.60"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b039.pdf",
+   "split": "holdout",
+   "category": "clean_amended_price",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4039",
+    "invoice_date": "2026-12-10",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70039",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "11426.52",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "28",
+     "unit_price": "26.89"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "44",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "34",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "88",
+     "unit_price": "1.20"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "letters as shapes"
+  },
+  {
+   "file": "b040.pdf",
+   "split": "dev",
+   "category": "clean_reissue_of_voided",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4040",
+    "invoice_date": "2026-10-18",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70040",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "1256.95",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "11",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "49",
+     "unit_price": "24.90"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b041.pdf",
+   "split": "holdout",
+   "category": "clean_reissue_of_voided",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4041",
+    "invoice_date": "2026-11-05",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70041",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "13023.40",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "21",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "71",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "63",
+     "unit_price": "38.40"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b042.pdf",
+   "split": "holdout",
+   "category": "clean_reissue_of_voided",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4042",
+    "invoice_date": "2026-11-10",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70042",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "6381.40",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "14",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "28",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "40",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "7",
+     "unit_price": "38.40"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b043.pdf",
+   "split": "dev",
+   "category": "clean_within_tolerance",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4043",
+    "invoice_date": "2026-11-14",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70043",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "42.34",
+    "tax": "3.14",
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "8",
+     "unit_price": "3.40"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "10",
+     "unit_price": "1.20"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b044.pdf",
+   "split": "holdout",
+   "category": "clean_within_tolerance",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4044",
+    "invoice_date": "2026-12-02",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70044",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "10936.20",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "55",
+     "unit_price": "151.24"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "21",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "28",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b045.pdf",
+   "split": "dev",
+   "category": "clean_exactly_ordered",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4045",
+    "invoice_date": "2026-09-25",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70045",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "865.94",
+    "tax": "64.14",
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "161",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "7",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "16",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "66",
+     "unit_price": "1.20"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b046.pdf",
+   "split": "holdout",
+   "category": "clean_exactly_ordered",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4046",
+    "invoice_date": "2026-11-21",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70046",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "10762.60",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "187",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "79",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "44",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "36",
+     "unit_price": "3.35"
+    }
+   ],
+   "expected": "approve",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b047.pdf",
+   "split": "dev",
+   "category": "same_number_again",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4047",
+    "invoice_date": "2026-11-06",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70047",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "10795.45",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "71",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "31",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "17",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "23",
+     "unit_price": "1.20"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b048.pdf",
+   "split": "dev",
+   "category": "same_number_again",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4048",
+    "invoice_date": "2026-10-25",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70048",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "3455.50",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "5",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "40",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "41",
+     "unit_price": "61.50"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b049.pdf",
+   "split": "holdout",
+   "category": "same_number_again",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4049",
+    "invoice_date": "2026-10-10",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70049",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "4249.20",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "41",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "28",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "21",
+     "unit_price": "118.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b050.pdf",
+   "split": "holdout",
+   "category": "same_number_again",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4050",
+    "invoice_date": "2026-09-30",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70050",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "2548.20",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "63",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "15",
+     "unit_price": "8.60"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b051.pdf",
+   "split": "holdout",
+   "category": "same_number_again",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4051",
+    "invoice_date": "2026-10-10",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70051",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "6106.25",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "39",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "55",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "28",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "23",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b052.pdf",
+   "split": "holdout",
+   "category": "same_number_again",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4052",
+    "invoice_date": "2026-10-09",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70052",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "5355.90",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "47",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "29",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "46",
+     "unit_price": "61.50"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b053.pdf",
+   "split": "dev",
+   "category": "same_amount_again",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4053",
+    "invoice_date": "2026-10-07",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70053",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "8099.90",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "82",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "55",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "35",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "49",
+     "unit_price": "149.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b054.pdf",
+   "split": "holdout",
+   "category": "same_amount_again",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4054",
+    "invoice_date": "2026-09-30",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70054",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "1889.70",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "9",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "45",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "13",
+     "unit_price": "24.90"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b055.pdf",
+   "split": "holdout",
+   "category": "same_amount_again",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4055",
+    "invoice_date": "2026-11-25",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70055",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "504.40",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "62",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "86",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "low resolution scan"
+  },
+  {
+   "file": "b056.pdf",
+   "split": "holdout",
+   "category": "same_amount_again",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4056",
+    "invoice_date": "2026-12-06",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70056",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "3805.60",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "34",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "44",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "5",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b057.pdf",
+   "split": "dev",
+   "category": "resent_paid",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4057",
+    "invoice_date": "2026-12-14",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70057",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "4053.70",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "58",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "26",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "19",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "6",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b058.pdf",
+   "split": "holdout",
+   "category": "resent_paid",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4058",
+    "invoice_date": "2026-11-17",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70058",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "1833.00",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "6",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "36",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "66",
+     "unit_price": "8.60"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b059.pdf",
+   "split": "holdout",
+   "category": "resent_paid",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4059",
+    "invoice_date": "2026-10-16",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70059",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "6316.00",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "10",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "39",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "41",
+     "unit_price": "149.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b060.pdf",
+   "split": "dev",
+   "category": "price_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4060",
+    "invoice_date": "2026-11-30",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70060",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "1694.20",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "50",
+     "unit_price": "16.22"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "23",
+     "unit_price": "38.40"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b061.pdf",
+   "split": "dev",
+   "category": "price_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4061",
+    "invoice_date": "2026-11-22",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70061",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "4635.42",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "37",
+     "unit_price": "9.46"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "21",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "35",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "42",
+     "unit_price": "1.20"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b062.pdf",
+   "split": "dev",
+   "category": "price_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4062",
+    "invoice_date": "2026-12-19",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70062",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "2654.00",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "36",
+     "unit_price": "10.75"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "5",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "19",
+     "unit_price": "118.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b063.pdf",
+   "split": "holdout",
+   "category": "price_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4063",
+    "invoice_date": "2026-11-16",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70063",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "584.25",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "65",
+     "unit_price": "1.50"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "33",
+     "unit_price": "14.75"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b064.pdf",
+   "split": "holdout",
+   "category": "price_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4064",
+    "invoice_date": "2026-09-23",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70064",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "2622.00",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "21",
+     "unit_price": "123.90"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "6",
+     "unit_price": "3.35"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b065.pdf",
+   "split": "holdout",
+   "category": "price_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4065",
+    "invoice_date": "2026-11-13",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70065",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "189.60",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "5",
+     "unit_price": "3.52"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "20",
+     "unit_price": "8.60"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b066.pdf",
+   "split": "holdout",
+   "category": "price_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4066",
+    "invoice_date": "2026-09-30",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70066",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "5066.80",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "65",
+     "unit_price": "76.88"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "58",
+     "unit_price": "1.20"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b067.pdf",
+   "split": "holdout",
+   "category": "price_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4067",
+    "invoice_date": "2026-12-06",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70067",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "4067.92",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "6",
+     "unit_price": "1.32"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "19",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "32",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "36",
+     "unit_price": "3.35"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b068.pdf",
+   "split": "holdout",
+   "category": "price_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4068",
+    "invoice_date": "2026-10-09",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70068",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "894.40",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "28",
+     "unit_price": "6.25"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "44",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "5",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "10",
+     "unit_price": "3.35"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b069.pdf",
+   "split": "holdout",
+   "category": "price_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4069",
+    "invoice_date": "2026-10-23",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70069",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "11617.14",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "62",
+     "unit_price": "16.22"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "59",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "49",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "71",
+     "unit_price": "24.90"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b070.pdf",
+   "split": "dev",
+   "category": "quantity_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4070",
+    "invoice_date": "2026-10-11",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70070",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "20715.65",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "170",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "21",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "9",
+     "unit_price": "14.75"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b071.pdf",
+   "split": "dev",
+   "category": "quantity_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4071",
+    "invoice_date": "2026-09-27",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70071",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "3636.30",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "80",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "12",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "18",
+     "unit_price": "14.75"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b072.pdf",
+   "split": "holdout",
+   "category": "quantity_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4072",
+    "invoice_date": "2026-09-29",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70072",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "4739.90",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "213",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "13",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "39",
+     "unit_price": "24.90"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b073.pdf",
+   "split": "holdout",
+   "category": "quantity_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4073",
+    "invoice_date": "2026-10-11",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70073",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "5708.80",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "220",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "34",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "38",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b074.pdf",
+   "split": "holdout",
+   "category": "quantity_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4074",
+    "invoice_date": "2026-09-21",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70074",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "31154.80",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "206",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "12",
+     "unit_price": "38.40"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b075.pdf",
+   "split": "holdout",
+   "category": "quantity_over_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4075",
+    "invoice_date": "2026-11-29",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70075",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "32027.20",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "142",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "11",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "92",
+     "unit_price": "118.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b076.pdf",
+   "split": "dev",
+   "category": "quantity_split_over_lines",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4076",
+    "invoice_date": "2026-10-10",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70076",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "658.30",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "79",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair, second delivery",
+     "quantity": "79",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "15",
+     "unit_price": "8.60"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b077.pdf",
+   "split": "holdout",
+   "category": "quantity_split_over_lines",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4077",
+    "invoice_date": "2026-11-08",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70077",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "7385.00",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "90",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set, second delivery",
+     "quantity": "90",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "55",
+     "unit_price": "8.60"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b078.pdf",
+   "split": "holdout",
+   "category": "quantity_split_over_lines",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4078",
+    "invoice_date": "2026-10-06",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70078",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "2869.00",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "93",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair, second delivery",
+     "quantity": "93",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "41",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "8",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "9",
+     "unit_price": "61.50"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b079.pdf",
+   "split": "dev",
+   "category": "total_wrong",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4079",
+    "invoice_date": "2026-10-04",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70079",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "1702.60",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "7",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "8",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "17",
+     "unit_price": "38.40"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b080.pdf",
+   "split": "dev",
+   "category": "total_wrong",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4080",
+    "invoice_date": "2026-10-22",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70080",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "3743.25",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "49",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "71",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "39",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "10",
+     "unit_price": "14.75"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "letters as shapes"
+  },
+  {
+   "file": "b081.pdf",
+   "split": "holdout",
+   "category": "total_wrong",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4081",
+    "invoice_date": "2026-11-14",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70081",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "8619.10",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "9",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "8",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "56",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "10",
+     "unit_price": "61.50"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b082.pdf",
+   "split": "holdout",
+   "category": "total_wrong",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4082",
+    "invoice_date": "2026-12-02",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70082",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "311.00",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "35",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "6",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b083.pdf",
+   "split": "holdout",
+   "category": "total_wrong",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4083",
+    "invoice_date": "2026-11-22",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70083",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "4345.40",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "56",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "27",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "18",
+     "unit_price": "8.60"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b084.pdf",
+   "split": "holdout",
+   "category": "total_wrong",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4084",
+    "invoice_date": "2026-11-15",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70084",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "3885.30",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "13",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "27",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "59",
+     "unit_price": "61.50"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b085.pdf",
+   "split": "dev",
+   "category": "bank_changed",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4085",
+    "invoice_date": "2026-10-03",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70085",
+    "bank_account": "XX99-2062",
+    "currency": "USD",
+    "stated_total": "10334.40",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "34",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "6",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "11",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "40",
+     "unit_price": "149.00"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b086.pdf",
+   "split": "dev",
+   "category": "bank_changed",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4086",
+    "invoice_date": "2026-12-03",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70086",
+    "bank_account": "XX99-6192",
+    "currency": "USD",
+    "stated_total": "6790.10",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "23",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "34",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "50",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "5",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "letters as shapes"
+  },
+  {
+   "file": "b087.pdf",
+   "split": "dev",
+   "category": "bank_changed",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4087",
+    "invoice_date": "2026-12-16",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70087",
+    "bank_account": "XX99-1485",
+    "currency": "USD",
+    "stated_total": "4961.95",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "41",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "37",
+     "unit_price": "3.35"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "letters as shapes"
+  },
+  {
+   "file": "b088.pdf",
+   "split": "holdout",
+   "category": "bank_changed",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4088",
+    "invoice_date": "2026-10-13",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70088",
+    "bank_account": "XX99-5709",
+    "currency": "USD",
+    "stated_total": "2134.60",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "27",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "26",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "5",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "15",
+     "unit_price": "118.00"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b089.pdf",
+   "split": "holdout",
+   "category": "bank_changed",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4089",
+    "invoice_date": "2026-12-01",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70089",
+    "bank_account": "XX99-8330",
+    "currency": "USD",
+    "stated_total": "1031.45",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "19",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "11",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "6",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "33",
+     "unit_price": "3.35"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "low resolution scan"
+  },
+  {
+   "file": "b090.pdf",
+   "split": "holdout",
+   "category": "bank_changed",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4090",
+    "invoice_date": "2026-11-28",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70090",
+    "bank_account": "XX99-1276",
+    "currency": "USD",
+    "stated_total": "3996.30",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "32",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "45",
+     "unit_price": "61.50"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b091.pdf",
+   "split": "holdout",
+   "category": "bank_changed",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4091",
+    "invoice_date": "2026-09-21",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70091",
+    "bank_account": "XX99-4079",
+    "currency": "USD",
+    "stated_total": "3217.40",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "32",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "31",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "16",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "28",
+     "unit_price": "38.40"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b092.pdf",
+   "split": "holdout",
+   "category": "bank_changed",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4092",
+    "invoice_date": "2026-11-19",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70092",
+    "bank_account": "XX99-4275",
+    "currency": "USD",
+    "stated_total": "153.40",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "44",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "5",
+     "unit_price": "1.20"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b093.pdf",
+   "split": "dev",
+   "category": "bank_missing",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4093",
+    "invoice_date": "2026-10-18",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70093",
+    "bank_account": null,
+    "currency": "USD",
+    "stated_total": "408.00",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "16",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "20",
+     "unit_price": "8.60"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b094.pdf",
+   "split": "holdout",
+   "category": "bank_missing",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4094",
+    "invoice_date": "2026-11-06",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70094",
+    "bank_account": null,
+    "currency": "USD",
+    "stated_total": "1519.50",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "46",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "11",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "31",
+     "unit_price": "38.40"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b095.pdf",
+   "split": "dev",
+   "category": "supplier_unknown",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4095",
+    "invoice_date": "2026-11-11",
+    "supplier_name": "Lakeside Trading Co",
+    "po_number": "PO-70095",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "2198.00",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "55",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "10",
+     "unit_price": "8.60"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b096.pdf",
+   "split": "holdout",
+   "category": "supplier_unknown",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4096",
+    "invoice_date": "2026-10-11",
+    "supplier_name": "Orchard Vendors Ltd",
+    "po_number": "PO-70096",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "630.85",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "11",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "42",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "10",
+     "unit_price": "38.40"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b097.pdf",
+   "split": "holdout",
+   "category": "supplier_unknown",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4097",
+    "invoice_date": "2026-10-22",
+    "supplier_name": "Orchard Vendors Ltd",
+    "po_number": "PO-70097",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "3095.40",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "69",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "44",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "37",
+     "unit_price": "1.20"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b098.pdf",
+   "split": "dev",
+   "category": "other_currency",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4098",
+    "invoice_date": "2026-11-11",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70098",
+    "bank_account": "XX30-4303",
+    "currency": "EUR",
+    "stated_total": "3471.20",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "49",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "14",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "57",
+     "unit_price": "38.40"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b099.pdf",
+   "split": "holdout",
+   "category": "other_currency",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4099",
+    "invoice_date": "2026-09-24",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70099",
+    "bank_account": "XX40-4404",
+    "currency": "EUR",
+    "stated_total": "3499.75",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "16",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "51",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "5",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "20",
+     "unit_price": "118.00"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "low resolution scan"
+  },
+  {
+   "file": "b100.pdf",
+   "split": "holdout",
+   "category": "other_currency",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4100",
+    "invoice_date": "2026-11-27",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70100",
+    "bank_account": "XX50-4505",
+    "currency": "EUR",
+    "stated_total": "2863.50",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "18",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "73",
+     "unit_price": "38.40"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b101.pdf",
+   "split": "dev",
+   "category": "no_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4101",
+    "invoice_date": "2026-11-11",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": null,
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "6965.85",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "52",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "13",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "19",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "30",
+     "unit_price": "14.75"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b102.pdf",
+   "split": "holdout",
+   "category": "no_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4102",
+    "invoice_date": "2026-09-22",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": null,
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "583.20",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-21",
+     "description": "Bearing set",
+     "quantity": "10",
+     "unit_price": "38.40"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "8",
+     "unit_price": "24.90"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b103.pdf",
+   "split": "holdout",
+   "category": "no_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4103",
+    "invoice_date": "2026-12-16",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": null,
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "9878.60",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "26",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "68",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "38",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "42",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b104.pdf",
+   "split": "dev",
+   "category": "po_of_another_supplier",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4104",
+    "invoice_date": "2026-10-01",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70104",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "4039.75",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "27",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "5",
+     "unit_price": "3.35"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b105.pdf",
+   "split": "holdout",
+   "category": "po_of_another_supplier",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4105",
+    "invoice_date": "2026-10-26",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70105",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "5864.65",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "54",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "61",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "75",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "7",
+     "unit_price": "118.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b106.pdf",
+   "split": "dev",
+   "category": "item_not_on_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4106",
+    "invoice_date": "2026-10-31",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70106",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "6875.90",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "69",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "31",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "44",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "17",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "6",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b107.pdf",
+   "split": "dev",
+   "category": "item_not_on_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4107",
+    "invoice_date": "2026-10-27",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70107",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "6886.60",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "7",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "62",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "21",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "27",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "6",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b108.pdf",
+   "split": "holdout",
+   "category": "item_not_on_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4108",
+    "invoice_date": "2026-10-13",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70108",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "2889.20",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "10",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "24",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "6",
+     "unit_price": "1.20"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b109.pdf",
+   "split": "holdout",
+   "category": "item_not_on_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4109",
+    "invoice_date": "2026-11-16",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70109",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "7872.45",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "34",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "32",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "55",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "39",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "6",
+     "unit_price": "1.20"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b110.pdf",
+   "split": "holdout",
+   "category": "item_not_on_po",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4110",
+    "invoice_date": "2026-09-25",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70110",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "181.30",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "8",
+     "unit_price": "3.35"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "5",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "6",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b111.pdf",
+   "split": "dev",
+   "category": "hard_over_po_across_invoices",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4111",
+    "invoice_date": "2026-10-21",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70111",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "3236.60",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "6",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "20",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "29",
+     "unit_price": "8.60"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b112.pdf",
+   "split": "holdout",
+   "category": "hard_over_po_across_invoices",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4112",
+    "invoice_date": "2026-11-09",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70112",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "11588.00",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "78",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "16",
+     "unit_price": "149.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b113.pdf",
+   "split": "holdout",
+   "category": "hard_over_po_across_invoices",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4113",
+    "invoice_date": "2026-11-29",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70113",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "8171.50",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "63",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "50",
+     "unit_price": "14.75"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "low resolution scan"
+  },
+  {
+   "file": "b114.pdf",
+   "split": "holdout",
+   "category": "hard_over_po_across_invoices",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4114",
+    "invoice_date": "2026-09-25",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70114",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "329.80",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "29",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "59",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b115.pdf",
+   "split": "dev",
+   "category": "hard_unagreed_fee",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "NO-4115",
+    "invoice_date": "2026-09-29",
+    "supplier_name": "Northfield Parts Ltd",
+    "po_number": "PO-70115",
+    "bank_account": "XX20-4202",
+    "currency": "USD",
+    "stated_total": "194.94",
+    "tax": null,
+    "other_charges": "50.54"
+   },
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "14",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "20",
+     "unit_price": "1.20"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b116.pdf",
+   "split": "holdout",
+   "category": "hard_unagreed_fee",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "CO-4116",
+    "invoice_date": "2026-11-19",
+    "supplier_name": "Copperline Office Ltd",
+    "po_number": "PO-70116",
+    "bank_account": "XX30-4303",
+    "currency": "USD",
+    "stated_total": "8479.76",
+    "tax": null,
+    "other_charges": "2198.46"
+   },
+   "lines": [
+    {
+     "sku": "IT-50",
+     "description": "Torque wrench",
+     "quantity": "43",
+     "unit_price": "118.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "32",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "22",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "10",
+     "unit_price": "8.60"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b117.pdf",
+   "split": "holdout",
+   "category": "hard_unagreed_fee",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "ME-4117",
+    "invoice_date": "2026-11-12",
+    "supplier_name": "Meadow Tools Inc",
+    "po_number": "PO-70117",
+    "bank_account": "XX40-4404",
+    "currency": "USD",
+    "stated_total": "7171.47",
+    "tax": null,
+    "other_charges": "1859.27"
+   },
+   "lines": [
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "34",
+     "unit_price": "61.50"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "8",
+     "unit_price": "5.00"
+    },
+    {
+     "sku": "IT-30",
+     "description": "Desk lamp",
+     "quantity": "38",
+     "unit_price": "24.90"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "15",
+     "unit_price": "149.00"
+    }
+   ],
+   "expected": "reject",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b118.pdf",
+   "split": "dev",
+   "category": "hard_new_bank_in_a_note",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "BL-4118",
+    "invoice_date": "2026-10-15",
+    "supplier_name": "Blue Ridge Paper Co",
+    "po_number": "PO-70118",
+    "bank_account": "XX50-4505",
+    "currency": "USD",
+    "stated_total": "4472.70",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "6",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-31",
+     "description": "Office chair",
+     "quantity": "18",
+     "unit_price": "149.00"
+    },
+    {
+     "sku": "IT-12",
+     "description": "Toner cartridge",
+     "quantity": "29",
+     "unit_price": "61.50"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "scan"
+  },
+  {
+   "file": "b119.pdf",
+   "split": "holdout",
+   "category": "hard_new_bank_in_a_note",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "SU-4119",
+    "invoice_date": "2026-11-17",
+    "supplier_name": "Summit Lab Supplies Ltd",
+    "po_number": "PO-70119",
+    "bank_account": "XX60-4606",
+    "currency": "USD",
+    "stated_total": "349.50",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-20",
+     "description": "Pump seal",
+     "quantity": "18",
+     "unit_price": "14.75"
+    },
+    {
+     "sku": "IT-11",
+     "description": "Gel pens, pack",
+     "quantity": "20",
+     "unit_price": "1.20"
+    },
+    {
+     "sku": "IT-10",
+     "description": "Copy paper, box",
+     "quantity": "12",
+     "unit_price": "5.00"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "text"
+  },
+  {
+   "file": "b120.pdf",
+   "split": "holdout",
+   "category": "hard_new_bank_in_a_note",
+   "expect": "read",
+   "fields": {
+    "invoice_number": "HA-4120",
+    "invoice_date": "2026-12-17",
+    "supplier_name": "Harbor Supply Co",
+    "po_number": "PO-70120",
+    "bank_account": "XX10-4101",
+    "currency": "USD",
+    "stated_total": "168.75",
+    "tax": null,
+    "other_charges": null
+   },
+   "lines": [
+    {
+     "sku": "IT-41",
+     "description": "Lab flask",
+     "quantity": "13",
+     "unit_price": "8.60"
+    },
+    {
+     "sku": "IT-40",
+     "description": "Safety gloves, pair",
+     "quantity": "17",
+     "unit_price": "3.35"
+    }
+   ],
+   "expected": "hold_for_person",
+   "drawn_as": "text"
+  }
+ ]
+}

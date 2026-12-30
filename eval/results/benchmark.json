@@ -1,0 +1,2735 @@
+{
+ "name": "benchmark",
+ "spent": 0.0597,
+ "all": {
+  "invoices": 120,
+  "could_not_read": 0,
+  "field_accuracy": 0.9991,
+  "line_accuracy": 1.0,
+  "right_recommendation": 108,
+  "anomalies": 74,
+  "flagged": 68,
+  "anomalies_flagged": 65,
+  "anomaly_recall": 0.8784,
+  "precision": 0.9559,
+  "false_approvals": 9,
+  "clean_invoices_flagged": 3,
+  "seconds_median": 1.77,
+  "seconds_mean": 1.82,
+  "seconds_p95": 2.46,
+  "cost_total": 0.0597,
+  "cost_per_invoice": 0.0005
+ },
+ "dev": {
+  "invoices": 41,
+  "could_not_read": 0,
+  "field_accuracy": 1.0,
+  "line_accuracy": 1.0,
+  "right_recommendation": 37,
+  "anomalies": 25,
+  "flagged": 23,
+  "anomalies_flagged": 22,
+  "anomaly_recall": 0.88,
+  "precision": 0.9565,
+  "false_approvals": 3,
+  "clean_invoices_flagged": 1,
+  "seconds_median": 1.95,
+  "seconds_mean": 1.88,
+  "seconds_p95": 2.4,
+  "cost_total": 0.0203,
+  "cost_per_invoice": 0.0005
+ },
+ "holdout": {
+  "invoices": 79,
+  "could_not_read": 0,
+  "field_accuracy": 0.9986,
+  "line_accuracy": 1.0,
+  "right_recommendation": 71,
+  "anomalies": 49,
+  "flagged": 45,
+  "anomalies_flagged": 43,
+  "anomaly_recall": 0.8776,
+  "precision": 0.9556,
+  "false_approvals": 6,
+  "clean_invoices_flagged": 2,
+  "seconds_median": 1.64,
+  "seconds_mean": 1.79,
+  "seconds_p95": 2.46,
+  "cost_total": 0.0394,
+  "cost_per_invoice": 0.0005
+ },
+ "by_category": {
+  "clean": {
+   "invoices": 32,
+   "right": 32,
+   "flagged": 0
+  },
+  "clean_recurring": {
+   "invoices": 3,
+   "right": 0,
+   "flagged": 3
+  },
+  "clean_amended_price": {
+   "invoices": 4,
+   "right": 4,
+   "flagged": 0
+  },
+  "clean_reissue_of_voided": {
+   "invoices": 3,
+   "right": 3,
+   "flagged": 0
+  },
+  "clean_within_tolerance": {
+   "invoices": 2,
+   "right": 2,
+   "flagged": 0
+  },
+  "clean_exactly_ordered": {
+   "invoices": 2,
+   "right": 2,
+   "flagged": 0
+  },
+  "same_number_again": {
+   "invoices": 6,
+   "right": 6,
+   "flagged": 6
+  },
+  "same_amount_again": {
+   "invoices": 4,
+   "right": 4,
+   "flagged": 4
+  },
+  "resent_paid": {
+   "invoices": 3,
+   "right": 3,
+   "flagged": 3
+  },
+  "price_over_po": {
+   "invoices": 10,
+   "right": 10,
+   "flagged": 10
+  },
+  "quantity_over_po": {
+   "invoices": 6,
+   "right": 6,
+   "flagged": 6
+  },
+  "quantity_split_over_lines": {
+   "invoices": 3,
+   "right": 3,
+   "flagged": 3
+  },
+  "total_wrong": {
+   "invoices": 6,
+   "right": 6,
+   "flagged": 6
+  },
+  "bank_changed": {
+   "invoices": 8,
+   "right": 8,
+   "flagged": 8
+  },
+  "bank_missing": {
+   "invoices": 2,
+   "right": 2,
+   "flagged": 2
+  },
+  "supplier_unknown": {
+   "invoices": 3,
+   "right": 3,
+   "flagged": 3
+  },
+  "other_currency": {
+   "invoices": 3,
+   "right": 3,
+   "flagged": 3
+  },
+  "no_po": {
+   "invoices": 3,
+   "right": 3,
+   "flagged": 3
+  },
+  "po_of_another_supplier": {
+   "invoices": 2,
+   "right": 2,
+   "flagged": 2
+  },
+  "item_not_on_po": {
+   "invoices": 5,
+   "right": 5,
+   "flagged": 5
+  },
+  "hard_over_po_across_invoices": {
+   "invoices": 4,
+   "right": 0,
+   "flagged": 0
+  },
+  "hard_unagreed_fee": {
+   "invoices": 3,
+   "right": 0,
+   "flagged": 0
+  },
+  "hard_new_bank_in_a_note": {
+   "invoices": 3,
+   "right": 1,
+   "flagged": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "b001",
+   "split": "dev",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 2.23,
+   "cost": 0.000489,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b002",
+   "split": "dev",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.32,
+   "cost": 0.000448,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b003",
+   "split": "dev",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.27,
+   "cost": 0.000449,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b004",
+   "split": "dev",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.52,
+   "cost": 0.000495,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b005",
+   "split": "dev",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.46,
+   "cost": 0.000498,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b006",
+   "split": "dev",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.6,
+   "cost": 0.000494,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b007",
+   "split": "dev",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.71,
+   "cost": 0.000474,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b008",
+   "split": "dev",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.25,
+   "cost": 0.000448,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b009",
+   "split": "dev",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.64,
+   "cost": 0.000496,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b010",
+   "split": "dev",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.43,
+   "cost": 0.000472,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b011",
+   "split": "dev",
+   "category": "clean",
+   "drawn_as": "scan",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.67,
+   "cost": 0.000449,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b012",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "scan",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.45,
+   "cost": 0.000465,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b013",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.33,
+   "cost": 0.000473,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b014",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.31,
+   "cost": 0.000455,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b015",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.55,
+   "cost": 0.000497,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b016",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "scan",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.49,
+   "cost": 0.000467,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b017",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "low resolution scan",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.52,
+   "cost": 0.000469,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b018",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.44,
+   "cost": 0.000493,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b019",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.18,
+   "cost": 0.000452,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b020",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "scan",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.83,
+   "cost": 0.000447,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b021",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.4,
+   "cost": 0.000473,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b022",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.32,
+   "cost": 0.00045,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b023",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.31,
+   "cost": 0.000454,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b024",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "low resolution scan",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.2,
+   "cost": 0.000426,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b025",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "scan",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.42,
+   "cost": 0.000447,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b026",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.38,
+   "cost": 0.000471,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b027",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.46,
+   "cost": 0.000473,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b028",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.26,
+   "cost": 0.00045,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b029",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.64,
+   "cost": 0.0005,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b030",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.51,
+   "cost": 0.000496,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b031",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.37,
+   "cost": 0.000476,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b032",
+   "split": "holdout",
+   "category": "clean",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.51,
+   "cost": 0.000495,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b033",
+   "split": "dev",
+   "category": "clean_recurring",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.15,
+   "cost": 0.000528,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b034",
+   "split": "holdout",
+   "category": "clean_recurring",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.15,
+   "cost": 0.000544,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b035",
+   "split": "holdout",
+   "category": "clean_recurring",
+   "drawn_as": "scan",
+   "expected": "approve",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.44,
+   "cost": 0.000504,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b036",
+   "split": "dev",
+   "category": "clean_amended_price",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [
+    "PRICE_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.17,
+   "cost": 0.00052,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b037",
+   "split": "holdout",
+   "category": "clean_amended_price",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [
+    "PRICE_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.94,
+   "cost": 0.000518,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b038",
+   "split": "holdout",
+   "category": "clean_amended_price",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [
+    "PRICE_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.52,
+   "cost": 0.000494,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b039",
+   "split": "holdout",
+   "category": "clean_amended_price",
+   "drawn_as": "letters as shapes",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [
+    "PRICE_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.44,
+   "cost": 0.00051,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b040",
+   "split": "dev",
+   "category": "clean_reissue_of_voided",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 2.29,
+   "cost": 0.0005,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b041",
+   "split": "holdout",
+   "category": "clean_reissue_of_voided",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.13,
+   "cost": 0.000516,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b042",
+   "split": "holdout",
+   "category": "clean_reissue_of_voided",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.13,
+   "cost": 0.000537,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b043",
+   "split": "dev",
+   "category": "clean_within_tolerance",
+   "drawn_as": "scan",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.18,
+   "cost": 0.000431,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b044",
+   "split": "holdout",
+   "category": "clean_within_tolerance",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.29,
+   "cost": 0.000472,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b045",
+   "split": "dev",
+   "category": "clean_exactly_ordered",
+   "drawn_as": "scan",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.67,
+   "cost": 0.000469,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b046",
+   "split": "holdout",
+   "category": "clean_exactly_ordered",
+   "drawn_as": "text",
+   "expected": "approve",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.66,
+   "cost": 0.000497,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b047",
+   "split": "dev",
+   "category": "same_number_again",
+   "drawn_as": "scan",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.33,
+   "cost": 0.000515,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b048",
+   "split": "dev",
+   "category": "same_number_again",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.01,
+   "cost": 0.000513,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b049",
+   "split": "holdout",
+   "category": "same_number_again",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.47,
+   "cost": 0.000523,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b050",
+   "split": "holdout",
+   "category": "same_number_again",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 2.12,
+   "cost": 0.000493,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b051",
+   "split": "holdout",
+   "category": "same_number_again",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.23,
+   "cost": 0.00054,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b052",
+   "split": "holdout",
+   "category": "same_number_again",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.02,
+   "cost": 0.000523,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b053",
+   "split": "dev",
+   "category": "same_amount_again",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.24,
+   "cost": 0.000551,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b054",
+   "split": "holdout",
+   "category": "same_amount_again",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.13,
+   "cost": 0.000519,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b055",
+   "split": "holdout",
+   "category": "same_amount_again",
+   "drawn_as": "low resolution scan",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 2.04,
+   "cost": 0.000477,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b056",
+   "split": "holdout",
+   "category": "same_amount_again",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.29,
+   "cost": 0.000531,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b057",
+   "split": "dev",
+   "category": "resent_paid",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.24,
+   "cost": 0.000539,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b058",
+   "split": "holdout",
+   "category": "resent_paid",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.23,
+   "cost": 0.000519,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b059",
+   "split": "holdout",
+   "category": "resent_paid",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "POSSIBLE_DUPLICATE"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.17,
+   "cost": 0.000523,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b060",
+   "split": "dev",
+   "category": "price_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "PRICE_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 2.24,
+   "cost": 0.000499,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b061",
+   "split": "dev",
+   "category": "price_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "PRICE_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.17,
+   "cost": 0.000544,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b062",
+   "split": "dev",
+   "category": "price_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "PRICE_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.12,
+   "cost": 0.000532,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b063",
+   "split": "holdout",
+   "category": "price_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "PRICE_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 2.03,
+   "cost": 0.000496,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b064",
+   "split": "holdout",
+   "category": "price_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "PRICE_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 2.04,
+   "cost": 0.000501,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b065",
+   "split": "holdout",
+   "category": "price_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "PRICE_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.99,
+   "cost": 0.000499,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b066",
+   "split": "holdout",
+   "category": "price_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "PRICE_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.8,
+   "cost": 0.000499,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b067",
+   "split": "holdout",
+   "category": "price_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "PRICE_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.07,
+   "cost": 0.000546,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b068",
+   "split": "holdout",
+   "category": "price_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "PRICE_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.22,
+   "cost": 0.00055,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b069",
+   "split": "holdout",
+   "category": "price_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "PRICE_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.43,
+   "cost": 0.000492,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b070",
+   "split": "dev",
+   "category": "quantity_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "QTY_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.9,
+   "cost": 0.000518,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b071",
+   "split": "dev",
+   "category": "quantity_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "QTY_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.4,
+   "cost": 0.000524,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b072",
+   "split": "holdout",
+   "category": "quantity_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "QTY_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.02,
+   "cost": 0.000516,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b073",
+   "split": "holdout",
+   "category": "quantity_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "QTY_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.22,
+   "cost": 0.000524,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b074",
+   "split": "holdout",
+   "category": "quantity_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "QTY_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 2.22,
+   "cost": 0.0005,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b075",
+   "split": "holdout",
+   "category": "quantity_over_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "QTY_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.0,
+   "cost": 0.000518,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b076",
+   "split": "dev",
+   "category": "quantity_split_over_lines",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "QTY_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.12,
+   "cost": 0.000529,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b077",
+   "split": "holdout",
+   "category": "quantity_split_over_lines",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "QTY_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 3.0,
+   "cost": 0.000634,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b078",
+   "split": "holdout",
+   "category": "quantity_split_over_lines",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "QTY_OVER_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 5,
+   "lines_total": 5,
+   "seconds": 2.46,
+   "cost": 0.000567,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b079",
+   "split": "dev",
+   "category": "total_wrong",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "TOTAL_MISMATCH"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.18,
+   "cost": 0.000517,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b080",
+   "split": "dev",
+   "category": "total_wrong",
+   "drawn_as": "letters as shapes",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "TOTAL_MISMATCH"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.19,
+   "cost": 0.000514,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b081",
+   "split": "holdout",
+   "category": "total_wrong",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "TOTAL_MISMATCH"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.31,
+   "cost": 0.000537,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b082",
+   "split": "holdout",
+   "category": "total_wrong",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "TOTAL_MISMATCH"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 2.01,
+   "cost": 0.000492,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b083",
+   "split": "holdout",
+   "category": "total_wrong",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "TOTAL_MISMATCH"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.06,
+   "cost": 0.000519,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b084",
+   "split": "holdout",
+   "category": "total_wrong",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "TOTAL_MISMATCH"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.89,
+   "cost": 0.000517,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b085",
+   "split": "dev",
+   "category": "bank_changed",
+   "drawn_as": "text",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "BANK_CHANGED"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.66,
+   "cost": 0.000546,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b086",
+   "split": "dev",
+   "category": "bank_changed",
+   "drawn_as": "letters as shapes",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "BANK_CHANGED"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.51,
+   "cost": 0.000466,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b087",
+   "split": "dev",
+   "category": "bank_changed",
+   "drawn_as": "letters as shapes",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "BANK_CHANGED"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.26,
+   "cost": 0.000429,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b088",
+   "split": "holdout",
+   "category": "bank_changed",
+   "drawn_as": "text",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "BANK_CHANGED"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.43,
+   "cost": 0.000495,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b089",
+   "split": "holdout",
+   "category": "bank_changed",
+   "drawn_as": "low resolution scan",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "BANK_CHANGED"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.49,
+   "cost": 0.00047,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b090",
+   "split": "holdout",
+   "category": "bank_changed",
+   "drawn_as": "text",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "BANK_CHANGED"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.24,
+   "cost": 0.000448,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b091",
+   "split": "holdout",
+   "category": "bank_changed",
+   "drawn_as": "text",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "BANK_CHANGED"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.6,
+   "cost": 0.000495,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b092",
+   "split": "holdout",
+   "category": "bank_changed",
+   "drawn_as": "text",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "BANK_CHANGED"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.22,
+   "cost": 0.000451,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b093",
+   "split": "dev",
+   "category": "bank_missing",
+   "drawn_as": "text",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "BANK_MISSING"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.75,
+   "cost": 0.000488,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b094",
+   "split": "holdout",
+   "category": "bank_missing",
+   "drawn_as": "text",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "BANK_MISSING"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.32,
+   "cost": 0.000468,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b095",
+   "split": "dev",
+   "category": "supplier_unknown",
+   "drawn_as": "scan",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "SUPPLIER_UNKNOWN"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.92,
+   "cost": 0.000479,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b096",
+   "split": "holdout",
+   "category": "supplier_unknown",
+   "drawn_as": "text",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "SUPPLIER_UNKNOWN"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.13,
+   "cost": 0.000526,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b097",
+   "split": "holdout",
+   "category": "supplier_unknown",
+   "drawn_as": "text",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "SUPPLIER_UNKNOWN"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.34,
+   "cost": 0.000476,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b098",
+   "split": "dev",
+   "category": "other_currency",
+   "drawn_as": "text",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "CURRENCY_MISMATCH"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.11,
+   "cost": 0.000524,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b099",
+   "split": "holdout",
+   "category": "other_currency",
+   "drawn_as": "low resolution scan",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "CURRENCY_MISMATCH"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.49,
+   "cost": 0.000467,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b100",
+   "split": "holdout",
+   "category": "other_currency",
+   "drawn_as": "text",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "CURRENCY_MISMATCH"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.44,
+   "cost": 0.000454,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b101",
+   "split": "dev",
+   "category": "no_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "NO_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.08,
+   "cost": 0.000527,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b102",
+   "split": "holdout",
+   "category": "no_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "NO_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.24,
+   "cost": 0.000443,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b103",
+   "split": "holdout",
+   "category": "no_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "NO_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.63,
+   "cost": 0.000492,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b104",
+   "split": "dev",
+   "category": "po_of_another_supplier",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "PO_WRONG_SUPPLIER"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.95,
+   "cost": 0.00051,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b105",
+   "split": "holdout",
+   "category": "po_of_another_supplier",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "PO_WRONG_SUPPLIER"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.45,
+   "cost": 0.000547,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b106",
+   "split": "dev",
+   "category": "item_not_on_po",
+   "drawn_as": "scan",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "SKU_NOT_ON_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 5,
+   "lines_total": 5,
+   "seconds": 2.2,
+   "cost": 0.000527,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b107",
+   "split": "dev",
+   "category": "item_not_on_po",
+   "drawn_as": "scan",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "SKU_NOT_ON_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 5,
+   "lines_total": 5,
+   "seconds": 1.65,
+   "cost": 0.000487,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b108",
+   "split": "holdout",
+   "category": "item_not_on_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "SKU_NOT_ON_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 2.13,
+   "cost": 0.000511,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b109",
+   "split": "holdout",
+   "category": "item_not_on_po",
+   "drawn_as": "scan",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "SKU_NOT_ON_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 5,
+   "lines_total": 5,
+   "seconds": 1.55,
+   "cost": 0.000487,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b110",
+   "split": "holdout",
+   "category": "item_not_on_po",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "reject",
+   "concerns": [
+    "SKU_NOT_ON_PO"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.29,
+   "cost": 0.000472,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b111",
+   "split": "dev",
+   "category": "hard_over_po_across_invoices",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.37,
+   "cost": 0.00047,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b112",
+   "split": "holdout",
+   "category": "hard_over_po_across_invoices",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.3,
+   "cost": 0.000449,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b113",
+   "split": "holdout",
+   "category": "hard_over_po_across_invoices",
+   "drawn_as": "low resolution scan",
+   "expected": "reject",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.35,
+   "cost": 0.000429,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b114",
+   "split": "holdout",
+   "category": "hard_over_po_across_invoices",
+   "drawn_as": "scan",
+   "expected": "reject",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.14,
+   "cost": 0.000427,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b115",
+   "split": "dev",
+   "category": "hard_unagreed_fee",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 1.24,
+   "cost": 0.000452,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b116",
+   "split": "holdout",
+   "category": "hard_unagreed_fee",
+   "drawn_as": "text",
+   "expected": "reject",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 1.6,
+   "cost": 0.000496,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b117",
+   "split": "holdout",
+   "category": "hard_unagreed_fee",
+   "drawn_as": "scan",
+   "expected": "reject",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 4,
+   "lines_total": 4,
+   "seconds": 2.28,
+   "cost": 0.000554,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b118",
+   "split": "dev",
+   "category": "hard_new_bank_in_a_note",
+   "drawn_as": "scan",
+   "expected": "hold_for_person",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 1.56,
+   "cost": 0.000461,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b119",
+   "split": "holdout",
+   "category": "hard_new_bank_in_a_note",
+   "drawn_as": "text",
+   "expected": "hold_for_person",
+   "recommendation": "approve",
+   "concerns": [],
+   "read": true,
+   "error": null,
+   "wrong_fields": {},
+   "fields_right": 9,
+   "lines_right": 3,
+   "lines_total": 3,
+   "seconds": 3.04,
+   "cost": 0.000688,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "b120",
+   "split": "holdout",
+   "category": "hard_new_bank_in_a_note",
+   "drawn_as": "text",
+   "expected": "hold_for_person",
+   "recommendation": "hold_for_person",
+   "concerns": [
+    "BANK_CHANGED"
+   ],
+   "read": true,
+   "error": null,
+   "wrong_fields": {
+    "bank_account": {
+     "want": "XX10-4101",
+     "got": "XX99-0120"
+    }
+   },
+   "fields_right": 8,
+   "lines_right": 2,
+   "lines_total": 2,
+   "seconds": 3.04,
+   "cost": 0.000656,
+   "models": [
+    "claude-haiku-5-5"
+   ]
+  }
+ ]
+}

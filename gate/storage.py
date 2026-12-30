@@ -147,6 +147,10 @@ def purge_old(now=None):
     _next_purge = now + 3600
     try:
         cutoff = _cutoff()
+        try:   # the approval queue expires with the reviews it came from
+            _db().table("invoice_queue").delete().lt("created_at", cutoff).execute()
+        except Exception as e:
+            log.warning("queue purge failed: %s", type(e).__name__)
         return _delete(lambda: _table().select("id,file_path").not_.is_("visitor_id", "null").lt("created_at", cutoff))
     except Exception as e:
         log.warning("purge failed: %s", type(e).__name__)

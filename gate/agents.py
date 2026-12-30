@@ -46,6 +46,7 @@ class AgentState(TypedDict):
     logs: List[str]
     status: Dict
     allow_note: Optional[Callable]   # asked before the paid AI note; None means always allowed
+    review_id: str                   # names this review in the audit log and the trace
 
 
 def D(x):
@@ -210,6 +211,11 @@ class CaseWriterAgent:
 
     def __call__(self, state: AgentState) -> AgentState:
         state["status"]["CaseWriter"] = "Running"
+        for agent, why in (("RiskInvestigator", "there is no invoice to check"),
+                           ("SupplierAdvocate", "nothing it may explain")):
+            if state["status"][agent] == "Pending":   # the graph routed past it
+                state["status"][agent] = "Skipped"
+                state["logs"].append(f"{agent}: skipped, {why}")
         open_c = [c for c in state["concerns"] if c["id"] not in state["rebuttals"]]
         resolved = [c for c in state["concerns"] if c["id"] in state["rebuttals"]]
         stop = None

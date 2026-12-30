@@ -4,7 +4,8 @@ import os
 import sys
 from pathlib import Path
 
-for name in ("SUPABASE_URL", "SUPABASE_SERVICE_KEY", "ANTHROPIC_API_KEY"):
+for name in ("SUPABASE_URL", "SUPABASE_SERVICE_KEY", "ANTHROPIC_API_KEY", "LANGFUSE_PUBLIC_KEY",
+             "LANGFUSE_SECRET_KEY"):
     os.environ[name] = ""
 os.environ["LLM_PROVIDER"] = "none"
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))

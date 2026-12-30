@@ -6,6 +6,7 @@ import streamlit as st
 
 from gate import visitor
 from ui import design, smooth_scroll
+from ui.approvals import page_approvals
 from ui.records import page_history, page_refs
 from ui.review import keep_inputs, page_desk
 
@@ -19,6 +20,7 @@ def page_home():
 
 PAGE_DESK = st.Page(page_desk, title="Review Desk", icon=":material/receipt_long:", url_path="review-desk")
 pages = [st.Page(page_home, title="Home", icon=":material/home:", default=True), PAGE_DESK,
+         st.Page(page_approvals, title="Approvals", icon=":material/how_to_reg:", url_path="approvals"),
          st.Page(page_history, title="Past Reviews", icon=":material/history:", url_path="past-reviews"),
          st.Page(page_refs, title="Suppliers and POs", icon=":material/inventory_2:", url_path="suppliers-and-pos")]
 nav = st.navigation(pages, position="hidden")

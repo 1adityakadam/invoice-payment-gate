@@ -256,12 +256,12 @@ def apply():
 
 def top_nav(pages, current):
     """Brand on the left, page links in the middle, the Review Desk as the button on the right."""
-    home, desk, history, refs = pages
+    home, desk, *others = pages
     with st.container(key="topnav", horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
         st.markdown(f'<div class="brand"><span class="m">{svg(LEDGER, "#1673ff", 21)}</span>Invoice Payment Gate</div>',
                     unsafe_allow_html=True, width="content")
         with st.container(horizontal=True, width="content", vertical_alignment="center"):
-            for i, p in enumerate((home, history, refs)):
+            for i, p in enumerate((home, *others)):
                 with st.container(key="navon" if p.title == current.title else f"navoff_{i}", width="content"):
                     st.page_link(p, width="content")
         with st.container(key="navcta_on" if desk.title == current.title else "navcta", width="content"):

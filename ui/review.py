@@ -6,7 +6,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from gate import intake, limits, llm, storage, visitor
+from gate import approvals, intake, limits, llm, storage, visitor
 from gate.agents import INVOICES, POS, SUPPLIERS, find, key
 from ui import design
 from ui.common import DECISION, SOURCE, esc, money, now_label, pill, plain
@@ -220,6 +220,8 @@ def show_case(r, idx):
         st.caption(plain(saved[1]))
     if r.get("notice"):
         st.info(plain(r["notice"]))
+    if case["recommendation"] in approvals.NEEDS_PERSON and r.get("review_id"):
+        st.info("This invoice is waiting for a decision on the Approvals page.", icon=":material/how_to_reg:")
     if r["method"] == "ai":
         st.caption("This invoice was read from the PDF by AI. Please check the fields below against the document.")
         if not sup:
@@ -250,7 +252,7 @@ def show_case(r, idx):
 
     # agent pipeline sits right under the banner here
     st.markdown('<div class="card" style="margin-bottom:14px"><h3>Agent Pipeline &amp; Verification</h3>'
-                '<div class="muted">4 agents checked this invoice one after another. The checks are plain code.</div>'
+                '<div class="muted">The checks are plain code. An agent with nothing to do is skipped.</div>'
                 + steps_html(state["status"], agent_details(state)) + "</div>", unsafe_allow_html=True)
 
     po_prices = {key(l["sku"]): l["unit_price"] for l in (po or {}).get("lines", [])}
@@ -393,12 +395,12 @@ def run_one(job):
     board = st.empty()
     status["RecordReader"] = "Running"
     board.markdown(steps_html(status, live=True), unsafe_allow_html=True)
-    for i, (_, agent, state) in enumerate(G.stream_review(job["invoice_id"], job["invoice"], allow_note=job["charge"]), 1):
+    for _, agent, state in G.stream_review(job["invoice_id"], job["invoice"], allow_note=job["charge"]):
         final = state
-        status[agent] = state["status"][agent]
-        detail[agent] = (state["logs"][-1].split(": ", 1)[-1] if state["logs"] else "Done").replace("_", " ")
-        nxt = G.ORDER[i][1] if i < len(G.ORDER) else None
-        if nxt and status[agent] != "Failed":
+        status.update({a: s for a, s in state["status"].items() if s != "Pending"})
+        detail.update(agent_details(state))
+        nxt = G.next_agent(agent, state)
+        if nxt:
             status[nxt] = "Running"
         board.markdown(steps_html(status, detail, live=True), unsafe_allow_html=True)
     return final
@@ -410,6 +412,12 @@ def finish(job, final):
     if final and storage.enabled():
         saved = storage.save_review(job["pdf"], job["name"], job["invoice"] or INVOICES[job["invoice_id"]],
                                     final["case"], job["source"], visitor.visitor_id(), job["hash"], allow=charge)
+    review_id = None
+    if final:
+        try:
+            review_id = approvals.record_review(visitor.visitor_id(), final, job["source"], job["hash"], allow=charge)
+        except approvals.Unavailable:
+            pass   # the Approvals page says what to do
     notice = None
     if final and charge.refused and not final["case"].get("ai_note") and llm.enabled():
         notice = f"The AI note was skipped. {charge.refused}"
@@ -417,7 +425,7 @@ def finish(job, final):
     if job["source"] == "sample":
         job = {**job, "fields": INVOICES[job["invoice_id"]]}   # so a sample's fields can be shown and edited too
     return {**{k: v for k, v in job.items() if k not in ("pdf", "charge", "retryable")},
-            "state": final, "saved": saved, "notice": notice, "to_check": to_check, "when": now_label()}
+            "state": final, "saved": saved, "notice": notice, "review_id": review_id, "to_check": to_check, "when": now_label()}
 
 
 def remember(r):
